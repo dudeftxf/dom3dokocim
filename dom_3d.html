@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dom w 3D – parter i piętro</title>
+<title>Dom w 3D</title>
 <style>
 :root{
   --tlo:#eceeed; --panel:#fbfbfa; --linia:#d9dcda; --tekst:#25302c; --cichy:#5f6b66;
@@ -74,15 +74,26 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 #pasek-tekst{background:rgba(251,251,250,.94);border:1px solid var(--linia);border-radius:6px;padding:7px 12px;font-weight:600}
 #pasek .glowny{font-weight:650;padding:6px 16px}
 #domek{position:absolute;left:18px;top:72px;width:148px;z-index:1;filter:drop-shadow(0 3px 8px rgba(37,48,44,.16))}
-#domek svg{display:block;width:148px;height:46px;fill:#9a6a4c}
 #domek button{display:flex;align-items:center;justify-content:space-between;width:128px;height:54px;margin:0 10px;padding:0 14px;
   background:var(--panel);border:0;border-top:1px solid var(--linia);font-weight:600;transition:background .2s ease,color .2s ease}
-#domek svg+button{border-top:0}
-#domek button:last-child{border-radius:0 0 6px 6px}
-#domek button:hover:not([aria-pressed="true"]){background:var(--akcent-tlo)}
-#domek button[aria-pressed="true"]{background:var(--akcent);color:#fff;cursor:default}
+#domek .dach{position:relative;display:block;width:148px;height:58px;margin:0;padding:26px 0 0;border:0;background:none;color:#fff;text-align:center;
+  clip-path:polygon(50% 0,73% 26%,73% 5%,82% 5%,82% 36%,100% 100%,0 100%)}
+#domek .dach svg{position:absolute;inset:0;width:148px;height:58px;fill:#9a5a43;transition:fill .2s ease}
+#domek .dach span{position:relative}
+#domek .dach:hover:not([aria-pressed="true"]) svg{fill:#84492f}
+#domek .dach[aria-pressed="true"] svg{fill:var(--akcent)}
+#domek .dach+button{border-top:0}
+#domek [data-poziom=parter]{border-radius:0 0 6px 6px}
+#domek .calosc{justify-content:center;height:40px;margin-top:12px;border:0;border-radius:6px}
+#domek button:not(.dach):hover:not([aria-pressed="true"]){background:var(--akcent-tlo)}
+#domek button[aria-pressed="true"]{cursor:default}
+#domek button:not(.dach)[aria-pressed="true"]{background:var(--akcent);color:#fff}
 #domek i{width:11px;height:17px;border-radius:1px;background:#cfdcdf;transition:background .2s ease}
 #domek button[aria-pressed="true"] i{background:#ffe3a3}
+.rzad{display:grid;gap:8px;margin-top:4px}
+.rzad .przycisk{padding:6px 4px}
+#r-dach{grid-template-columns:1fr 1.75fr 1fr}
+#r-elewacje{grid-template-columns:1fr 1fr}
 #mapka{position:absolute;z-index:1;left:12px;bottom:46px;border:1px solid var(--linia);border-radius:6px;background:#fbfbfa;cursor:pointer;touch-action:none}
 #scena.stawianie canvas:not(#mapka){cursor:crosshair}
 #scena.pov canvas:not(#mapka){cursor:grab}
@@ -98,8 +109,11 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
   #mapka{bottom:12px}
   #domek{left:12px;top:12px;width:auto;display:flex;flex-direction:row-reverse}
   #domek svg,#domek i{display:none}
-  #domek button,#domek button:last-child{width:auto;height:36px;margin:0;border-radius:0 6px 6px 0}
-  #domek button:last-child{border-radius:6px 0 0 6px}
+  #domek button,#domek .dach,#domek .calosc{display:block;width:auto;height:36px;margin:0;padding:0 6px;font-size:13px;clip-path:none;border:0;border-radius:0;background:var(--panel);color:var(--tekst)}
+  #przelacz{padding:0 8px;font-size:13px}
+  #domek .dach{border-radius:0 6px 6px 0}
+  #domek .calosc{border-radius:6px 0 0 6px}
+  #domek .dach[aria-pressed="true"]{background:var(--akcent);color:#fff}
 }
 @media (prefers-reduced-motion:reduce){#panel,#przelacz,#domek *{transition:none!important}}
 </style>
@@ -113,10 +127,11 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
     <button class="przycisk glowny" type="button" id="pov-wyjdz">Wyjdź z trybu POV</button>
     <button class="przycisk" type="button" id="staw-anuluj">Anuluj</button>
   </div>
-  <div id="domek" role="group" aria-label="Wybór kondygnacji">
-    <svg viewBox="0 0 148 46" aria-hidden="true"><path d="M104 6h13v22h-13z"/><path d="M74 2 146 44H2z"/></svg>
+  <div id="domek" role="group" aria-label="Co pokazać">
+    <button type="button" data-poziom="poddasze" aria-pressed="false" class="dach"><svg viewBox="0 0 148 58" aria-hidden="true"><path d="M108 4h13v30h-13z"/><path d="M74 2 146 57H2z"/></svg><span>Poddasze</span></button>
     <button type="button" data-poziom="pietro" aria-pressed="false"><i></i><span>Piętro</span><i></i></button>
     <button type="button" data-poziom="parter" aria-pressed="true"><i></i><span>Parter</span><i></i></button>
+    <button type="button" data-poziom="calosc" aria-pressed="false" class="calosc"><span>Z zewnątrz</span></button>
   </div>
   <canvas id="mapka" hidden role="img" aria-label="Plan piętra z położeniem kukiełki. Kliknięcie przenosi kukiełkę."></canvas>
 </div>
@@ -129,15 +144,32 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
     <section aria-labelledby="h-widok">
       <h2 id="h-widok">Widok</h2>
       <div class="siatka">
-        <button class="przycisk" type="button" id="w-sciany" aria-pressed="true">Ściany</button>
-        <button class="przycisk" type="button" id="w-meble" aria-pressed="true">Meble</button>
-        <button class="przycisk szeroki" type="button" id="w-przezroczyste" aria-pressed="false">Półprzezroczyste ściany</button>
-        <button class="przycisk szeroki" type="button" id="w-nazwy" aria-pressed="false">Nazwy pomieszczeń</button>
+        <button class="przycisk wnetrze" type="button" id="w-sciany" aria-pressed="true">Ściany</button>
+        <button class="przycisk wnetrze" type="button" id="w-meble" aria-pressed="true">Meble</button>
+        <button class="przycisk szeroki wnetrze" type="button" id="w-przezroczyste" aria-pressed="false">Półprzezroczyste ściany</button>
+        <button class="przycisk szeroki wnetrze" type="button" id="w-nazwy" aria-pressed="false">Nazwy pomieszczeń</button>
         <button class="przycisk" type="button" id="k-gora">Widok z góry</button>
         <button class="przycisk" type="button" id="k-start">Widok z ukosa</button>
       </div>
+      <div id="s-elewacje" hidden>
+        <h3 id="h-elewacje">Na wprost elewacji</h3>
+        <div class="rzad" id="r-elewacje" role="group" aria-labelledby="h-elewacje">
+          <button class="przycisk" type="button" data-elewacja="0,1">Południe</button>
+          <button class="przycisk" type="button" data-elewacja="0,-1">Północ</button>
+          <button class="przycisk" type="button" data-elewacja="-1,0">Zachód</button>
+          <button class="przycisk" type="button" data-elewacja="1,0">Wschód</button>
+        </div>
+      </div>
+      <div id="s-dach" hidden>
+        <h3 id="h-dach">Dach</h3>
+        <div class="rzad" id="r-dach" role="group" aria-labelledby="h-dach">
+          <button class="przycisk" type="button" data-dach="pelny">Cały</button>
+          <button class="przycisk" type="button" data-dach="pol">Półprzezroczysty</button>
+          <button class="przycisk" type="button" data-dach="brak">Ukryty</button>
+        </div>
+      </div>
     </section>
-    <section aria-labelledby="h-pov">
+    <section aria-labelledby="h-pov" id="s-pov">
       <h2 id="h-pov">Kukiełka i widok z oczu</h2>
       <div class="siatka">
         <button class="przycisk glowny szeroki" type="button" id="kuk-wrzuc">Wrzuć kukiełkę (tryb POV)</button>
@@ -182,17 +214,17 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 
 <div id="blad" hidden><div><h2>Nie udało się uruchomić widoku 3D</h2><p id="blad-tekst"></p></div></div>
 
-<!-- Model zapasowy (specyfikacja 1.2). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
+<!-- Model zapasowy (specyfikacja 1.5). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
 <script type="application/json" id="dane-domu">
 {
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "1.2",
+    "wersja": "1.5",
     "data": "2026-12-29",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
-      "rzut parteru v21.png",
+      "rzut parteru v22.png",
       "rzut piętra v13.png",
       "poddasze z lukarną.png",
       "ustalenia inwestora"
@@ -300,16 +332,42 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
     }
   },
   "wysokosci": {
-    "parter": 2.9,
+    "parter": 2.7,
     "pietro": 2.55,
     "status": "ustalone_przez_inwestora",
-    "interpretacja": "wysokość w świetle, od gotowej podłogi do sufitu (potwierdzone 2026-12-29)",
+    "interpretacja": "wysokość w świetle, od gotowej podłogi do sufitu (parter zmieniony z 2,90 na 2,70 m 2026-12-29)",
     "strop_z_podloga_nad_parterem": {
-      "wartosc": 0.35,
-      "status": "zalozenie_do_potwierdzenia"
+      "wartosc": 0.45,
+      "status": "ustalone_przez_inwestora",
+      "warstwy_od_dolu": [
+        {
+          "nazwa": "przestrzeń na kanały rekuperacji pod płytą, z sufitem",
+          "grubosc": 0.15,
+          "status": "ustalone_przez_inwestora"
+        },
+        {
+          "nazwa": "płyta stropowa",
+          "grubosc": 0.16,
+          "status": "ustalone_przez_inwestora"
+        },
+        {
+          "nazwa": "ocieplenie, wylewka z ogrzewaniem podłogowym, posadzka",
+          "grubosc": 0.14,
+          "status": "ustalone_przez_inwestora"
+        }
+      ],
+      "spod_plyty_nad_podloga_parteru": 2.85,
+      "wierzch_plyty_nad_podloga_parteru": 3.01,
+      "uwaga": "Wysokość parteru 2,70 m liczona jest do sufitu pod przestrzenią na kanały."
     },
-    "poziom_podlogi_pietra": 3.25,
-    "poziom_sufitu_pietra": 5.8,
+    "poziom_podlogi_pietra": 3.15,
+    "poziom_sufitu_pietra": 5.7,
+    "plyta_nad_pietrem": {
+      "grubosc": 0.16,
+      "status": "zalozenie_do_potwierdzenia",
+      "uwaga": "Przyjęta jak nad parterem."
+    },
+    "poziom_podlogi_poddasza": 6.21,
     "warstwy_na_stropie_nad_pietrem": {
       "ocieplenie": 0.3,
       "wylewka": 0.05,
@@ -411,11 +469,16 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
       "typ": "dwubiegowe ze spocznikiem",
       "szerokosc_biegu": 0.85,
       "glebokosc_stopnia": 0.27,
-      "liczba_wysokosci": 19,
-      "wysokosc_stopnia": 0.171,
-      "wysokosc_calkowita": 3.25,
-      "sprawdzenie_2h_plus_s": 0.612,
-      "status": "rzut zmierzony; wysokość stopnia zależy od założonej grubości stropu"
+      "liczba_wysokosci": 18,
+      "wysokosc_stopnia": 0.175,
+      "wysokosc_calkowita": 3.15,
+      "sprawdzenie_2h_plus_s": 0.62,
+      "status": "przeliczone dla 3,15 m między podłogami",
+      "podzial_biegow": [
+        9,
+        9
+      ],
+      "uwaga": "18 wysokości, 9 do spocznika i 9 dalej, zgodnie z rzutami."
     },
     "na_poddasze": {
       "typ": "spiralne",
@@ -430,7 +493,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
   "kondygnacje": {
     "parter": {
       "poziom_podlogi": 0.0,
-      "wysokosc_w_swietle": 2.9,
+      "wysokosc_w_swietle": 2.7,
       "pomieszczenia": [
         {
           "nazwa": "wiatrołap",
@@ -731,9 +794,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "S",
           "pomieszczenie": "salon",
           "szerokosc": 2.8,
-          "wysokosc": 2.5,
+          "wysokosc": 2.4,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.5,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": true,
           "srodek": {
             "x": 6.0,
@@ -750,10 +813,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.5,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           }
         },
@@ -763,9 +826,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "S",
           "pomieszczenie": "salon",
           "szerokosc": 2.8,
-          "wysokosc": 2.5,
+          "wysokosc": 2.4,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.5,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": true,
           "srodek": {
             "x": 10.0,
@@ -782,10 +845,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.5,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           }
         },
@@ -860,9 +923,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "E",
           "pomieszczenie": "salon",
           "szerokosc": 1.5,
-          "wysokosc": 2.5,
+          "wysokosc": 2.4,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.5,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": true,
           "srodek": {
             "x": 11.775,
@@ -879,10 +942,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.5,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Od podłogi, potwierdzone 2026-12-29."
@@ -1277,7 +1340,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
       ]
     },
     "pietro": {
-      "poziom_podlogi": 3.25,
+      "poziom_podlogi": 3.15,
       "wysokosc_w_swietle": 2.55,
       "pomieszczenia": [
         {
@@ -1482,8 +1545,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               0.45
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.55,
+          "z_dol": 3.15,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1515,8 +1578,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               0.45
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.55,
+          "z_dol": 3.15,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1548,8 +1611,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               0.45
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.55,
+          "z_dol": 3.15,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1580,8 +1643,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               7.8
             ]
           },
-          "z_dol": 4.15,
-          "z_gora": 5.55,
+          "z_dol": 4.05,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1613,8 +1676,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               2.4
             ]
           },
-          "z_dol": 4.15,
-          "z_gora": 5.55,
+          "z_dol": 4.05,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1645,8 +1708,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               7.8
             ]
           },
-          "z_dol": 4.15,
-          "z_gora": 5.55,
+          "z_dol": 4.05,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1677,8 +1740,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               2.4
             ]
           },
-          "z_dol": 4.15,
-          "z_gora": 5.55,
+          "z_dol": 4.05,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1709,8 +1772,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               9.0
             ]
           },
-          "z_dol": 4.35,
-          "z_gora": 5.55,
+          "z_dol": 4.25,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1741,8 +1804,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               9.0
             ]
           },
-          "z_dol": 4.05,
-          "z_gora": 5.55,
+          "z_dol": 3.95,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1773,8 +1836,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               9.0
             ]
           },
-          "z_dol": 4.35,
-          "z_gora": 5.55,
+          "z_dol": 4.25,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1805,8 +1868,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               4.05
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "E",
             "x": 3.0,
@@ -1843,8 +1906,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               5.53
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "W",
             "x": 2.4,
@@ -1882,8 +1945,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               4.05
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "E",
             "x": 6.1,
@@ -1921,8 +1984,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               7.0
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "S",
             "x": 7.37,
@@ -1960,8 +2023,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               4.05
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "E",
             "x": 11.47,
@@ -1999,8 +2062,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               4.05
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "W",
             "x": 7.0,
@@ -2018,9 +2081,19 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
       ]
     },
     "poddasze": {
-      "scianka_kolankowa": 0.7,
-      "scianka_kolankowa_nad_wylewka": 0.35,
-      "wysokosc_w_kalenicy_pod_konstrukcja": 2.7,
+      "poziom_podlogi": 6.21,
+      "scianka_kolankowa": 0.8,
+      "scianka_kolankowa_nad_wylewka": 0.45,
+      "wysokosc_w_kalenicy_pod_konstrukcja": 2.34,
+      "wysokosc_przy_oknach_lukarny_pod_konstrukcja": 1.98,
+      "status": {
+        "scianka_kolankowa": "ustalone_przez_inwestora",
+        "wysokosci": "obliczone dla 80 cm liczonych od płyty, bez ocieplenia i wykończenia dachu"
+      },
+      "wariant_80_cm_nad_podloga": {
+        "wysokosc_w_kalenicy_pod_konstrukcja": 2.69,
+        "wysokosc_przy_oknach_lukarny_pod_konstrukcja": 2.33
+      },
       "okna": [
         {
           "id": "A-O1",
@@ -2108,7 +2181,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
   },
   "dach": {
     "typ": "dwuspadowy",
-    "kat_stopnie": 30,
+    "kat_stopnie": 25,
     "kalenica": "wzdłuż osi x, y = 4,50",
     "lukarna": {
       "typ": "pulpitowa od południa",
@@ -2117,10 +2190,13 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         2.8,
         9.2
       ],
-      "kat_stopnie": 7
+      "kat_stopnie": 5
     }
   },
   "do_potwierdzenia": [
+    "Czy 80 cm ścianki kolankowej liczyć od płyty (przyjęte), czy od gotowej podłogi poddasza.",
+    "Okna lukarny z nadprożem na 2,00 m nie mieszczą się pod konstrukcją dachu, jeśli 80 cm liczyć od płyty.",
+    "Rysunek poddasze z lukarną.png pokazuje jeszcze dach 30°, lukarnę 7° i ściankę 70 cm.",
     "Schody na poddasze są poglądowe: w miejscu o szerokości ok. 1,34 m nie zmieści się spirala z biegiem 0,80 m.",
     "Wysokości okien i drzwi ze statusem założenia.",
     "Okna piętra od podłogi (I-O1, I-O2, I-O3) wymagają zabezpieczenia przed wypadnięciem, np. balustrady.",
@@ -2186,7 +2262,7 @@ const oryginal = () => JSON.parse(ORYGINAL);   // dokładnie to, co jest w pliku
 const KOLORY = {
   elewacja: '#cdb193', scianaZew: '#f0ebe1', scianaWew: '#ebe5da',
   rama: '#7a5236', drzwiZew: '#8a5a38', drzwiWew: '#c8a57a',
-  podloga: '#c9a67c', plytki: '#cfcac0', schody: '#b98f62'
+  dach: '#9a5a43', podloga: '#c9a67c', plytki: '#cfcac0', schody: '#b98f62'
 };
 
 // Mebli nie ma w oryginalnym JSON. Położenie i obrys: rzut parteru v20 i rzut piętra v12 (160 px = 1 m).
@@ -2270,8 +2346,9 @@ function zakresZeScian(nazwa, sciany, L, B) {
 
 // Wszystko, czym kondygnacje się różnią
 const KONDYGNACJE = {
-  parter: { tytul: 'Parter', zew: 'P-Z-', meble: MEBLE_PARTERU, grunt: -0.16, plyta: 0.15, hol: 'korytarz', calosc: 'parteru', pelny: 'Cały parter? Kliknij' },
-  pietro: { tytul: 'Piętro', zew: 'I-Z-', meble: MEBLE_PIETRA, grunt: -0.36, plyta: 0.35, hol: 'hol', calosc: 'piętra', pelny: 'Całe piętro? Kliknij' }
+  parter: { tytul: 'Parter', zew: 'P-Z-', meble: MEBLE_PARTERU, plyta: 0.15, hol: 'korytarz', calosc: 'parteru', pelny: 'Cały parter? Kliknij' },
+  pietro: { tytul: 'Piętro', zew: 'I-Z-', meble: MEBLE_PIETRA, hol: 'hol', calosc: 'piętra', pelny: 'Całe piętro? Kliknij' },
+  poddasze: { tytul: 'Poddasze', zew: 'A-Z-', meble: [], hol: 'poddasze', calosc: 'poddasza', pelny: 'Całe poddasze? Kliknij' }
 };
 const POZIOMY = Object.keys(KONDYGNACJE);
 // Zakres pochodzi z pomieszczenia „schody” na parterze; ustawia go wczytajDokument().
@@ -2281,7 +2358,8 @@ let KLATKA = { x: [3.92, 5.75], y: [5.5, 8.55] };
    2. STAN APLIKACJI: odczyt z JSON i zapis do JSON
    ===================================================================== */
 let zrodlo = null;   // pełny dokument JSON, na którym pracujemy
-let aktywny = 'parter';   // pokazywana kondygnacja
+let aktywny = 'parter';   // pokazywana kondygnacja, a z zewnątrz ta, do której należy zaznaczony element
+let zewn = false;         // widok samego domu z zewnątrz, wszystkie kondygnacje naraz
 let stany = {};      // płaski, edytowalny opis każdej kondygnacji
 let stan = null;     // to samo co stany[aktywny]
 
@@ -2299,19 +2377,43 @@ const para = (z, opis) => {
 };
 const tekst = (v, domyslny = '') => (typeof v === 'string' ? v : domyslny);
 
+/* ---------- Kształt dachu ----------
+   Wysokości liczymy od podłogi poddasza do spodu konstrukcji. Kąty, kalenica, ścianka kolankowa i lukarna są w pliku. */
+const GRUBOSC_DACHU = 0.34, OKAP = 0.45, BOK_LUKARNY = 0.2;   // założenia, w pliku ich nie ma
+const tg = stopnie => Math.tan(stopnie * Math.PI / 180);
+const podPolacia = (y, s = stany.poddasze) => s.dach.kol + (Math.min(y, 2 * s.dach.kal - y) - s.g) * tg(s.dach.kat);
+const podLukarna = (y, s = stany.poddasze) => podPolacia(s.dach.kal, s) - (s.dach.kal - y) * tg(s.dach.katL);
+const podDachem = (x, y, s = stany.poddasze) => (s.dach.x && y <= s.dach.kal && x >= s.dach.x[0] + BOK_LUKARNY && x <= s.dach.x[1] - BOK_LUKARNY ? podLukarna(y, s) : podPolacia(y, s));
+const grubDachu = (s = stany.poddasze) => Math.max(GRUBOSC_DACHU, (s.g + s.oc) * tg(s.dach.kat) + 0.03);
+function dachZJson(doc, p, B) {
+  const d = doc.dach || {}, l = d.lukarna, num = (v, w) => (Number.isFinite(v) ? v : w);
+  const y = /y\s*=\s*(\d+(?:[.,]\d+)?)/.exec(tekst(d.kalenica));
+  const kat = num(d.kat_stopnie, 25);
+  return { id: 'dach', kolor: kolorLub(d.kolor, KOLORY.dach), kat, kal: y ? parseFloat(y[1].replace(',', '.')) : B / 2,
+    katL: l ? num(l.kat_stopnie, 5) : 0, x: l && Array.isArray(l.x) ? para(l.x, 'lukarna') : null,
+    kol: num(p.scianka_kolankowa_nad_wylewka, num(p.scianka_kolankowa, 0.8) - 0.35) };
+}
+const wspolnePole = m => /kominy|zsyp|na_poddasze/.test(m.zJson || '');
+// Ten sam komin, zsyp albo schody spiralne narysowane na innej kondygnacji
+const tenSam = (m, q) => q !== m && q.zJson === m.zJson && (q.id === m.id || /zsyp|na_poddasze/.test(m.zJson));
+
 function stanZJson(doc, kond) {
-  const K = KONDYGNACJE[kond], naParterze = kond === 'parter';
-  const p = doc && doc.kondygnacje && doc.kondygnacje[kond];
+  const K = KONDYGNACJE[kond], naParterze = kond === 'parter', naPietrze = kond === 'pietro', naPoddaszu = kond === 'poddasze';
+  let p = doc && doc.kondygnacje && doc.kondygnacje[kond];
+  if (naPoddaszu && doc && doc.kondygnacje) p = { ...p, okna: (p && p.okna) || [], drzwi: (p && p.drzwi) || [], sciany_wewnetrzne: (p && p.sciany_wewnetrzne) || [] };
   if (!p || !Array.isArray(p.sciany_wewnetrzne) || !Array.isArray(p.okna) || !Array.isArray(p.drzwi)) {
     throw new Error('W pliku nie ma kompletnego opisu kondygnacji: ' + K.tytul + '.');
   }
   const L = liczba(doc.bryla.dlugosc_x, 'długość domu');
   const B = liczba(doc.bryla.szerokosc_y, 'szerokość domu');
   const g = liczba(doc.sciany.zewnetrzne.grubosc, 'grubość ścian zewnętrznych');
-  const H = liczba(p.wysokosc_w_swietle, 'wysokość kondygnacji');
-  const poziom = liczba(p.poziom_podlogi, 'poziom podłogi');
+  const dach = naPoddaszu ? dachZJson(doc, p, B) : null;
+  const H = naPoddaszu ? zaokr(podPolacia(dach.kal, { g, dach })) : liczba(p.wysokosc_w_swietle, 'wysokość kondygnacji');
+  const nizej = doc.kondygnacje.pietro || {};
+  const poziom = naPoddaszu && !Number.isFinite(p.poziom_podlogi) ? zaokr(nizej.poziom_podlogi + nizej.wysokosc_w_swietle + 0.51) : liczba(p.poziom_podlogi, 'poziom podłogi');
   const oc = Number(doc.sciany.zewnetrzne.ocieplenie) || 0;   // warstwa na zewnątrz obrysu L × B
   const s = { kond, L, B, g, oc, H, poziom, sciany: [], otwory: [], usuniete: [], meble: [], pomieszczenia: [], podloga: {}, schody: null };
+  if (dach) s.dach = dach;
 
   // Ściany zewnętrzne: północna i południowa na całą długość, boczne pomiędzy nimi.
   const zapisaneZew = Array.isArray(p.sciany_zewnetrzne) ? p.sciany_zewnetrzne : [];
@@ -2370,7 +2472,7 @@ function stanZJson(doc, kond) {
     } else if (rodzaj === 'przejscie') {
       otw.opis = tekst(o.z) + ' → ' + tekst(o.do);
     } else {
-      otw.opis = tekst(o.pomieszczenie);
+      otw.opis = tekst(o.pomieszczenie, naPoddaszu ? 'poddasze' : '');
       otw.kolorRamy = kolorLub(o.kolor_ramy, KOLORY.rama);
     }
     const sc = s.sciany.find(z => cx >= z.x[0] && cx <= z.x[1] && cy >= z.y[0] && cy <= z.y[1]);
@@ -2425,9 +2527,10 @@ function stanZJson(doc, kond) {
   const sg = doc.schody && doc.schody.glowne;
   const ps = (par.pomieszczenia || []).find(r => r.nazwa === 'schody');
   const dz = (par.sciany_wewnetrzne || []).find(w => /schod/.test(tekst(w.rodzaj)));
-  if (sg && ps && dz) {
+  if (sg && ps && dz && !naPoddaszu) {
     s.schody = { id: 'schody', x: ps.zakres.x, yOd: ps.zakres.y[0], yPodest: dz.zakres.y[1], yKoniec: ps.zakres.y[1], dzielaca: dz.zakres.x,
-      stopien: sg.glebokosc_stopnia, n: sg.liczba_wysokosci, hs: sg.wysokosc_calkowita / sg.liczba_wysokosci,
+      stopien: sg.glebokosc_stopnia, n: sg.liczba_wysokosci,
+      naPodest: Array.isArray(sg.podzial_biegow) ? sg.podzial_biegow[0] : Math.ceil(sg.liczba_wysokosci / 2), hs: sg.wysokosc_calkowita / sg.liczba_wysokosci,
       kolor: kolorLub(sg.kolor, KOLORY.schody) };
   }
 
@@ -2445,8 +2548,8 @@ function stanZJson(doc, kond) {
     const ins = doc.instalacje || {};
     const gdzie = (x, y) => { const r = s.pomieszczenia.find(q => x > q.x[0] && x < q.x[1] && y > q.y[0] && y < q.y[1]); return r ? r.nazwa : K.hol; };
     (ins.kominy || []).forEach(k => s.meble.push({ id: k.id, typ: 'komin', nazwa: 'Komin ' + k.id + ' (' + k.funkcja + ')', pom: gdzie(k.srodek.x, k.srodek.y),
-      x: k.srodek.x, y: k.srodek.y, w: k.wymiar[0], d: k.wymiar[1], h: H, spod: 0, obrot: 0, kolor: '#b77a5a', zJson: 'instalacje.kominy' }));
-    if (!naParterze) (ins.piony_wod_kan || []).forEach(k => s.meble.push({ id: k.id, typ: 'pion', nazwa: 'Pion ' + k.id + ' (' + k.opis + ')', pom: gdzie(k.srodek.x, k.srodek.y),
+      x: k.srodek.x, y: k.srodek.y, w: k.wymiar[0], d: k.wymiar[1], h: naPoddaszu ? zaokr(podDachem(k.srodek.x, k.srodek.y, s)) : H, spod: 0, obrot: 0, kolor: '#b77a5a', zJson: 'instalacje.kominy' }));
+    if (naPietrze) (ins.piony_wod_kan || []).forEach(k => s.meble.push({ id: k.id, typ: 'pion', nazwa: 'Pion ' + k.id + ' (' + k.opis + ')', pom: gdzie(k.srodek.x, k.srodek.y),
       x: k.srodek.x, y: k.srodek.y, w: 0.26, d: 0.26, h: H, spod: 0, obrot: 0, kolor: '#e4e2dc', zJson: 'instalacje.piony_wod_kan' }));
     const c = ins.wentylacja && ins.wentylacja.centrala && ins.wentylacja.centrala.zakres;
     if (c && naParterze) s.meble.push({ id: 'M-rekuperator', typ: 'urzadzenie', nazwa: 'Rekuperator', pom: 'kotłownia + pralnia',
@@ -2455,12 +2558,15 @@ function stanZJson(doc, kond) {
     const z = ins.zsyp_na_pranie;
     if (z && naParterze) s.meble.push({ id: 'M-zsyp', typ: 'urzadzenie', nazwa: 'Zsyp na pranie', pom: 'kotłownia + pralnia', x: z.srodek.x, y: z.srodek.y,
       w: z.wymiar[0], d: z.wymiar[1], h: 0.6, spod: zaokr(H - 0.6), obrot: 0, kolor: '#c2a079', zJson: 'instalacje.zsyp_na_pranie' });
-    else if (z) s.meble.push({ id: 'MI-zsyp', typ: 'zsyp', nazwa: 'Zsyp do pralni', pom: 'gabinet', x: z.srodek.x, y: z.srodek.y,
+    else if (z && naPietrze) s.meble.push({ id: 'MI-zsyp', typ: 'zsyp', nazwa: 'Zsyp do pralni', pom: 'gabinet', x: z.srodek.x, y: z.srodek.y,
       w: z.wymiar[0], d: z.wymiar[1], h: 0.9, spod: 0, obrot: 90, kolor: '#c2a079', zJson: 'instalacje.zsyp_na_pranie' });
     const sp = doc.schody && doc.schody.na_poddasze;
-    if (sp && !naParterze) s.meble.push({ id: 'MI-spirala', typ: 'spirala', nazwa: 'Schody spiralne na poddasze (poglądowe)', pom: 'hol', x: sp.srodek.x, y: sp.srodek.y,
+    if (sp && naPoddaszu) s.meble.push({ id: 'MA-spirala', typ: 'wyjscie', nazwa: 'Wyjście ze schodów spiralnych (poglądowe)', pom: 'poddasze', x: sp.srodek.x, y: sp.srodek.y,
+      w: sp.srednica, d: sp.srednica, h: 1, spod: 0, obrot: 0, kolor: '#b98f62', zJson: 'schody.na_poddasze' });
+    if (sp && naPietrze) s.meble.push({ id: 'MI-spirala', typ: 'spirala', nazwa: 'Schody spiralne na poddasze (poglądowe)', pom: 'hol', x: sp.srodek.x, y: sp.srodek.y,
       w: sp.srednica, d: sp.srednica, h: H, spod: 0, obrot: 0, kolor: '#b98f62', zJson: 'schody.na_poddasze' });
   }
+  s.meble.forEach(m => { m.h = Math.min(m.h, H); m.spod = zaokr(ogr(m.spod, 0, H - m.h)); });   // nic nie przebija sufitu po obniżeniu kondygnacji
   return s;
 }
 
@@ -2486,8 +2592,8 @@ function przytnijNaroza(sciany) {
 
 function jsonZeStanu() {
   const doc = JSON.parse(JSON.stringify(zrodlo));
-  // Najpierw piętro, potem parter: wspólne kominy i zsyp zapisuje na końcu parter.
-  const zmiany = ['pietro', 'parter'].map(k => zapiszKondygnacje(doc, k, stany[k]));
+  // Od góry w dół: wspólne kominy i zsyp zapisuje na końcu parter.
+  const zmiany = ['poddasze', 'pietro', 'parter'].map(k => zapiszKondygnacje(doc, k, stany[k]));
   if (doc.dokument) {
     doc.dokument.wersja_edytora_3d = WERSJA_EDYTORA;
     doc.dokument.zapis_z_edytora_3d = new Date().toISOString();
@@ -2496,13 +2602,17 @@ function jsonZeStanu() {
   return doc;
 }
 function zapiszKondygnacje(doc, kond, stan) {
+  if (kond === 'poddasze') {
+    doc.kondygnacje.poddasze = doc.kondygnacje.poddasze || { poziom_podlogi: stan.poziom, scianka_kolankowa_nad_wylewka: stan.dach.kol, status: { wysokosci: 'zalozenie_do_potwierdzenia' }, okna: [] };
+    doc.dach = { ...doc.dach, kolor: stan.dach.kolor };
+  }
   const p = doc.kondygnacje[kond], kukielka = kond === aktywny ? biezacaKukielka() : kukielki[kond];
   const NOWY = 'zmienione_w_edytorze_3d';
   let zmianaWymiarow = false;
 
   p.sciany_zewnetrzne = stan.sciany.filter(z => z.strona).map(z => ({ id: z.id, strona: z.strona, grubosc: z.grubosc,
     zakres: { x: z.x.map(v => zaokr(v)), y: z.y.map(v => zaokr(v)) }, kolor_elewacji: z.kolorZew, kolor_wewnatrz: z.kolor }));
-  p.sciany_wewnetrzne.forEach(w => { const z = stan.sciany.find(e => e.id === w.id); if (z) w.kolor = z.kolor; });
+  (p.sciany_wewnetrzne || []).forEach(w => { const z = stan.sciany.find(e => e.id === w.id); if (z) w.kolor = z.kolor; });
 
   const dodane = stan.sciany.filter(z => z.id === 'P-N1');
   if (dodane.length) p.sciany_dodane_w_edytorze = dodane.map(z => ({ id: z.id, opis: 'nadproże nad P-F3 i P-D2', zakres: { x: z.x, y: z.y }, kolor: z.kolor }));
@@ -2625,6 +2735,12 @@ slonce.position.set(-7, 15, 9);
 slonce.castShadow = true;
 slonce.shadow.mapSize.set(4096, 4096);
 Object.assign(slonce.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 40 });
+function ustawSlonce() {
+  const k = zewn ? 1.8 : 1, c = slonce.shadow.camera;
+  slonce.position.set(-7 * k, 15 * k, 9 * k);
+  Object.assign(c, { left: -11 * k, right: 11 * k, top: 11 * k, bottom: -11 * k, far: 40 * k });
+  c.updateProjectionMatrix();
+}
 slonce.shadow.bias = -0.0004;
 slonce.shadow.normalBias = 0.025;
 slonce.shadow.radius = 5;
@@ -2633,8 +2749,22 @@ scena.add(slonce);
 
 // Poziom 0 to podłoga pokazywanej kondygnacji. Na piętrze siatka leży tuż pod stropem,
 // a w widoku z oczu teren opada o całą wysokość parteru.
-const STROP = 0.35;
-const grunt = () => KONDYGNACJE[aktywny].grunt;
+// Strop to różnica między podłogą piętra a sufitem parteru, obie wartości są w pliku.
+const strop = () => Math.max(0.05, stany.pietro.poziom - stany.parter.poziom - stany.parter.H);
+const plyta = () => (zewn || aktywny === 'parter' ? KONDYGNACJE.parter.plyta
+  : aktywny === 'pietro' ? strop() : Math.max(0.05, stany.poddasze.poziom - stany.pietro.poziom - stany.pietro.H));
+// Z zewnątrz każda kondygnacja stoi na swoim poziomie, a osobno pokazywana ma podłogę na zerze.
+const przes = () => (zewn ? stan.poziom - stany.parter.poziom : 0);
+// Wykonuje coś tak, jakby pokazywana była kondygnacja k
+function naPoziomie(k, akcja) {
+  const a = aktywny, s = stan;
+  aktywny = k; stan = stany[k];
+  try { akcja(k); } finally { aktywny = a; stan = s; }
+}
+const pokazane = () => (zewn ? POZIOMY : [aktywny]);
+const przerysujSciany = () => pokazane().forEach(k => naPoziomie(k, () => stan.sciany.forEach(budujSciane)));
+const przerysujOtwory = () => pokazane().forEach(k => naPoziomie(k, () => stan.otwory.forEach(budujOtwor)));
+const grunt = () => -plyta() - 0.01;
 const terenMat = new THREE.MeshBasicMaterial({ color: '#eceeed', polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 });
 
 // dom: grupa w układzie JSON (x, -y), przesunięta tak, by środek domu był w zerze
@@ -2642,17 +2772,19 @@ const dom = new THREE.Group();
 scena.add(dom);
 const gSciany = new THREE.Group(), gOtwory = new THREE.Group(), gMeble = new THREE.Group(),
   gPodlogi = new THREE.Group(), gNazwy = new THREE.Group(), gInne = new THREE.Group(),
-  gTeren = new THREE.Group(), gSufit = new THREE.Group(), gKukielka = new THREE.Group();
-dom.add(gTeren, gSufit, gKukielka, gSciany, gOtwory, gMeble, gPodlogi, gNazwy, gInne);
+  gTeren = new THREE.Group(), gSufit = new THREE.Group(), gKukielka = new THREE.Group(),
+  gDach = new THREE.Group(), gRdzen = new THREE.Group();
+dom.add(gDach, gRdzen, gTeren, gSufit, gKukielka, gSciany, gOtwory, gMeble, gPodlogi, gNazwy, gInne);
 gNazwy.visible = false;
 
 const obrysMat = new THREE.LineBasicMaterial({ color: '#0f8f6b', depthTest: false, transparent: true });
 let obrys = null;
 const obiekty = new Map();  // id elementu -> obiekt w scenie
-const widok = { sciany: true, meble: true, przezroczyste: false, nazwy: false };
+const widok = { sciany: true, meble: true, przezroczyste: false, nazwy: false, dach: { poddasze: 'pol', calosc: 'pelny' } };
+const trybDachu = () => (pov ? 'pelny' : widok.dach[zewn ? 'calosc' : 'poddasze']);
 let doRysowania = true;
 let pov = false, stawianie = false, lot = null;      // tryb widoku z oczu, stawianie kukiełki, przelot kamery
-let kukielki = { parter: null, pietro: null }, kukielka = null, oczy = 1.64;                    // { x, y, yaw, pitch } w metrach i radianach; wysokość oczu
+let kukielki = { parter: null, pietro: null, poddasze: null }, kukielka = null, oczy = 1.64;                    // { x, y, yaw, pitch } w metrach i radianach; wysokość oczu
 const odswiez = (cienie = true) => { doRysowania = true; if (cienie) renderer.shadowMap.needsUpdate = true; };
 
 const mat = (kolor, opcje = {}) => new THREE.MeshStandardMaterial({ color: kolor, roughness: 0.82, metalness: 0, ...opcje });
@@ -2690,10 +2822,83 @@ function walec(rodzic, r1, r2, h, x, y, z, material, odcinki = 28) {
 
 /* ---------- Ściany ---------- */
 // Lokalny układ ściany: u wzdłuż (na wschód lub północ), v w górę, n w poprzek (na południe lub wschód).
+// Wysokość ściany do narysowania. Z zewnątrz ściana sięga podłogi następnej kondygnacji, więc elewacja jest ciągła.
+function wysSciany(sc) {
+  if (stan.kond === 'poddasze') {
+    if (!sc.strona) return stan.H;
+    if (sc.strona === 'N') return podPolacia(stan.B - stan.g);
+    if (sc.strona === 'S') return Math.max(stan.dach.x ? podLukarna(stan.g) + 0.1 : stan.dach.kol, ...stan.otwory.filter(o => o.sciana === sc.id).map(o => o.spod + o.h + 0.05));
+    return stan.H;
+  }
+  if (!zewn || !sc.strona) return stan.H;
+  return stany[POZIOMY[POZIOMY.indexOf(stan.kond) + 1]].poziom - stan.poziom;
+}
+// Najwyżej tak wysoko może sięgać otwór
+const pulap = sc => (stan.kond === 'poddasze' && sc.strona === 'S' && stan.dach.x ? zaokr(podLukarna(stan.g) + 0.1, 2) : stan.H);
+const opcjeSciany = () => (widok.przezroczyste && !zewn ? { transparent: true, opacity: 0.2, depthWrite: false } : {});
+function krawedzie(geo, zostaw) {
+  const e = new THREE.EdgesGeometry(geo, 20);
+  if (zewn) {     // z zewnątrz bez linii na stykach kondygnacji i narożnych ścian
+    const p = e.attributes.position.array, q = [];
+    for (let i = 0; i < p.length; i += 6) if (zostaw([p[i], p[i + 1], p[i + 2]], [p[i + 3], p[i + 4], p[i + 5]])) q.push(...p.slice(i, i + 6));
+    e.setAttribute('position', new THREE.Float32BufferAttribute(q, 3));
+  }
+  return new THREE.LineSegments(e, new THREE.LineBasicMaterial({ color: '#6b6255', transparent: true, opacity: widok.przezroczyste && !zewn ? 0.55 : 0.28 }));
+}
+// Bryła z wielokąta w płaszczyźnie (y, wysokość), od x0 do x1. Zwraca pozycje wierzchołków w układzie domu.
+function wytnij(punkty, otwory, x0, x1) {
+  const k = new THREE.Shape(punkty.map(q => new THREE.Vector2(...q)));
+  otwory.forEach(o => k.holes.push(new THREE.Path(o.map(q => new THREE.Vector2(...q)))));
+  const g = new THREE.ExtrudeGeometry(k, { depth: x1 - x0, bevelEnabled: false });
+  g.rotateY(Math.PI / 2); g.translate(x0, 0, 0);
+  const p = Array.from((g.index ? g.toNonIndexed() : g).attributes.position.array);
+  g.dispose();
+  return p;
+}
+function brylaZGrup(kosze, materialy) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(kosze.flat(), 3));
+  let start = 0;
+  kosze.forEach((k, i) => { geo.addGroup(start, k.length / 3, i); start += k.length / 3; });
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, materialy), pelna = !materialy[0].transparent;
+  m.castShadow = m.receiveShadow = pelna;
+  return m;
+}
+// Ściana szczytowa na poddaszu: trójkąt pod połaciami
+function budujSzczyt(sc) {
+  const s = stan, d = s.dach, zach = sc.strona === 'W', e = 0.01;
+  const y0 = s.g - 0.004, y1 = s.B - s.g + 0.004;   // zakładka, żeby na styku ścian nie było szpary
+  const obrys = [[y0, 0], [y1, 0], [y1, podPolacia(y1)], [d.kal, podPolacia(d.kal)], [y0, podPolacia(y0)]];
+  const otw = s.otwory.filter(o => o.sciana === sc.id).map(o => [[o.cy - o.w / 2, Math.max(e, o.spod)], [o.cy + o.w / 2, Math.max(e, o.spod)], [o.cy + o.w / 2, o.spod + o.h], [o.cy - o.w / 2, o.spod + o.h]]);
+  const [a, b] = sc.x, sr = (a + b) / 2, op = opcjeSciany();
+  const wew = wytnij(obrys, otw, ...(zach ? [sr, b] : [a, sr])), zew = wytnij(obrys, otw, ...(zach ? [a - s.oc, sr] : [sr, b + s.oc]));
+  const m = brylaZGrup([wew, zew], [mat(zewn ? sc.kolorZew : sc.kolor, op), mat(sc.kolorZew, op)]), xz = zach ? a - s.oc : b + s.oc;
+  const blisko = (u, v) => Math.abs(u - v) < 0.002;
+  m.add(krawedzie(m.geometry, (p, q) => blisko(p[0], xz) && blisko(q[0], xz) && !(blisko(p[1], 0) && blisko(q[1], 0)) &&
+    ![-y0, -y1].some(z => blisko(p[2], z) && blisko(q[2], z))));
+  m.position.y = przes();
+  podmien(sc.id, gSciany, m);
+}
+// Boki lukarny, trójkąty między połacią a dachem lukarny. Należą do ściany południowej.
+function bokiLukarny(sc, rodzic) {
+  const s = stan, d = s.dach;
+  if (!d.x) return;
+  const y = s.g - 0.004, p = [[y, podPolacia(y)], [d.kal, podPolacia(d.kal)], [y, podLukarna(y)]], pol = BOK_LUKARNY / 2, op = opcjeSciany();
+  [[d.x[0], d.x[0] + pol, d.x[0] + 2 * pol], [d.x[1], d.x[1] - pol, d.x[1] - 2 * pol]].forEach(([z, sr, w]) => {
+    const m = brylaZGrup([wytnij(p, [], Math.min(sr, w), Math.max(sr, w)), wytnij(p, [], Math.min(z, sr), Math.max(z, sr))], [mat(zewn ? sc.kolorZew : sc.kolor, op), mat(sc.kolorZew, op)]);
+    m.position.set(-rodzic.position.x, 0, -rodzic.position.z);
+    rodzic.add(m);
+  });
+}
 function budujSciane(sc) {
+  if (zewn && !sc.strona) return;
+  const poddasze = stan.kond === 'poddasze';
+  if (poddasze && (sc.strona === 'W' || sc.strona === 'E')) { budujSzczyt(sc); return; }
   // Ściana zewnętrzna dostaje od zewnątrz ocieplenie; ściany N i S zamykają nim także naroża.
-  const oc = sc.strona ? stan.oc : 0, naroza = sc.strona && sc.os === 'x' ? oc : 0;
-  const [r0, r1] = wzdluz(sc), u0 = r0 - naroza, u1 = r1 + naroza, t = grub(sc), H = stan.H, tol = 0.015;
+  const oc = sc.strona ? stan.oc : 0, naroza = !sc.strona ? 0 : sc.os === 'x' ? oc : zewn ? 0.004 : 0;   // z zewnątrz mała zakładka zamyka szparę na styku
+  const [r0, r1] = wzdluz(sc), u0 = r0 - naroza, u1 = r1 + naroza, t = grub(sc), H = wysSciany(sc), tol = 0.015;
+  const dol = zewn && stan.kond === 'parter' ? -plyta() : 0;   // cokół
   const dziury = stan.otwory.filter(o => o.sciana === sc.id).map(o => {
     const c = sc.os === 'x' ? o.cx : o.cy;
     return [c - o.w / 2, c + o.w / 2, o.spod, o.spod + o.h];
@@ -2704,14 +2909,17 @@ function budujSciane(sc) {
     if (Math.abs(a[1] - u1) < tol) a[1] = u1;
     dziury.forEach((b, k) => { if (i !== k && Math.abs(a[1] - b[0]) < tol) a[1] = b[0]; });
   });
+  // Obok lukarny ściana południowa kończy się na ściance kolankowej.
+  if (poddasze && sc.strona === 'S' && stan.dach.x) dziury.push([u0 - 1, stan.dach.x[0], stan.dach.kol, H + 1], [stan.dach.x[1], u1 + 1, stan.dach.kol, H + 1]);
   const uniq = l => [...new Set(l.map(v => zaokr(v, 4)))].sort((a, b) => a - b);
   const U = uniq([u0, u1, ...dziury.flatMap(d => [ogr(d[0], u0, u1), ogr(d[1], u0, u1)])]);
-  const V = uniq([0, H, ...dziury.flatMap(d => [ogr(d[2], 0, H), ogr(d[3], 0, H)])]);
+  const V = uniq([dol, H, ...dziury.flatMap(d => [ogr(d[2], dol, H), ogr(d[3], dol, H)])]);
   const pelne = (i, j) => {
     if (i < 0 || j < 0 || i >= U.length - 1 || j >= V.length - 1) return false;
     const u = (U[i] + U[i + 1]) / 2, v = (V[j] + V[j + 1]) / 2;
     return !dziury.some(d => u > d[0] && u < d[1] && v > d[2] && v < d[3]);
   };
+  const lico = u => poddasze && sc.strona === 'S' && stan.dach.x && stan.dach.x.some(x => Math.abs(x - u) < 0.001);   // boczne krawędzie lukarny
   // Grupy materiałów: 0 wnętrze i ościeża, 1 elewacja, 2 wierzch
   const kosze = [[], [], []];
   const n0 = -t / 2 - (sc.strona === 'N' || sc.strona === 'W' ? oc : 0), n1 = t / 2 + (sc.strona === 'S' || sc.strona === 'E' ? oc : 0), su = (u0 + u1) / 2;
@@ -2725,8 +2933,8 @@ function budujSciane(sc) {
     quad(sciankaZewPlus ? 1 : 0, [a, c, n1], [b, c, n1], [b, d, n1], [a, d, n1]);
     quad(sciankaZewMinus ? 1 : 0, [b, c, n0], [a, c, n0], [a, d, n0], [b, d, n0]);
     pasy.forEach(([p, q, k]) => {
-      if (!pelne(i - 1, j)) quad(i === 0 && sc.strona ? 1 : k, [a, c, p], [a, c, q], [a, d, q], [a, d, p]);
-      if (!pelne(i + 1, j)) quad(i === U.length - 2 && sc.strona ? 1 : k, [b, c, q], [b, c, p], [b, d, p], [b, d, q]);
+      if (!pelne(i - 1, j)) quad((i === 0 || lico(U[i])) && sc.strona ? 1 : k, [a, c, p], [a, c, q], [a, d, q], [a, d, p]);
+      if (!pelne(i + 1, j)) quad((i === U.length - 2 || lico(U[i + 1])) && sc.strona ? 1 : k, [b, c, q], [b, c, p], [b, d, p], [b, d, q]);
       if (!pelne(i, j + 1)) quad(j === V.length - 2 ? 2 : k, [a, d, q], [b, d, q], [b, d, p], [a, d, p]);
       if (!pelne(i, j - 1)) quad(k, [a, c, p], [b, c, p], [b, c, q], [a, c, q]);
     });
@@ -2736,22 +2944,24 @@ function budujSciane(sc) {
   let start = 0;
   kosze.forEach((k, i) => { const ile = k.length / 3; if (ile) geo.addGroup(start, ile, i); start += ile; });
   geo.computeVertexNormals();
-  const przez = widok.przezroczyste;
-  const op = przez ? { transparent: true, opacity: 0.2, depthWrite: false } : {};
-  const siatka = new THREE.Mesh(geo, [mat(sc.kolor, op), mat(sc.kolorZew || sc.kolor, op), mat(ciemniej(sc.kolorZew || sc.kolor, 0.72), op)]);
+  const op = opcjeSciany(), przez = !!op.transparent;
+  const siatka = new THREE.Mesh(geo, [mat(zewn ? sc.kolorZew : sc.kolor, op), mat(sc.kolorZew || sc.kolor, op), mat(ciemniej(sc.kolorZew || sc.kolor, 0.72), op)]);
   siatka.castShadow = !przez; siatka.receiveShadow = !przez;
-  siatka.position.set(sc.os === 'x' ? su : (sc.x[0] + sc.x[1]) / 2, 0, sc.os === 'x' ? -(sc.y[0] + sc.y[1]) / 2 : -su);
+  siatka.position.set(sc.os === 'x' ? su : (sc.x[0] + sc.x[1]) / 2, przes(), sc.os === 'x' ? -(sc.y[0] + sc.y[1]) / 2 : -su);
   if (sc.os === 'y') siatka.rotation.y = Math.PI / 2;
-  siatka.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20),
-    new THREE.LineBasicMaterial({ color: '#6b6255', transparent: true, opacity: przez ? 0.55 : 0.28 })));
+  const nz = sciankaZewPlus ? n1 : n0, blisko = (a, b) => Math.abs(a - b) < 0.002;
+  siatka.add(krawedzie(geo, (a, b) => blisko(a[2], nz) && blisko(b[2], nz) && ![dol, H].some(v => blisko(a[1], v) && blisko(b[1], v)) &&
+    !(sc.os === 'y' && [u0 - su, u1 - su].some(u => blisko(a[0], u) && blisko(b[0], u)))));
+  if (poddasze && sc.strona === 'S') bokiLukarny(sc, siatka);
   podmien(sc.id, gSciany, siatka);
 }
 
 /* ---------- Okna, doświetla, drzwi, przejścia ---------- */
 function budujOtwor(o) {
   const sc = stan.sciany.find(z => z.id === o.sciana);
+  if (zewn && !sc.strona) return;
   const g = new THREE.Group();
-  g.position.set(o.cx, o.spod, -o.cy);
+  g.position.set(o.cx, o.spod + przes(), -o.cy);
   if (sc.os === 'y') g.rotation.y = Math.PI / 2;
   const { w, h, d } = o;
   if (o.rodzaj === 'przejscie') {
@@ -3040,6 +3250,21 @@ const MEBLE = {
       walec(s, 0.009, 0.009, Math.min(0.9, m.h * 0.36), Math.sin((i + 0.5) * kat) * r * 0.95, (m.h - 0.01) * (i + 1) / n - 0.01, Math.cos((i + 0.5) * kat) * r * 0.95, k.czarny, 8);
     }
     walec(g, 0.04, 0.04, m.h, 0, 0, 0, k.czarny, 16);
+  },
+  // Otwór w podłodze poddasza: balustrada z przejściem od wschodu, a niżej schody z piętra
+  wyjscie(g, m, k) {
+    const s = new THREE.Group(); s.scale.set(m.w / 2, 1, m.d / 2); g.add(s);
+    const od = 0.65, ile = Math.PI * 2 - 2 * od, n = 14;
+    [m.h - 0.02, m.h / 2].forEach(y => {
+      const t = new THREE.Mesh(new THREE.TorusGeometry(1.02, 0.03, 8, 48, ile), k.glowny);
+      t.rotation.set(-Math.PI / 2, 0, od); t.position.y = y; t.castShadow = true; s.add(t);
+    });
+    for (let i = 0; i <= n; i++) { const a = od + ile * i / n; walec(s, 0.02, 0.02, m.h - 0.02, Math.cos(a) * 1.02, 0, -Math.sin(a) * 1.02, k.czarny, 8); }
+    const drop = stany.poddasze.poziom - stany.pietro.poziom, sch = new THREE.Group();
+    MEBLE.spirala(sch, { ...m, h: drop }, k);
+    sch.position.y = -drop; g.add(sch);
+    const sz = new THREE.Mesh(new THREE.CylinderGeometry(1.01, 1.01, drop, 48), mat('#e4ddd0', { side: THREE.BackSide }));
+    sz.position.y = -drop / 2 - 0.002; s.add(sz);
   }
 };
 
@@ -3077,6 +3302,15 @@ function plotno(wzor) {
       });
       x.fillStyle = 'rgba(70,45,20,.42)'; x.fillRect(0, i * 64, 512, 2);
     }
+  } else if (wzor === 'dach') {                // dachówka: rzędy co 30 cm, przesunięte co drugi
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      const v = 226 + Math.floor(los() * 29);
+      x.fillStyle = `rgb(${v},${v},${v})`;
+      [0, 512].forEach(o => x.fillRect(j * 128 + (i % 2) * 64 - o, i * 128, 128, 128));
+      x.fillStyle = 'rgba(40,20,10,.22)';
+      [0, 512].forEach(o => x.fillRect(j * 128 + (i % 2) * 64 - o, i * 128, 3, 128));
+      if (j === 3) { x.fillStyle = 'rgba(40,20,10,.38)'; x.fillRect(0, i * 128 + 120, 512, 8); }
+    }
   } else {                                     // kafel tekstury = 1,2 x 1,2 m, płytki 60 cm
     x.fillStyle = 'rgba(80,75,65,.42)';
     [0, 256].forEach(o => { x.fillRect(o, 0, 3, 512); x.fillRect(0, o, 512, 3); });
@@ -3105,16 +3339,33 @@ function plat(x, y, poziom, material) {
   m.receiveShadow = true;
   return m;
 }
+// Gdy górny bieg ma mniej stopni niż na rzucie, kończy się przed krawędzią klatki.
+// Brakujący kawałek jest wtedy podłogą piętra, inaczej nad ostatnim stopniem byłaby dziura.
+function dojscie() {
+  const s = stany.parter.schody;
+  if (!s) return null;
+  const y = s.yPodest - (s.n - s.naPodest - 1) * s.stopien;
+  return y > KLATKA.y[0] + 0.02 ? { x: [s.dzielaca[1], KLATKA.x[1]], y: [KLATKA.y[0], y] } : null;
+}
 // Prostokąty podłogi z pominięciem klatki schodowej
 function pasyPodlogi() {
-  const { x, y } = KLATKA, a = -stan.oc, L = stan.L + stan.oc, B = stan.B + stan.oc;
-  return aktywny === 'pietro' ? [[[a, L], [a, y[0]]], [[a, L], [y[1], B]], [[a, x[0]], y], [[x[1], L], y]] : [[[a, L], [a, B]]];
+  const { x, y } = KLATKA, a = -stan.oc, L = stan.L + stan.oc, B = stan.B + stan.oc, d = dojscie();
+  return aktywny === 'pietro' ? [...(d ? [[d.x, d.y]] : []), [[a, L], [a, y[0]]], [[a, L], [y[1], B]], [[a, x[0]], y], [[x[1], L], y]] : [[[a, L], [a, B]]];
 }
 function budujPodloge() {
   const g = new THREE.Group();
-  const gr = KONDYGNACJE[aktywny].plyta, strop = mat('#b9b3a7'), posadzka = podlogaMat(stan.podloga.kolor, 'deski');
-  pasyPodlogi().forEach(([x, y]) => {
-    pudelko(g, x[1] - x[0], gr - 0.005, y[1] - y[0], (x[0] + x[1]) / 2, -gr, -(y[0] + y[1]) / 2, strop);
+  const gr = plyta(), beton = mat('#b9b3a7'), posadzka = podlogaMat(stan.podloga.kolor, 'deski');
+  if (aktywny === 'poddasze') {
+    const a = -stan.oc, L = stan.L + stan.oc, B = stan.B + stan.oc, w = stan.meble.find(m => m.typ === 'wyjscie');
+    const k = new THREE.Shape([[a, a], [L, a], [L, B], [a, B]].map(q => new THREE.Vector2(...q)));
+    if (w) k.holes.push(new THREE.Path().absellipse(w.x, w.y, w.w / 2, w.d / 2, 0, Math.PI * 2, true));
+    const bryla = new THREE.ExtrudeGeometry(k, { depth: gr - 0.005, bevelEnabled: false, curveSegments: 40 }), wierzch = new THREE.ShapeGeometry(k, 40);
+    bryla.rotateX(-Math.PI / 2); wierzch.rotateX(-Math.PI / 2);
+    const b = new THREE.Mesh(bryla, beton), p = new THREE.Mesh(wierzch, posadzka);
+    b.position.y = -gr; b.castShadow = b.receiveShadow = p.receiveShadow = true;
+    g.add(b, p);
+  } else pasyPodlogi().forEach(([x, y]) => {
+    pudelko(g, x[1] - x[0], gr - 0.005, y[1] - y[0], (x[0] + x[1]) / 2, -gr, -(y[0] + y[1]) / 2, beton);
     g.add(plat(x, y, 0, posadzka));
   });
   podmien('podloga', gPodlogi, g);
@@ -3125,7 +3376,7 @@ function budujSchody() {
   const s = stan.schody;
   if (!s) return;
   const g = new THREE.Group(), stopnica = mat(s.kolor), pod = mat(ciemniej(s.kolor, 0.78));
-  const naPodest = Math.ceil(s.n / 2), hs = s.hs, gl = s.stopien;   // 19 wysokości: 10 do spocznika, 9 dalej
+  const naPodest = s.naPodest, hs = s.hs, gl = s.stopien;   // naPodest = liczba wysokości do spocznika
   const lewy = [s.x[0], s.dzielaca[0]], prawy = [s.dzielaca[1], s.x[1]];
   const stopien = (zx, y0, y1, gora, grubosc) => {
     const w = zx[1] - zx[0] - 0.01, cx = (zx[0] + zx[1]) / 2, d = y1 - y0, z = -(y0 + y1) / 2, b = Math.min(grubosc, gora);
@@ -3138,7 +3389,7 @@ function budujSchody() {
   if (aktywny === 'parter') { podmien('schody', gInne, g); return; }
   g.position.y = -stan.poziom;   // schody zaczynają się na parterze
   // Obudowa klatki na parterze, widoczna tylko od środka
-  const y0 = s.yPodest - naPodest * gl, hd = stan.poziom - STROP;
+  const y0 = s.yPodest - naPodest * gl, hd = stan.poziom - strop();
   const sz = new THREE.Mesh(new THREE.BoxGeometry(KLATKA.x[1] - s.x[0], hd, s.yKoniec - y0), mat('#e4ddd0', { side: THREE.BackSide }));
   sz.position.set((s.x[0] + KLATKA.x[1]) / 2, hd / 2, -(y0 + s.yKoniec) / 2);
   sz.receiveShadow = true;
@@ -3191,7 +3442,7 @@ function budujTeren() {
   const r = pov ? 900 : 140;
   gTeren.position.y = pov ? -stan.poziom - 0.16 : grunt();
   const k = new THREE.Shape([[-r, -r], [r, -r], [r, r], [-r, r]].map(q => new THREE.Vector2(...q)));
-  if (!pov && aktywny === 'pietro') k.holes.push(new THREE.Path([[0.3, 0.3], [0.3, stan.B - 0.3], [stan.L - 0.3, stan.B - 0.3], [stan.L - 0.3, 0.3]].map(q => new THREE.Vector2(...q))));
+  if (!pov && !zewn && aktywny !== 'parter') k.holes.push(new THREE.Path([[0.3, 0.3], [0.3, stan.B - 0.3], [stan.L - 0.3, stan.B - 0.3], [stan.L - 0.3, 0.3]].map(q => new THREE.Vector2(...q))));
   const geo = new THREE.ShapeGeometry(k);
   geo.rotateX(-Math.PI / 2);
   const cien = new THREE.Mesh(geo.clone(), cienMat);
@@ -3206,6 +3457,7 @@ const cienMat = new THREE.ShadowMaterial({ opacity: 0.16, depthWrite: false });
 function budujSufit() {
   [...gSufit.children].forEach(usun);
   if (!pov) return;
+  if (aktywny === 'poddasze') { bryly(-stan.poziom, stan.poziom - plyta()); return; }   // sufitem są tu skosy z budujDach()
   const k = new THREE.Shape([[0, 0], [stan.L, 0], [stan.L, stan.B], [0, stan.B]].map(q => new THREE.Vector2(...q)));
   const sp = stan.meble.find(m => m.typ === 'spirala');
   if (sp) {
@@ -3221,6 +3473,8 @@ function budujSufit() {
     const szyb = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [0, 1, 2, 3, 4, 5].map(i => mat('#efeae0', { side: THREE.BackSide, visible: i !== 3, emissive: '#efeae0', emissiveIntensity: 0.12 })));
     szyb.position.set((x[0] + x[1]) / 2, stan.H + h / 2, -(y[0] + y[1]) / 2);
     gSufit.add(szyb);
+    const dj = dojscie();
+    if (dj) pudelko(gSufit, dj.x[1] - dj.x[0], strop(), dj.y[1] - dj.y[0], (dj.x[0] + dj.x[1]) / 2, stan.H, -(dj.y[0] + dj.y[1]) / 2, mat('#f6f3ec', { emissive: '#f6f3ec', emissiveIntensity: 0.28 }));
   }
   const geo = new THREE.ShapeGeometry(k, 48);
   geo.rotateX(-Math.PI / 2);
@@ -3229,13 +3483,91 @@ function budujSufit() {
   s.position.y = stan.H;
   s.castShadow = true;
   gSufit.add(s);
-  const naParterze = aktywny === 'parter', dol = naParterze ? stan.H + 0.01 : -stan.poziom;
-  const hd = naParterze ? stany.pietro.poziom + stany.pietro.H - dol : stan.poziom - STROP, mur = mat(stan.sciany[0].kolorZew);
-  const o = stan.oc;
+  if (aktywny === 'parter') bryly(stan.H + 0.01, stany.pietro.poziom + stany.pietro.H - stan.H - 0.01);
+  else bryly(-stan.poziom, stan.poziom - strop());
+}
+// Ściany sąsiednich kondygnacji, widoczne przez okna
+function bryly(dol, hd) {
+  const o = stan.oc, mur = mat(stan.sciany[0].kolorZew);
   [0.1 - o, stan.B - 0.1 + o].forEach(y => pudelko(gSufit, stan.L + 2 * o, hd, 0.2, stan.L / 2, dol, -y, mur));
   [0.1 - o, stan.L - 0.1 + o].forEach(x => pudelko(gSufit, 0.2, hd, stan.B - 0.4 + 2 * o, x, dol, -stan.B / 2, mur));
 }
 
+/* ---------- Dach ---------- */
+// Płyta połaci: od y0 do y1 i od x0 do x1, spod(y) to wysokość spodu
+function plytaDachu(x0, x1, y0, y1, spod, gr, materialy) {
+  const wierzch = [], uv = [], reszta = [], dl = Math.hypot(y1 - y0, spod(y1) - spod(y0));
+  const P = (x, y, g) => [x, spod(y) + (g ? gr : 0), -y];
+  const q = (k, a, b, c, d) => k.push(...a, ...b, ...c, ...a, ...c, ...d);
+  q(wierzch, P(x0, y0, 1), P(x1, y0, 1), P(x1, y1, 1), P(x0, y1, 1));
+  [[x0, 0], [x1, 0], [x1, dl], [x0, 0], [x1, dl], [x0, dl]].forEach(v => uv.push(...v));
+  q(reszta, P(x0, y1), P(x1, y1), P(x1, y0), P(x0, y0));
+  q(reszta, P(x0, y0), P(x1, y0), P(x1, y0, 1), P(x0, y0, 1));
+  q(reszta, P(x1, y1), P(x0, y1), P(x0, y1, 1), P(x1, y1, 1));
+  q(reszta, P(x1, y0), P(x1, y1), P(x1, y1, 1), P(x1, y0, 1));
+  q(reszta, P(x0, y1), P(x0, y0), P(x0, y0, 1), P(x0, y1, 1));
+  const m = brylaZGrup([wierzch, reszta], materialy);
+  m.geometry.setAttribute('uv', new THREE.Float32BufferAttribute([...uv, ...new Array(reszta.length / 3 * 2).fill(0)], 2));
+  return m;
+}
+function budujDach() {
+  usun(obiekty.get('dach'));
+  obiekty.delete('dach');
+  const tryb = trybDachu();
+  if (!(zewn || aktywny === 'poddasze') || tryb === 'brak') return;
+  const s = stany.poddasze, d = s.dach, g = new THREE.Group(), gr = grubDachu(s), pol = tryb === 'pol', o = s.oc + OKAP;
+  const op = pol ? { transparent: true, opacity: 0.3, depthWrite: false } : {};
+  const plyty = (x0, x1, y0, y1, spod) => {
+    const pokrycie = podlogaMat(d.kolor, 'dach'), drewno = mat(pol ? d.kolor : '#a67a4f', op);
+    Object.assign(pokrycie, op);
+    g.add(plytaDachu(x0, x1, y0, y1, spod, gr, [pokrycie, drewno]));
+  };
+  const pp = y => podPolacia(y, s), pl = y => podLukarna(y, s);
+  plyty(-o, s.L + o, d.kal, s.B + o, pp);
+  if (d.x) {
+    plyty(-o, d.x[0], -o, d.kal, pp);
+    plyty(d.x[1], s.L + o, -o, d.kal, pp);
+    plyty(d.x[0] - 0.25, d.x[1] + 0.25, -o, d.kal, pl);
+  } else plyty(-o, s.L + o, -o, d.kal, pp);
+  // Wykończone skosy od środka
+  if (!zewn && !pol) {
+    const skos = mat('#f6f3ec', { emissive: '#f6f3ec', emissiveIntensity: 0.28 });
+    const k = [], e = 0.006, cz = (x0, x1, y0, y1, f) => { const P = (x, y) => [x, f(y) - e, -y]; k.push(...P(x0, y1), ...P(x1, y1), ...P(x1, y0), ...P(x0, y1), ...P(x1, y0), ...P(x0, y0)); };
+    cz(s.g, s.L - s.g, d.kal, s.B - s.g, pp);
+    if (d.x) {
+      cz(s.g, d.x[0] + BOK_LUKARNY, s.g, d.kal, pp); cz(d.x[1] - BOK_LUKARNY, s.L - s.g, s.g, d.kal, pp);
+      cz(d.x[0] + BOK_LUKARNY, d.x[1] - BOK_LUKARNY, s.g, d.kal, pl);
+    } else cz(s.g, s.L - s.g, s.g, d.kal, pp);
+    const m = brylaZGrup([k], [skos]);
+    m.castShadow = false;
+    g.add(m);
+  }
+  // Kominy ponad dachem. Z zewnątrz przez półprzezroczysty dach widać też ich część na poddaszu.
+  s.meble.filter(m => m.typ === 'komin').forEach(m => {
+    const dol = zewn && pol ? 0 : podDachem(m.x, m.y, s), gora = pp(d.kal) + gr + 0.6, c = mat(m.kolor);
+    pudelko(g, m.w, gora - dol, m.d, m.x, dol, -m.y, c);
+    pudelko(g, m.w + 0.1, 0.07, m.d + 0.1, m.x, gora, -m.y, mat(ciemniej(m.kolor, 0.7)));
+  });
+  g.position.y = zewn ? s.poziom - stany.parter.poziom : 0;
+  podmien('dach', gDach, g);
+}
+
+// Widok z zewnątrz: za szybami jest pełna, ciemna bryła, więc wnętrza nie widać.
+function budujRdzen() {
+  [...gRdzen.children].forEach(usun);
+  if (!zewn) return;
+  const { L, B, g } = stan, e = 0.01, cien = new THREE.MeshBasicMaterial({ color: '#4a585c' }), pd = stany.poddasze, zero = stany.parter.poziom;
+  pudelko(gRdzen, L - 2 * (g + e), pd.poziom - zero - 0.02, B - 2 * (g + e), L / 2, 0, -B / 2, cien);
+  const pod = mat(pd.podloga.kolor);
+  pudelko(gRdzen, L - 2 * g, 0.02, B - 2 * g, L / 2, pd.poziom - zero - 0.02, -B / 2, pod, false);
+  if (trybDachu() === 'pelny' && pd.dach.x) pudelko(gRdzen, pd.dach.x[1] - pd.dach.x[0], podLukarna(g), 0.02, (pd.dach.x[0] + pd.dach.x[1]) / 2, pd.poziom - zero, -g - 0.02, cien, false);
+}
+
+function pokazGrupy() {
+  gSciany.visible = gOtwory.visible = zewn || widok.sciany;
+  gMeble.visible = widok.meble;
+  gNazwy.visible = widok.nazwy && !pov && !zewn;
+}
 function budujWszystko() {
   obiekty.forEach(usun);
   obiekty.clear();
@@ -3244,6 +3576,11 @@ function budujWszystko() {
   budujOtoczenie();
   budujTeren();
   budujSufit();
+  ustawSlonce();
+  budujRdzen();
+  budujDach();
+  pokazGrupy();
+  if (zewn) { przerysujSciany(); przerysujOtwory(); odswiez(); return; }
   budujPodloge();
   stan.pomieszczenia.forEach(r => {
     budujPomieszczenie(r);
@@ -3268,8 +3605,14 @@ function budujWszystko() {
    ===================================================================== */
 let zaznaczony = null;
 
+const poziomId = id => (id === 'dach' ? 'poddasze' : POZIOMY.find(k => stany[k].sciany.some(e => e.strona && e.id === id) ||
+  stany[k].otwory.some(o => o.id === id && stany[k].sciany.find(e => e.id === o.sciana).strona)));
 function znajdz(id) {
   if (!id) return null;
+  const k = zewn ? poziomId(id) : aktywny;
+  if (!k) return null;
+  const stan = stany[k];
+  if (id === 'dach') return k === 'poddasze' ? { rodzaj: 'dach', el: stan.dach } : null;
   if (id === 'podloga') return { rodzaj: 'podloga', el: stan.podloga };
   if (id === 'schody') return stan.schody ? { rodzaj: 'schody', el: stan.schody } : null;
   for (const [rodzaj, lista] of [['sciana', stan.sciany], ['otwor', stan.otwory], ['mebel', stan.meble], ['pomieszczenie', stan.pomieszczenia]]) {
@@ -3285,7 +3628,11 @@ function rysujObrys() {
   if (!ob) return;
   let geo, rodzic = ob, srodek = 0;
   if (z.rodzaj === 'sciana') geo = new THREE.EdgesGeometry(ob.geometry, 20);
-  else if (ob.userData.bryla) {
+  else if (z.rodzaj === 'dach') {      // krawędzie wszystkich połaci
+    const p = ob.children.filter(m => m.geometry.groups.length === 2 && Array.isArray(m.material)).flatMap(m => { const e = new THREE.EdgesGeometry(m.geometry, 20), q = Array.from(e.attributes.position.array); e.dispose(); return q; });
+    geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  } else if (ob.userData.bryla) {
     const [w, h, d] = ob.userData.bryla, b = new THREE.BoxGeometry(w + 0.02, h + 0.02, d + 0.02);
     geo = new THREE.EdgesGeometry(b); b.dispose(); srodek = h / 2;
   } else {
@@ -3301,8 +3648,14 @@ function rysujObrys() {
   rodzic.add(obrys);
 }
 
+function ustawAktywny(k) {
+  if (k === aktywny) return;
+  kukielki[aktywny] = kukielka;
+  aktywny = k; stan = stany[k]; kukielka = kukielki[k];
+}
 function zaznacz(id) {
   zaznaczony = znajdz(id) ? id : null;
+  if (zewn && zaznaczony) ustawAktywny(poziomId(id));
   rysujObrys();
   pokazWlasciwosci();
   odswiez(false);
@@ -3312,14 +3665,20 @@ const promien = new THREE.Raycaster();
 function idPodKursorem(ev) {
   const r = renderer.domElement.getBoundingClientRect();
   promien.setFromCamera(new THREE.Vector2((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1), kamera);
-  const cele = [gPodlogi, gInne];
-  if (widok.sciany) cele.push(gSciany, gOtwory);
+  const cele = zewn ? [gDach, gRdzen] : [gPodlogi, gInne, gDach], pol = trybDachu() === 'pol';
+  if (zewn || widok.sciany) cele.push(gSciany, gOtwory);
   if (widok.meble) cele.push(gMeble);
-  const trafienia = promien.intersectObjects(cele, true).filter(t => t.object.isMesh).map(t => {
+  let trafienia = promien.intersectObjects(cele, true).filter(t => t.object.isMesh).map(t => {
     let o = t.object;
     while (o && !o.userData.id) o = o.parent;
     return o && o.userData.id;
-  }).filter(id => znajdz(id));
+  });
+  if (zewn) {     // liczy się tylko to, co naprawdę widać; przez półprzezroczysty dach można kliknąć dalej
+    const id = trafienia.find(i => !(pol && i === 'dach'));
+    return znajdz(id) ? id : pol && trafienia.includes('dach') ? 'dach' : null;
+  }
+  trafienia = trafienia.filter(id => znajdz(id));
+  if (pol && trafienia.some(i => i !== 'dach')) trafienia = trafienia.filter(i => i !== 'dach');
   if (!trafienia.length) return null;
   // Przez półprzezroczystą ścianę można kliknąć mebel, okno lub drzwi za nią.
   if (widok.przezroczyste) {
@@ -3363,7 +3722,7 @@ function cofnij() {
   if (!historia.length) return;
   const [gdzie, bylo] = historia.pop();
   stany = JSON.parse(bylo);
-  if (gdzie !== aktywny) przelaczPoziom(gdzie);   // pokazujemy to piętro, którego dotyczyła zmiana
+  if (zewn) ustawAktywny(gdzie); else if (gdzie !== aktywny) przelaczPoziom(gdzie);   // pokazujemy to piętro, którego dotyczyła zmiana
   stan = stany[aktywny];
   $('cofnij').disabled = !historia.length;
   niezapisane = true;
@@ -3430,35 +3789,42 @@ function przyciskWszystkie(t, akcja) {
   wl.append(b);
 }
 
+const nazwaPodlogi = () => 'Podłoga: ' + KONDYGNACJE[aktywny].hol + (stan.dach ? '' : ' i progi');
 function pokazWlasciwosci() {
   wl.replaceChildren();
   odswiezaniePol = [];
   $('lista').value = zaznaczony || '';
   const z = znajdz(zaznaczony);
-  if (!z) { wl.append(el('p', 'notka', 'Kliknij ścianę, okno, drzwi, podłogę lub mebel w scenie albo wybierz element z listy.')); wl.lastChild.style.marginTop = '10px'; return; }
+  if (!z) { wl.append(el('p', 'notka', zewn ? 'Kliknij okno, drzwi, elewację lub dach w scenie albo wybierz element z listy.' : 'Kliknij ścianę, okno, drzwi, podłogę lub mebel w scenie albo wybierz element z listy.')); wl.lastChild.style.marginTop = '10px'; return; }
   const e = z.el;
   const naglowek = (t, o) => { const h = el('p', '', t); h.id = 'nazwa'; const d = el('p', '', o); d.id = 'opis'; wl.append(h, d); };
 
   if (z.rodzaj === 'sciana') {
     const [a, b] = wzdluz(e);
-    naglowek(e.nazwa, `${e.rodzaj}. Długość ${m2(b - a)} m, grubość ${m2(e.grubosc)} m${e.strona && stan.oc ? ' + ' + m2(stan.oc) + ' m ocieplenia' : ''}, wysokość ${m2(stan.H)} m.`);
+    naglowek(e.nazwa + (zewn ? ', ' + KONDYGNACJE[aktywny].tytul.toLowerCase() : ''), `${e.rodzaj}. Długość ${m2(b - a)} m, grubość ${m2(e.grubosc)} m${e.strona && stan.oc ? ' + ' + m2(stan.oc) + ' m ocieplenia' : ''}, wysokość ${stan.dach && 'WE'.includes(e.strona) ? 'do ' : ''}${m2(zaokr(stan.dach ? wysSciany(e) : stan.H, 2))} m.`);
     const maluj = () => { budujSciane(e); rysujObrys(); odswiez(); };
     if (e.strona) poleKoloru('Kolor elewacji', () => e.kolorZew, v => { e.kolorZew = v; maluj(); });
-    poleKoloru(e.strona ? 'Kolor od środka' : 'Kolor ściany', () => e.kolor, v => { e.kolor = v; maluj(); });
+    if (!zewn) poleKoloru(e.strona ? 'Kolor od środka' : 'Kolor ściany', () => e.kolor, v => { e.kolor = v; maluj(); });
     if (e.strona) przyciskWszystkie('Ten kolor elewacji na cały dom', () => {
       POZIOMY.forEach(k => stany[k].sciany.filter(s => s.strona).forEach(s => { s.kolorZew = e.kolorZew; }));
-      stan.sciany.forEach(budujSciane);
+      przerysujSciany();
     });
-    przyciskWszystkie(e.strona ? 'Kolor od środka na wszystkie ściany ' + KONDYGNACJE[aktywny].calosc : 'Ten kolor na wszystkie ściany ' + KONDYGNACJE[aktywny].calosc + ' w środku', () =>
+    if (!zewn) przyciskWszystkie(e.strona ? 'Kolor od środka na wszystkie ściany ' + KONDYGNACJE[aktywny].calosc : 'Ten kolor na wszystkie ściany ' + KONDYGNACJE[aktywny].calosc + ' w środku', () =>
       stan.sciany.forEach(s => { s.kolor = e.kolor; budujSciane(s); }));
   } else if (z.rodzaj === 'otwor') wlasciwosciOtworu(e, naglowek);
   else if (z.rodzaj === 'mebel') wlasciwosciMebla(e, naglowek);
-  else if (z.rodzaj === 'schody') {
+  else if (z.rodzaj === 'dach') {
+    const s = stany.poddasze;
+    naglowek('Dach', `Dwuspadowy, nachylenie ${e.kat}°.${e.x ? ` Lukarna ${m2(zaokr(e.x[1] - e.x[0]))} m, ${e.katL}°.` : ''} Pod konstrukcją ${m2(zaokr(podPolacia(e.kal, s), 2))} m w kalenicy${e.x ? ` i ${m2(zaokr(podLukarna(s.g, s), 2))} m przy oknach lukarny` : ''}.`);
+    poleKoloru('Kolor dachu', () => e.kolor, v => { e.kolor = v; budujDach(); rysujObrys(); odswiez(); });
+    wl.append(el('p', 'notka', 'Kąty i wysokości pochodzą ze specyfikacji. Grubość dachu (34 cm) i okap (45 cm) to moje założenia.'));
+    wl.lastChild.style.marginTop = '12px';
+  } else if (z.rodzaj === 'schody') {
     naglowek('Schody na piętro', `${e.n} stopni po ${m2(e.hs)} m, głębokość stopnia ${m2(e.stopien)} m.`);
     poleKoloru('Kolor schodów', () => e.kolor, v => { POZIOMY.forEach(k => { if (stany[k].schody) stany[k].schody.kolor = v; }); budujSchody(); rysujObrys(); odswiez(); });
   } else {
     const pom = z.rodzaj === 'pomieszczenie';
-    naglowek(pom ? 'Podłoga: ' + e.nazwa : 'Podłoga: ' + KONDYGNACJE[aktywny].hol + ' i progi', pom && Number.isFinite(e.pow) ? `Powierzchnia ${String(e.pow).replace('.', ',')} m².` : 'Widoczna w ' + (aktywny === 'parter' ? 'korytarzu' : 'holu') + ' i w otworach drzwiowych.');
+    naglowek(pom ? 'Podłoga: ' + e.nazwa : nazwaPodlogi(), pom && Number.isFinite(e.pow) ? `Powierzchnia ${String(e.pow).replace('.', ',')} m².` : stan.dach ? 'Całe poddasze, bez podziału na pokoje.' : 'Widoczna w ' + (aktywny === 'parter' ? 'korytarzu' : 'holu') + ' i w otworach drzwiowych.');
     poleKoloru('Kolor podłogi', () => e.kolor, v => { e.kolor = v; pom ? budujPomieszczenie(e) : budujPodloge(); rysujObrys(); odswiez(); });
     przyciskWszystkie('Ten kolor na całą podłogę ' + KONDYGNACJE[aktywny].calosc, () => {
       stan.podloga.kolor = e.kolor; budujPodloge();
@@ -3473,13 +3839,14 @@ function wlasciwosciOtworu(o, naglowek) {
   const kAlong = os === 'x' ? 'cx' : 'cy', kPop = os === 'x' ? 'cy' : 'cx';
   const drzwi = o.rodzaj === 'drzwi', przejscie = o.rodzaj === 'przejscie';
   // Naroża domu zajmują ściany poprzeczne, więc otwór nie może w nie wejść.
-  const lo = sc.strona && os === 'x' ? u0 + stan.g : u0, hi = sc.strona && os === 'x' ? u1 - stan.g : u1;
+  const luk = stan.dach && sc.strona === 'S' && stan.dach.x;   // na poddaszu okna południowe mieszczą się tylko w lukarnie
+  const lo = luk ? luk[0] + BOK_LUKARNY : sc.strona && os === 'x' ? u0 + stan.g : u0, hi = luk ? luk[1] - BOK_LUKARNY : sc.strona && os === 'x' ? u1 - stan.g : u1;
   naglowek(o.id + ', ' + o.typ, o.opis);
   const uwaga = el('p', 'ostrzezenie');
   const przebuduj = () => {
     const c = o[kAlong];
     if (c - o.w / 2 < lo - 0.02 || c + o.w / 2 > hi + 0.02) o[kAlong] = zaokr(ogr(c, lo + o.w / 2, hi - o.w / 2), 4);
-    if (o.spod + o.h > stan.H) o.spod = zaokr(Math.max(0, stan.H - o.h), 4);
+    if (o.spod + o.h > pulap(sc)) o.spod = zaokr(Math.max(0, pulap(sc) - o.h), 4);
     const luz = Math.max(0, (t - o.d) / 2), s = (lic[0] + lic[1]) / 2;
     o[kPop] = zaokr(ogr(o[kPop], s - luz, s + luz), 4);
     budujSciane(sc); budujOtwor(o); rysujObrys(); odswiez();
@@ -3488,14 +3855,16 @@ function wlasciwosciOtworu(o, naglowek) {
     const kol = stan.otwory.find(q => q !== o && q.sciana === o.sciana &&
       Math.min(o[kAlong] + o.w / 2, q[kAlong] + q.w / 2) - Math.max(o[kAlong] - o.w / 2, q[kAlong] - q.w / 2) > 0.015 &&
       Math.min(o.spod + o.h, q.spod + q.h) - Math.max(o.spod, q.spod) > 0.001);
-    uwaga.hidden = !kol;
+    const pod = luk ? zaokr(podLukarna(stan.g), 2) : Infinity, zaWysoko = o.spod + o.h > pod + 0.0005;
+    uwaga.hidden = !kol && !zaWysoko;
+    if (zaWysoko) uwaga.textContent = `Góra okna jest na ${m2(zaokr(o.spod + o.h))} m, a spód konstrukcji lukarny na ${m2(pod)} m, więc okno wchodzi w dach. Obniż je albo zmniejsz.`;
     if (kol) uwaga.textContent = 'Ten otwór nachodzi na ' + kol.id + '. Zmień szerokość albo położenie.';
   };
   poleLiczbowe({ etykieta: 'Szerokość', zakres: () => [0.3, zaokr(hi - lo)], czytaj: () => o.w, pisz: v => { o.w = v; przebuduj(); } });
-  poleLiczbowe({ etykieta: 'Wysokość', zakres: () => [0.3, stan.H], czytaj: () => o.h, pisz: v => { o.h = v; przebuduj(); } });
+  poleLiczbowe({ etykieta: 'Wysokość', zakres: () => [0.3, pulap(sc)], czytaj: () => o.h, pisz: v => { o.h = v; przebuduj(); } });
   if (!przejscie) poleLiczbowe({ etykieta: drzwi ? 'Głębokość ościeżnicy' : 'Głębokość ramy', zakres: () => [0.04, zaokr(t + 0.02)],
     czytaj: () => o.d, pisz: v => { o.d = v; przebuduj(); } });
-  if (!drzwi && !przejscie) poleLiczbowe({ etykieta: 'Parapet nad podłogą', zakres: () => [0, zaokr(stan.H - o.h)], czytaj: () => o.spod, pisz: v => { o.spod = v; przebuduj(); } });
+  if (!drzwi && !przejscie) poleLiczbowe({ etykieta: 'Parapet nad podłogą', zakres: () => [0, zaokr(pulap(sc) - o.h)], czytaj: () => o.spod, pisz: v => { o.spod = v; przebuduj(); } });
   const wz = { zakres: () => [zaokr(Math.min(o[kAlong], lo + o.w / 2)), zaokr(Math.max(o[kAlong], hi - o.w / 2))], czytaj: () => o[kAlong], pisz: v => { o[kAlong] = v; przebuduj(); } };
   const luz = () => Math.max(0, (t - o.d) / 2), sr = (lic[0] + lic[1]) / 2;
   const pp = { zakres: () => [zaokr(sr - luz()), zaokr(sr + luz())], czytaj: () => o[kPop], pisz: v => { o[kPop] = v; przebuduj(); },
@@ -3510,10 +3879,12 @@ function wlasciwosciOtworu(o, naglowek) {
   const maluj = () => { budujOtwor(o); rysujObrys(); odswiez(); };
   if (drzwi) poleKoloru('Kolor skrzydła', () => o.kolorSkrzydla, v => { o.kolorSkrzydla = v; maluj(); });
   poleKoloru(drzwi ? 'Kolor ościeżnicy' : 'Kolor ramy', () => o.kolorRamy, v => { o.kolorRamy = v; maluj(); });
-  przyciskWszystkie(drzwi ? 'Te kolory na wszystkie drzwi w domu' : 'Ten kolor na wszystkie okna w domu', () =>
+  przyciskWszystkie(drzwi ? 'Te kolory na wszystkie drzwi w domu' : 'Ten kolor na wszystkie okna w domu', () => {
     POZIOMY.flatMap(k => [...stany[k].otwory, ...stany[k].usuniete]).filter(q => (drzwi ? q.rodzaj === 'drzwi' : q.rodzaj === 'okno' || q.rodzaj === 'doswietle')).forEach(q => {
-      q.kolorRamy = o.kolorRamy; if (drzwi) q.kolorSkrzydla = o.kolorSkrzydla; if (stan.otwory.includes(q)) budujOtwor(q);
-    }));
+      q.kolorRamy = o.kolorRamy; if (drzwi) q.kolorSkrzydla = o.kolorSkrzydla; 
+    });
+    przerysujOtwory();
+  });
   if (doUsuniecia(o)) {
     const b = el('button', 'przycisk usuwanie', o.rodzaj === 'okno' ? 'Usuń to okno' : 'Usuń to doświetle');
     b.type = 'button';
@@ -3541,7 +3912,8 @@ function usunOkno(o) {
   odswiez();
   komunikat('Usunięto ' + o.id + ' (' + o.opis + '). Masz niezapisane zmiany.');
 }
-function przywrocOkno(o) {
+function przywrocOkno(o, k = aktywny) {
+  ustawAktywny(k);
   przeniesOkno(o, stan.usuniete, stan.otwory);
   budujOtwor(o);
   zaznacz(o.id);
@@ -3549,12 +3921,13 @@ function przywrocOkno(o) {
   komunikat('Przywrócono ' + o.id + ' (' + o.opis + '). Masz niezapisane zmiany.');
 }
 function pokazUsuniete() {
-  $('usuniete').hidden = !stan.usuniete.length;
-  $('usuniete-lista').replaceChildren(...stan.usuniete.map(o => {
+  const lista = pokazane().flatMap(k => stany[k].usuniete.map(o => [o, k]));
+  $('usuniete').hidden = !lista.length;
+  $('usuniete-lista').replaceChildren(...lista.map(([o, k]) => {
     const w = el('li', '', ''), b = el('button', 'przycisk', 'Przywróć');
     b.type = 'button';
     b.setAttribute('aria-label', 'Przywróć ' + o.id);
-    b.addEventListener('click', () => przywrocOkno(o));
+    b.addEventListener('click', () => przywrocOkno(o, k));
     w.append(el('span', '', o.id + ', ' + o.opis), b);
     return w;
   }));
@@ -3562,12 +3935,13 @@ function pokazUsuniete() {
 
 $('przywroc-wszystkie').addEventListener('click', () => {
   migawka();
-  const ile = stan.usuniete.length;
-  stan.usuniete.splice(0).forEach(o => {
+  let ile = 0;
+  pokazane().forEach(k => naPoziomie(k, () => stan.usuniete.splice(0).forEach(o => {
+    ile++;
     stan.otwory.push(o);
     budujSciane(stan.sciany.find(s => s.id === o.sciana));
     budujOtwor(o);
-  });
+  })));
   zatwierdz();
   wypelnijListe();
   zaznacz(zaznaczony);
@@ -3577,12 +3951,19 @@ $('przywroc-wszystkie').addEventListener('click', () => {
 
 function wlasciwosciMebla(m, naglowek) {
   naglowek(m.nazwa, m.pom);
-  // Komin i zsyp biegną pionowo przez dom, więc na obu kondygnacjach muszą stać w tym samym miejscu.
-  const drugi = /kominy|zsyp/.test(m.zJson || '') && stany[aktywny === 'parter' ? 'pietro' : 'parter'].meble.find(q => q.zJson === m.zJson && (q.id === m.id || /zsyp/.test(m.zJson)));
-  if (drugi) wl.append(el('p', 'notka', 'Położenie jest wspólne dla parteru i piętra.'));
-  const ob = () => { budujMebel(m); if (m.typ === 'spirala') budujSufit(); rysujObrys(); odswiez(); };
+  // Komin, zsyp i spirala biegną pionowo przez dom, więc na każdej kondygnacji muszą stać w tym samym miejscu.
+  const inne = wspolnePole(m) ? POZIOMY.flatMap(k => stany[k].meble.filter(q => tenSam(m, q))) : [], spirala = m.zJson === 'schody.na_poddasze';
+  if (inne.length) wl.append(el('p', 'notka', 'Położenie jest wspólne dla wszystkich kondygnacji.'));
+  const ob = () => {
+    if (m.typ === 'komin') { const k = stany.poddasze.meble.find(q => q === m || tenSam(m, q)); if (k) k.h = zaokr(podDachem(k.x, k.y)); }
+    budujMebel(m);
+    if (m.typ === 'spirala') budujSufit();
+    if (m.typ === 'wyjscie') budujPodloge();
+    if (m.typ === 'komin') budujDach();
+    rysujObrys(); odswiez();
+  };
   const pole = (etykieta, klucz, a, b, reszta = {}) => poleLiczbowe({ etykieta, zakres: () => [Math.min(a, m[klucz]), Math.max(typeof b === 'function' ? b() : b, m[klucz])],
-    czytaj: () => m[klucz], pisz: v => { m[klucz] = v; if (drugi && (klucz === 'x' || klucz === 'y')) drugi[klucz] = v; ob(); }, ...reszta });
+    czytaj: () => m[klucz], pisz: v => { m[klucz] = v; if (klucz === 'x' || klucz === 'y' || (spirala && (klucz === 'w' || klucz === 'd'))) inne.forEach(q => { q[klucz] = v; }); ob(); }, ...reszta });
   pole('Szerokość', 'w', 0.05, 5);
   pole('Wysokość', 'h', 0.01, stan.H);
   pole('Głębokość', 'd', 0.02, 4);
@@ -3605,12 +3986,20 @@ function wypelnijListe() {
     pozycje.forEach(([id, t]) => g.append(new Option(t, id)));
     l.append(g);
   };
+  if (zewn) {
+    POZIOMY.forEach(k => {
+      const zew = stany[k].otwory.filter(o => stany[k].sciany.find(s => s.id === o.sciana).strona);
+      grupa(KONDYGNACJE[k].tytul + ': okna i drzwi', zew.map(o => [o.id, `${o.id} ${o.typ} (${o.opis})`]));
+    });
+    grupa('Elewacje i dach', [...POZIOMY.flatMap(k => stany[k].sciany.filter(s => s.strona).map(s => [s.id, KONDYGNACJE[k].tytul + ': ' + s.nazwa.toLowerCase()])), ['dach', 'Dach']]);
+    return;
+  }
   const otw = r => stan.otwory.filter(o => r.includes(o.rodzaj)).map(o => [o.id, `${o.id} ${o.typ} (${o.opis})`]);
   grupa(aktywny === 'parter' ? 'Okna i doświetla' : 'Okna', otw(['okno', 'doswietle']));
-  grupa(aktywny === 'parter' ? 'Drzwi i przejścia' : 'Drzwi', otw(['drzwi', 'przejscie']));
+  if (!stan.dach) grupa(aktywny === 'parter' ? 'Drzwi i przejścia' : 'Drzwi', otw(['drzwi', 'przejscie']));
   grupa('Meble i urządzenia', stan.meble.map(m => [m.id, `${m.nazwa} (${m.pom})`]));
   grupa('Ściany', stan.sciany.map(s => [s.id, s.nazwa]));
-  grupa('Podłogi i schody', [...stan.pomieszczenia.map(r => [r.id, 'Podłoga: ' + r.nazwa]), ['podloga', 'Podłoga: ' + KONDYGNACJE[aktywny].hol + ' i progi'], ...(stan.schody ? [['schody', 'Schody na piętro']] : [])]);
+  grupa(stan.dach ? 'Podłoga i dach' : 'Podłogi i schody', [...stan.pomieszczenia.map(r => [r.id, 'Podłoga: ' + r.nazwa]), ['podloga', nazwaPodlogi()], ...(stan.schody ? [['schody', 'Schody na piętro']] : []), ...(stan.dach ? [['dach', 'Dach']] : [])]);
 }
 $('lista').addEventListener('change', e => zaznacz(e.target.value));
 
@@ -3623,10 +4012,23 @@ function przelacznik(id, klucz, akcja) {
     odswiez();
   });
 }
-przelacznik('w-sciany', 'sciany', () => { gSciany.visible = gOtwory.visible = widok.sciany; });
-przelacznik('w-meble', 'meble', () => { gMeble.visible = widok.meble; });
+przelacznik('w-sciany', 'sciany', pokazGrupy);
+przelacznik('w-meble', 'meble', pokazGrupy);
 przelacznik('w-przezroczyste', 'przezroczyste', () => stan.sciany.forEach(budujSciane));
-przelacznik('w-nazwy', 'nazwy', () => { gNazwy.visible = widok.nazwy && !pov; });
+przelacznik('w-nazwy', 'nazwy', pokazGrupy);
+function ustawDach(t) {
+  widok.dach[zewn ? 'calosc' : 'poddasze'] = t;
+  budujRdzen(); budujDach(); rysujObrys(); pokazSterowanie(); odswiez();
+}
+document.querySelectorAll('[data-dach]').forEach(b => b.addEventListener('click', () => ustawDach(b.dataset.dach)));
+function pokazSterowanie() {
+  document.querySelectorAll('.wnetrze').forEach(b => { b.hidden = zewn; });
+  if (stan.dach) $('w-nazwy').hidden = true;
+  $('s-pov').hidden = zewn;
+  $('s-elewacje').hidden = !zewn;
+  $('s-dach').hidden = pov || !(zewn || aktywny === 'poddasze');
+  document.querySelectorAll('[data-dach]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dach === trybDachu()));
+}
 
 const waskiEkran = () => window.innerWidth <= 700;
 function ustawPanel(otwarty) {
@@ -3647,14 +4049,18 @@ function ustawKamere(poz, cel, plynnie = true) {
   } else celKamery = { poz, cel, p0: kamera.position.clone(), c0: sterowanie.target.clone(), t: performance.now() };
 }
 const zoomEkranu = () => Math.max(1, 1.35 / kamera.aspect);
-const widokUkos = p => ustawKamere(new THREE.Vector3(6.5, 14.5, 15).multiplyScalar(zoomEkranu()), new THREE.Vector3(0, 0, 0.3), p);
+const widokUkos = p => zewn ? ustawKamere(new THREE.Vector3(11, 9.5, 19).multiplyScalar(zoomEkranu()), new THREE.Vector3(0, 3.7, 0), p) : ustawKamere(new THREE.Vector3(6.5, 14.5, 15).multiplyScalar(zoomEkranu()), new THREE.Vector3(0, 0, 0.3), p);
 $('k-start').addEventListener('click', () => { if (pov) wyjdz(); else widokUkos(true); });
+document.querySelectorAll('[data-elewacja]').forEach(b => b.addEventListener('click', () => {
+  const [x, z] = b.dataset.elewacja.split(',').map(Number), d = 23 * zoomEkranu();
+  ustawKamere(new THREE.Vector3(x * d, 5.2, z * d), new THREE.Vector3(0, 4.1, 0));
+}));
 const widokGora = () => ustawKamere(gora(), new THREE.Vector3(0, 0, 0), true);
 // Z góry cały dom mieści się obok przełącznika kondygnacji, żeby dało się kliknąć każde miejsce na podłodze.
 const gora = () => {
   const w = kontener.clientWidth, h = kontener.clientHeight, obok = waskiEkran() ? 0 : 178;
-  const zPrzelacznikiem = stan.H + (stan.L + 2 * stan.oc) * h / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2)) / Math.max(120, w - 2 * obok);
-  return new THREE.Vector3(0, Math.min(55, Math.max(17.5 * zoomEkranu(), zPrzelacznikiem)), 0.02);
+  const zPrzelacznikiem = (zewn ? stany.poddasze.poziom + stany.poddasze.H : stan.H) + (stan.L + 2 * stan.oc) * h / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2)) / Math.max(120, w - 2 * obok);
+  return new THREE.Vector3(0, Math.min(55, Math.max((zewn ? 27 : 17.5) * zoomEkranu(), zPrzelacznikiem)), 0.02);
 };
 $('k-gora').addEventListener('click', () => { if (pov) wyjdz(gora()); else widokGora(); });
 sterowanie.addEventListener('start', () => { celKamery = null; });
@@ -3706,7 +4112,7 @@ function budujKukielke() {
 }
 function ustawFigurke() {
   if (kukielka) { gKukielka.position.set(kukielka.x, 0, -kukielka.y); gKukielka.rotation.y = kukielka.yaw + Math.PI; }
-  gKukielka.visible = !!kukielka && !pov;
+  gKukielka.visible = !!kukielka && !pov && !zewn;
   odswiez();
 }
 const biezacaKukielka = () => kukielka;
@@ -3726,7 +4132,7 @@ function ustawOczy(v) {
   oczy = zaokr(ogr(v, 1, 2), 2);
   pokazOczy();
   budujKukielke();
-  if (pov) patrz();
+  if (pov) { if (stan.dach && !wolne(kukielka.x, kukielka.y)) { const p = najblizszeWolne(kukielka.x, kukielka.y, 3); if (p) [kukielka.x, kukielka.y] = p; } patrz(); }
 }
 $('oczy-s').addEventListener('input', () => ustawOczy(+$('oczy-s').value));
 $('oczy-n').addEventListener('input', () => { const v = parseFloat($('oczy-n').value); if (v >= 1 && v <= 2) ustawOczy(v); });
@@ -3750,13 +4156,20 @@ function murki() {
 // Ściany i schody. Na parterze można wejść do schowka pod biegiem, ale tylko tam, gdzie jest co najmniej ok. 1,9 m wysokości.
 function przeszkody() {
   if (aktywny === 'pietro') return [...murki(), KLATKA];
+  if (stan.dach) {        // boki lukarny blokują przejście tam, gdzie połać jest niżej niż głowa
+    const { x, kol, kat } = stan.dach, y = [0, ogr(stan.g + (wzrost() - kol) / tg(kat), 0, stan.dach.kal)];
+    return x ? [...murki(), { x: [x[0], x[0] + BOK_LUKARNY], y }, { x: [x[1] - BOK_LUKARNY, x[1]], y }] : murki();
+  }
   const s = stan.schody;
   if (!s) return murki();
-  const poczatek = s.yPodest - (Math.ceil(s.n / 2) - 1) * s.stopien;
-  return [...murki(), { x: [s.x[0], s.dzielaca[1]], y: [poczatek, s.yKoniec] }, { x: [s.dzielaca[1], s.x[1]], y: [s.yPodest - 2 * s.stopien, s.yKoniec] }];
+  const poczatek = s.yPodest - (s.naPodest - 1) * s.stopien;
+  const wysoki = Math.ceil((1.85 + 0.32) / s.hs);   // pierwszy stopień, pod którym mieści się człowiek
+  return [...murki(), { x: [s.x[0], s.dzielaca[1]], y: [poczatek, s.yKoniec] }, { x: [s.dzielaca[1], s.x[1]], y: [s.yPodest - Math.max(0, wysoki - 1 - s.naPodest) * s.stopien, s.yKoniec] }];
 }
+const wzrost = () => oczy + PONAD_OCZAMI + 0.02;
 function wolne(x, y, sciany = przeszkody()) {
   if (x < 0 || y < 0 || x > stan.L || y > stan.B) return false;
+  if (stan.dach && podDachem(x, y) < wzrost()) return false;   // pod skosem trzeba by się schylić
   const blisko = (dx, dy, r) => dx * dx + dy * dy < r * r;
   if (sciany.some(m => blisko(x - ogr(x, ...m.x), y - ogr(y, ...m.y), PROMIEN_CIALA))) return false;
   return !stan.meble.some(m => {
@@ -3813,6 +4226,7 @@ function gdzieStoi() {
 function zacznijStawianie() {
   stawianie = true;
   zaznacz(null);
+  if (stan.dach && widok.dach.poddasze === 'pelny') ustawDach('pol');
   if (pov) wyjdz(gora()); else widokGora();   // z góry widać całą podłogę
   ustawPasek();
 }
@@ -3860,12 +4274,14 @@ function krokLotu(teraz) {
 }
 function ustawOtoczenie() {
   budujTeren();
-  gNazwy.visible = widok.nazwy && !pov;
+  pokazGrupy();
   terenMat.color.set(pov ? '#b7c2a4' : '#eceeed');
   scena.background.set(pov ? '#dbe8ef' : '#eceeed');
   const o = obiekty.get('otoczenie');
   if (o) o.visible = !pov;
   budujSufit();
+  budujDach();
+  pokazSterowanie();
 }
 function wejdz() {
   if (!kukielka || lot) return;
@@ -3977,24 +4393,31 @@ function idz(dt) {
 
 /* ---------- Przełączanie kondygnacji ---------- */
 function pokazPoziom() {
-  const K = KONDYGNACJE[aktywny];
-  $('tytul').textContent = K.tytul;
-  $('podtytul').textContent = `${m2(stan.L + 2 * stan.oc)} × ${m2(stan.B + 2 * stan.oc)} m${stan.oc ? ' z ociepleniem' : ''}, wysokość ${m2(stan.H)} m`;
-  document.querySelectorAll('#domek button').forEach(b => b.setAttribute('aria-pressed', b.dataset.poziom === aktywny));
+  const K = KONDYGNACJE[aktywny], pd = stany.poddasze, d = pd.dach;
+  $('tytul').textContent = zewn ? 'Dom z zewnątrz' : K.tytul;
+  $('podtytul').textContent = `${m2(stan.L + 2 * stan.oc)} × ${m2(stan.B + 2 * stan.oc)} m${stan.oc ? ' z ociepleniem' : ''}, ` +
+    (zewn ? `dach ${d.kat}°${d.x ? `, lukarna ${d.katL}°` : ''}` : stan.dach ? `pod konstrukcją dachu do ${m2(zaokr(stan.H, 2))} m` : `wysokość ${m2(stan.H)} m`);
+  document.querySelectorAll('#domek button').forEach(b => b.setAttribute('aria-pressed', b.dataset.poziom === (zewn ? 'calosc' : aktywny)));
+  pokazSterowanie();
 }
 function przelaczPoziom(k) {
-  if (k === aktywny) return;
+  const naZewnatrz = k === 'calosc', bylo = zewn;
+  if (k === (zewn ? 'calosc' : aktywny)) return;
   if (lot) dokonczLot();
   zatwierdz();
-  const stad = kukielka;
-  kukielki[aktywny] = kukielka;
-  aktywny = k;
-  stan = stany[k];
-  kukielka = kukielki[k];
-  if (pov) {
-    // W widoku z oczu zostajemy w tym samym punkcie rzutu, tylko piętro wyżej lub niżej.
-    const p = najblizszeWolne(stad.x, stad.y, 3);
-    if (p) kukielka = { ...stad, x: p[0], y: p[1] };
+  if (naZewnatrz) {
+    if (stawianie) anulujStawianie();
+    if (pov) { wyjdz(); dokonczLot(); }
+    zewn = true;
+  } else {
+    const stad = kukielka;
+    zewn = false;
+    ustawAktywny(k);
+    if (pov) {
+      // W widoku z oczu zostajemy w tym samym punkcie rzutu, tylko piętro wyżej lub niżej.
+      const p = najblizszeWolne(stad.x, stad.y, 7);
+      if (p) kukielka = { ...stad, x: p[0], y: p[1] }; else { kukielka = stad; }
+    }
   }
   zaznaczony = null;
   klawisze.clear();
@@ -4004,7 +4427,7 @@ function przelaczPoziom(k) {
   pokazPoziom();
   wypelnijListe();
   zaznacz(null);
-  if (pov) { ustawPasek(); patrz(); }
+  if (pov) { ustawPasek(); patrz(); } else if (bylo !== zewn) widokUkos(false);
   if (!bezRuchu()) plotnoSceny.animate([{ opacity: 0.1 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
   try { localStorage.setItem(KLUCZ_POZIOMU, k); } catch (e) { /* zapis niedostępny */ }
 }
@@ -4019,6 +4442,7 @@ function rysujMapke() {
   if (o) { g.fillStyle = '#c9bda9'; g.fillRect(-o, -o, stan.L + 2 * o, stan.B + 2 * o); }
   g.fillStyle = '#fbfbfa'; g.fillRect(0, 0, stan.L, stan.B);
   if (stan.schody) { g.fillStyle = '#d5d9d6'; g.fillRect(KLATKA.x[0], KLATKA.y[0], KLATKA.x[1] - KLATKA.x[0], KLATKA.y[1] - KLATKA.y[0]); }
+  if (stan.dach) for (let x = 0; x < stan.L; x += 0.1) for (let y = 0; y < stan.B; y += 0.1) if (podDachem(x + 0.05, y + 0.05) < wzrost()) { g.fillStyle = '#e3d8c9'; g.fillRect(x, y, 0.11, 0.11); }
   if (widok.meble) stan.meble.forEach(m => {
     g.save(); g.translate(m.x, m.y); g.rotate(m.obrot * Math.PI / 180);
     g.fillStyle = '#dbe7e1'; g.fillRect(-m.w / 2, -m.d / 2, m.w, m.d); g.restore();
@@ -4051,13 +4475,15 @@ $('mapka').addEventListener('click', e => {
    ===================================================================== */
 // Komin lub zsyp przesunięty tylko na jednej kondygnacji (np. w dawnej aplikacji) przesuwamy też na drugiej.
 function wyrownajPiony(nowe) {
-  const ins = JSON.parse(ORYGINAL).instalacje;
-  nowe.parter.meble.filter(m => /kominy|zsyp/.test(m.zJson || '')).forEach(m => {
-    const zsyp = /zsyp/.test(m.zJson), q = nowe.pietro.meble.find(e => e.zJson === m.zJson && (zsyp || e.id === m.id));
-    const w = zsyp ? ins.zsyp_na_pranie : ins.kominy.find(k => k.id === m.id);
-    if (!q || !w) return;
-    const [skad, dokad] = rozne(m.x, w.srodek.x) || rozne(m.y, w.srodek.y) ? [m, q] : [q, m];
-    dokad.x = skad.x; dokad.y = skad.y;
+  const wzor = JSON.parse(ORYGINAL), ins = wzor.instalacje || {}, wszystkie = POZIOMY.flatMap(k => nowe[k].meble).filter(wspolnePole);
+  const gotowe = new Set();
+  wszystkie.forEach(m => {
+    if (gotowe.has(m)) return;
+    const grupa = [m, ...wszystkie.filter(q => tenSam(m, q))];
+    grupa.forEach(q => gotowe.add(q));
+    const w = /zsyp/.test(m.zJson) ? ins.zsyp_na_pranie : /na_poddasze/.test(m.zJson) ? (wzor.schody || {}).na_poddasze : (ins.kominy || []).find(k => k.id === m.id);
+    const skad = (w && grupa.find(q => rozne(q.x, w.srodek.x) || rozne(q.y, w.srodek.y))) || m;
+    grupa.forEach(q => { q.x = skad.x; q.y = skad.y; });
   });
 }
 function wczytajDokument(doc) {
@@ -4071,7 +4497,7 @@ function wczytajDokument(doc) {
   historia = [];
   przedZmiana = null;
   $('cofnij').disabled = true;
-  POZIOMY.forEach(k => { kukielki[k] = kukielkaZJson(doc.kondygnacje[k].kukielka); });
+  POZIOMY.forEach(k => { kukielki[k] = kukielkaZJson((doc.kondygnacje[k] || {}).kukielka); });
   kukielka = kukielki[aktywny];
   budujWszystko();
   pokazOczy();
@@ -4081,16 +4507,33 @@ function wczytajDokument(doc) {
   zaznacz(null);
 }
 
+// Dołączana kondygnacja może pochodzić ze starszej specyfikacji. Poziomy, wysokość w świetle i wysokości okien,
+// których nikt nie zmienił w edytorze, bierzemy z aktualnego modelu, żeby piętra do siebie pasowały.
+function dopasujWysokosci(nowa, aktualna) {
+  const przes = aktualna.poziom_podlogi - nowa.poziom_podlogi;
+  ['okna', 'doswietla', 'drzwi', 'przejscia', 'usuniete_okna'].forEach(l => (nowa[l] || []).forEach(o => {
+    const w = (aktualna[o.lista || l] || []).find(e => e.id === o.id);
+    if (Number.isFinite(o.z_dol)) o.z_dol = zaokr(o.z_dol + przes);
+    if (Number.isFinite(o.z_gora)) o.z_gora = zaokr(o.z_gora + przes);
+    if (!w || !o.status || [o.status.wysokosc, o.status.parapet].includes('zmienione_w_edytorze_3d')) return;
+    ['wysokosc', 'wysokosc_otworu', 'parapet_nad_podloga', 'nadproze_nad_podloga', 'od_podlogi', 'z_dol', 'z_gora'].forEach(p => { if (p in w) o[p] = w[p]; });
+    if (w.status) Object.assign(o.status, { wysokosc: w.status.wysokosc }, w.status.parapet ? { parapet: w.status.parapet } : {});
+  }));
+  nowa.poziom_podlogi = aktualna.poziom_podlogi;
+  nowa.wysokosc_w_swietle = aktualna.wysokosc_w_swietle;
+  return nowa;
+}
+
 // Przenosi jedną kondygnację z dokumentu "skad" razem z tym, co do niej należy w częściach wspólnych.
 function przeniesKondygnacje(baza, skad, k) {
   const doc = JSON.parse(JSON.stringify(baza)), z = JSON.parse(JSON.stringify(skad)), wzor = JSON.parse(ORYGINAL);
-  doc.kondygnacje[k] = z.kondygnacje[k];
+  doc.kondygnacje[k] = dopasujWysokosci(z.kondygnacje[k], baza.kondygnacje[k]);
   const i = z.instalacje || {}, inne = (a, b) => a && JSON.stringify(a) !== JSON.stringify(b);
   if (inne(i.kominy, wzor.instalacje.kominy)) doc.instalacje.kominy = i.kominy;
   if (inne(i.zsyp_na_pranie, wzor.instalacje.zsyp_na_pranie)) doc.instalacje.zsyp_na_pranie = i.zsyp_na_pranie;
   if (k === 'parter') {
     if (i.wentylacja) doc.instalacje.wentylacja = i.wentylacja;
-    if (z.schody && z.schody.glowne) doc.schody.glowne = z.schody.glowne;
+    if (z.schody && z.schody.glowne && z.schody.glowne.kolor) doc.schody.glowne.kolor = z.schody.glowne.kolor;
   } else {
     if (i.piony_wod_kan) doc.instalacje.piony_wod_kan = i.piony_wod_kan;
     if (z.schody && z.schody.na_poddasze) doc.schody.na_poddasze = z.schody.na_poddasze;
@@ -4106,7 +4549,7 @@ const parterZeStarej = doc => (wersja(doc) < 2 && !doc.kondygnacje.pietro.meble 
 // Plik z dawnego edytora jednej kondygnacji podmienia tylko ją, reszta domu zostaje bez zmian.
 function dolacz(doc) {
   POZIOMY.forEach(k => stanZJson(doc, k));   // sprawdzenie, czy to nasz plik
-  const edytowane = POZIOMY.filter(k => Array.isArray(doc.kondygnacje[k].meble));
+  const edytowane = POZIOMY.filter(k => Array.isArray((doc.kondygnacje[k] || {}).meble));
   if (wersja(doc) >= 3 || edytowane.length !== 1) return [doc, POZIOMY];
   const k = edytowane[0];
   return [przeniesKondygnacje(jsonZeStanu(), k === 'parter' ? parterZeStarej(doc) : doc, k), [k]];
@@ -4115,7 +4558,7 @@ function dolacz(doc) {
 function zeStarychAplikacji() {
   let doc = oryginal();
   const skad = [];
-  POZIOMY.forEach(k => {
+  Object.keys(STARE_KLUCZE).forEach(k => {
     try {
       const t = localStorage.getItem(STARE_KLUCZE[k]);
       if (!t) return;
@@ -4158,33 +4601,35 @@ window.addEventListener('keydown', e => {
 // Pierwsze kliknięcie pyta, drugie przywraca.
 let resetCzas = 0;
 $('reset').addEventListener('click', () => {
-  const b = $('reset');
-  if (!resetCzas || b.dataset.poziom !== aktywny) {
+  const b = $('reset'), co = zewn ? 'calosc' : aktywny;
+  if (!resetCzas || b.dataset.poziom !== co) {
     clearTimeout(resetCzas);
-    b.textContent = KONDYGNACJE[aktywny].pelny;
-    b.dataset.poziom = aktywny;
+    b.textContent = zewn ? 'Cały dom? Kliknij' : KONDYGNACJE[aktywny].pelny;
+    b.dataset.poziom = co;
     resetCzas = setTimeout(() => { resetCzas = 0; b.textContent = 'Przywróć oryginał'; }, 4000);
     return;
   }
   clearTimeout(resetCzas); resetCzas = 0; b.textContent = 'Przywróć oryginał';
-  // Tylko pokazywana kondygnacja, z możliwością cofnięcia
+  // Tylko to, co jest pokazane: jedna kondygnacja albo cały dom, z możliwością cofnięcia
   zatwierdz();
   migawka();
-  const wzor = oryginal(), kolorSchodow = stan.schody && stan.schody.kolor;
-  zrodlo.kondygnacje[aktywny] = wzor.kondygnacje[aktywny];
-  stan = stany[aktywny] = stanZJson(wzor, aktywny);
-  if (stan.schody && kolorSchodow) stan.schody.kolor = kolorSchodow;
-  // Wspólne kominy i zsyp wracają na miejsce także na drugiej kondygnacji
-  stany[aktywny === 'parter' ? 'pietro' : 'parter'].meble.filter(m => /kominy|zsyp/.test(m.zJson || '')).forEach(m => {
-    const w = stan.meble.find(q => q.zJson === m.zJson && (q.id === m.id || /zsyp/.test(q.zJson)));
-    if (w) { m.x = w.x; m.y = w.y; }
+  const wzor = oryginal();
+  pokazane().forEach(k => {
+    const kolorSchodow = !zewn && stany[k].schody && stany[k].schody.kolor;
+    if (wzor.kondygnacje[k]) zrodlo.kondygnacje[k] = wzor.kondygnacje[k]; else delete zrodlo.kondygnacje[k];
+    if (k === 'poddasze') zrodlo.dach = wzor.dach;
+    stany[k] = stanZJson(wzor, k);
+    if (stany[k].schody && kolorSchodow) stany[k].schody.kolor = kolorSchodow;
+    // Wspólne kominy, zsyp i spirala wracają na miejsce także na pozostałych kondygnacjach
+    stany[k].meble.filter(wspolnePole).forEach(w => POZIOMY.forEach(j => stany[j].meble.filter(q => tenSam(w, q)).forEach(q => { q.x = w.x; q.y = w.y; })));
   });
+  stan = stany[aktywny];
   zatwierdz();
   budujWszystko();
   wypelnijListe();
   zaznacz(null);
   if (pov) patrz();
-  komunikat('Przywrócono oryginał ' + KONDYGNACJE[aktywny].calosc + '. Zapisany stan zmieni się dopiero po kliknięciu „Zapisz”.');
+  komunikat('Przywrócono oryginał ' + (zewn ? 'całego domu' : KONDYGNACJE[aktywny].calosc) + '. Zapisany stan zmieni się dopiero po kliknięciu „Zapisz”.');
 });
 $('wczytaj').addEventListener('click', () => $('plik').click());
 $('plik').addEventListener('change', async e => {
@@ -4234,7 +4679,8 @@ function opiszZrodlo(nazwa) {
 const opisBledu = e => (e instanceof SyntaxError ? 'To nie jest poprawny JSON: ' + e.message : e instanceof TypeError ? 'Brakuje w nim części opisu domu.' : e.message);
 
 const zapamietanyPoziom = czytaj(KLUCZ_POZIOMU);
-if (KONDYGNACJE[zapamietanyPoziom]) aktywny = zapamietanyPoziom;
+if (zapamietanyPoziom === 'calosc') zewn = true;
+else if (Object.hasOwn(KONDYGNACJE, zapamietanyPoziom)) aktywny = zapamietanyPoziom;
 window.edytorGotowy = true;   // biblioteka 3D już działa, czekamy tylko na plik modelu
 komunikat('Wczytuję model domu…');
 

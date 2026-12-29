@@ -2,7 +2,7 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "1.3",
+    "wersja": "1.5",
     "data": "2026-12-29",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -119,11 +119,37 @@
     "status": "ustalone_przez_inwestora",
     "interpretacja": "wysokość w świetle, od gotowej podłogi do sufitu (parter zmieniony z 2,90 na 2,70 m 2026-12-29)",
     "strop_z_podloga_nad_parterem": {
-      "wartosc": 0.35,
-      "status": "zalozenie_do_potwierdzenia"
+      "wartosc": 0.45,
+      "status": "ustalone_przez_inwestora",
+      "warstwy_od_dolu": [
+        {
+          "nazwa": "przestrzeń na kanały rekuperacji pod płytą, z sufitem",
+          "grubosc": 0.15,
+          "status": "ustalone_przez_inwestora"
+        },
+        {
+          "nazwa": "płyta stropowa",
+          "grubosc": 0.16,
+          "status": "ustalone_przez_inwestora"
+        },
+        {
+          "nazwa": "ocieplenie, wylewka z ogrzewaniem podłogowym, posadzka",
+          "grubosc": 0.14,
+          "status": "ustalone_przez_inwestora"
+        }
+      ],
+      "spod_plyty_nad_podloga_parteru": 2.85,
+      "wierzch_plyty_nad_podloga_parteru": 3.01,
+      "uwaga": "Wysokość parteru 2,70 m liczona jest do sufitu pod przestrzenią na kanały."
     },
-    "poziom_podlogi_pietra": 3.05,
-    "poziom_sufitu_pietra": 5.6,
+    "poziom_podlogi_pietra": 3.15,
+    "poziom_sufitu_pietra": 5.7,
+    "plyta_nad_pietrem": {
+      "grubosc": 0.16,
+      "status": "zalozenie_do_potwierdzenia",
+      "uwaga": "Przyjęta jak nad parterem."
+    },
+    "poziom_podlogi_poddasza": 6.21,
     "warstwy_na_stropie_nad_pietrem": {
       "ocieplenie": 0.3,
       "wylewka": 0.05,
@@ -226,11 +252,15 @@
       "szerokosc_biegu": 0.85,
       "glebokosc_stopnia": 0.27,
       "liczba_wysokosci": 18,
-      "wysokosc_stopnia": 0.169,
-      "wysokosc_calkowita": 3.05,
-      "sprawdzenie_2h_plus_s": 0.609,
-      "status": "wysokość stopnia zależy od założonej grubości stropu",
-      "uwaga": "Po obniżeniu parteru do 2,70 m wystarcza 18 wysokości zamiast 19, więc usunięto pierwszy stopień wystający w korytarz. Przy 19 wychodziłoby 2h+s = 0,59 m, poniżej wymaganych 0,60–0,65 m."
+      "wysokosc_stopnia": 0.175,
+      "wysokosc_calkowita": 3.15,
+      "sprawdzenie_2h_plus_s": 0.62,
+      "status": "przeliczone dla 3,15 m między podłogami",
+      "podzial_biegow": [
+        9,
+        9
+      ],
+      "uwaga": "18 wysokości, 9 do spocznika i 9 dalej, zgodnie z rzutami."
     },
     "na_poddasze": {
       "typ": "spiralne",
@@ -1092,7 +1122,7 @@
       ]
     },
     "pietro": {
-      "poziom_podlogi": 3.05,
+      "poziom_podlogi": 3.15,
       "wysokosc_w_swietle": 2.55,
       "pomieszczenia": [
         {
@@ -1297,8 +1327,8 @@
               0.45
             ]
           },
-          "z_dol": 3.05,
-          "z_gora": 5.35,
+          "z_dol": 3.15,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1330,8 +1360,8 @@
               0.45
             ]
           },
-          "z_dol": 3.05,
-          "z_gora": 5.35,
+          "z_dol": 3.15,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1363,8 +1393,8 @@
               0.45
             ]
           },
-          "z_dol": 3.05,
-          "z_gora": 5.35,
+          "z_dol": 3.15,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1395,8 +1425,8 @@
               7.8
             ]
           },
-          "z_dol": 3.95,
-          "z_gora": 5.35,
+          "z_dol": 4.05,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1428,8 +1458,8 @@
               2.4
             ]
           },
-          "z_dol": 3.95,
-          "z_gora": 5.35,
+          "z_dol": 4.05,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1460,8 +1490,8 @@
               7.8
             ]
           },
-          "z_dol": 3.95,
-          "z_gora": 5.35,
+          "z_dol": 4.05,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1492,8 +1522,8 @@
               2.4
             ]
           },
-          "z_dol": 3.95,
-          "z_gora": 5.35,
+          "z_dol": 4.05,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1524,8 +1554,8 @@
               9.0
             ]
           },
-          "z_dol": 4.15,
-          "z_gora": 5.35,
+          "z_dol": 4.25,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1556,8 +1586,8 @@
               9.0
             ]
           },
-          "z_dol": 3.85,
-          "z_gora": 5.35,
+          "z_dol": 3.95,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1588,8 +1618,8 @@
               9.0
             ]
           },
-          "z_dol": 4.15,
-          "z_gora": 5.35,
+          "z_dol": 4.25,
+          "z_gora": 5.45,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1620,8 +1650,8 @@
               4.05
             ]
           },
-          "z_dol": 3.05,
-          "z_gora": 5.1,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "E",
             "x": 3.0,
@@ -1658,8 +1688,8 @@
               5.53
             ]
           },
-          "z_dol": 3.05,
-          "z_gora": 5.1,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "W",
             "x": 2.4,
@@ -1697,8 +1727,8 @@
               4.05
             ]
           },
-          "z_dol": 3.05,
-          "z_gora": 5.1,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "E",
             "x": 6.1,
@@ -1736,8 +1766,8 @@
               7.0
             ]
           },
-          "z_dol": 3.05,
-          "z_gora": 5.1,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "S",
             "x": 7.37,
@@ -1775,8 +1805,8 @@
               4.05
             ]
           },
-          "z_dol": 3.05,
-          "z_gora": 5.1,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "E",
             "x": 11.47,
@@ -1814,8 +1844,8 @@
               4.05
             ]
           },
-          "z_dol": 3.05,
-          "z_gora": 5.1,
+          "z_dol": 3.15,
+          "z_gora": 5.2,
           "zawiasy": {
             "strona": "W",
             "x": 7.0,
@@ -1833,9 +1863,19 @@
       ]
     },
     "poddasze": {
-      "scianka_kolankowa": 0.7,
-      "scianka_kolankowa_nad_wylewka": 0.35,
-      "wysokosc_w_kalenicy_pod_konstrukcja": 2.7,
+      "poziom_podlogi": 6.21,
+      "scianka_kolankowa": 0.8,
+      "scianka_kolankowa_nad_wylewka": 0.45,
+      "wysokosc_w_kalenicy_pod_konstrukcja": 2.34,
+      "wysokosc_przy_oknach_lukarny_pod_konstrukcja": 1.98,
+      "status": {
+        "scianka_kolankowa": "ustalone_przez_inwestora",
+        "wysokosci": "obliczone dla 80 cm liczonych od płyty, bez ocieplenia i wykończenia dachu"
+      },
+      "wariant_80_cm_nad_podloga": {
+        "wysokosc_w_kalenicy_pod_konstrukcja": 2.69,
+        "wysokosc_przy_oknach_lukarny_pod_konstrukcja": 2.33
+      },
       "okna": [
         {
           "id": "A-O1",
@@ -1923,7 +1963,7 @@
   },
   "dach": {
     "typ": "dwuspadowy",
-    "kat_stopnie": 30,
+    "kat_stopnie": 25,
     "kalenica": "wzdłuż osi x, y = 4,50",
     "lukarna": {
       "typ": "pulpitowa od południa",
@@ -1932,10 +1972,13 @@
         2.8,
         9.2
       ],
-      "kat_stopnie": 7
+      "kat_stopnie": 5
     }
   },
   "do_potwierdzenia": [
+    "Czy 80 cm ścianki kolankowej liczyć od płyty (przyjęte), czy od gotowej podłogi poddasza.",
+    "Okna lukarny z nadprożem na 2,00 m nie mieszczą się pod konstrukcją dachu, jeśli 80 cm liczyć od płyty.",
+    "Rysunek poddasze z lukarną.png pokazuje jeszcze dach 30°, lukarnę 7° i ściankę 70 cm.",
     "Schody na poddasze są poglądowe: w miejscu o szerokości ok. 1,34 m nie zmieści się spirala z biegiem 0,80 m.",
     "Wysokości okien i drzwi ze statusem założenia.",
     "Okna piętra od podłogi (I-O1, I-O2, I-O3) wymagają zabezpieczenia przed wypadnięciem, np. balustrady.",
