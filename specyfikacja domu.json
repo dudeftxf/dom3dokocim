@@ -2,11 +2,11 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "1.2",
+    "wersja": "1.3",
     "data": "2026-12-29",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
-      "rzut parteru v21.png",
+      "rzut parteru v22.png",
       "rzut piętra v13.png",
       "poddasze z lukarną.png",
       "ustalenia inwestora"
@@ -114,16 +114,16 @@
     }
   },
   "wysokosci": {
-    "parter": 2.9,
+    "parter": 2.7,
     "pietro": 2.55,
     "status": "ustalone_przez_inwestora",
-    "interpretacja": "wysokość w świetle, od gotowej podłogi do sufitu (potwierdzone 2026-12-29)",
+    "interpretacja": "wysokość w świetle, od gotowej podłogi do sufitu (parter zmieniony z 2,90 na 2,70 m 2026-12-29)",
     "strop_z_podloga_nad_parterem": {
       "wartosc": 0.35,
       "status": "zalozenie_do_potwierdzenia"
     },
-    "poziom_podlogi_pietra": 3.25,
-    "poziom_sufitu_pietra": 5.8,
+    "poziom_podlogi_pietra": 3.05,
+    "poziom_sufitu_pietra": 5.6,
     "warstwy_na_stropie_nad_pietrem": {
       "ocieplenie": 0.3,
       "wylewka": 0.05,
@@ -225,11 +225,12 @@
       "typ": "dwubiegowe ze spocznikiem",
       "szerokosc_biegu": 0.85,
       "glebokosc_stopnia": 0.27,
-      "liczba_wysokosci": 19,
-      "wysokosc_stopnia": 0.171,
-      "wysokosc_calkowita": 3.25,
-      "sprawdzenie_2h_plus_s": 0.612,
-      "status": "rzut zmierzony; wysokość stopnia zależy od założonej grubości stropu"
+      "liczba_wysokosci": 18,
+      "wysokosc_stopnia": 0.169,
+      "wysokosc_calkowita": 3.05,
+      "sprawdzenie_2h_plus_s": 0.609,
+      "status": "wysokość stopnia zależy od założonej grubości stropu",
+      "uwaga": "Po obniżeniu parteru do 2,70 m wystarcza 18 wysokości zamiast 19, więc usunięto pierwszy stopień wystający w korytarz. Przy 19 wychodziłoby 2h+s = 0,59 m, poniżej wymaganych 0,60–0,65 m."
     },
     "na_poddasze": {
       "typ": "spiralne",
@@ -244,7 +245,7 @@
   "kondygnacje": {
     "parter": {
       "poziom_podlogi": 0.0,
-      "wysokosc_w_swietle": 2.9,
+      "wysokosc_w_swietle": 2.7,
       "pomieszczenia": [
         {
           "nazwa": "wiatrołap",
@@ -545,9 +546,9 @@
           "sciana": "S",
           "pomieszczenie": "salon",
           "szerokosc": 2.8,
-          "wysokosc": 2.5,
+          "wysokosc": 2.4,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.5,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": true,
           "srodek": {
             "x": 6.0,
@@ -564,10 +565,10 @@
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.5,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           }
         },
@@ -577,9 +578,9 @@
           "sciana": "S",
           "pomieszczenie": "salon",
           "szerokosc": 2.8,
-          "wysokosc": 2.5,
+          "wysokosc": 2.4,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.5,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": true,
           "srodek": {
             "x": 10.0,
@@ -596,10 +597,10 @@
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.5,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           }
         },
@@ -674,9 +675,9 @@
           "sciana": "E",
           "pomieszczenie": "salon",
           "szerokosc": 1.5,
-          "wysokosc": 2.5,
+          "wysokosc": 2.4,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.5,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": true,
           "srodek": {
             "x": 11.775,
@@ -693,10 +694,10 @@
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.5,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Od podłogi, potwierdzone 2026-12-29."
@@ -1091,7 +1092,7 @@
       ]
     },
     "pietro": {
-      "poziom_podlogi": 3.25,
+      "poziom_podlogi": 3.05,
       "wysokosc_w_swietle": 2.55,
       "pomieszczenia": [
         {
@@ -1296,8 +1297,8 @@
               0.45
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.55,
+          "z_dol": 3.05,
+          "z_gora": 5.35,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1329,8 +1330,8 @@
               0.45
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.55,
+          "z_dol": 3.05,
+          "z_gora": 5.35,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1362,8 +1363,8 @@
               0.45
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.55,
+          "z_dol": 3.05,
+          "z_gora": 5.35,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1394,8 +1395,8 @@
               7.8
             ]
           },
-          "z_dol": 4.15,
-          "z_gora": 5.55,
+          "z_dol": 3.95,
+          "z_gora": 5.35,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1427,8 +1428,8 @@
               2.4
             ]
           },
-          "z_dol": 4.15,
-          "z_gora": 5.55,
+          "z_dol": 3.95,
+          "z_gora": 5.35,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1459,8 +1460,8 @@
               7.8
             ]
           },
-          "z_dol": 4.15,
-          "z_gora": 5.55,
+          "z_dol": 3.95,
+          "z_gora": 5.35,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1491,8 +1492,8 @@
               2.4
             ]
           },
-          "z_dol": 4.15,
-          "z_gora": 5.55,
+          "z_dol": 3.95,
+          "z_gora": 5.35,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1523,8 +1524,8 @@
               9.0
             ]
           },
-          "z_dol": 4.35,
-          "z_gora": 5.55,
+          "z_dol": 4.15,
+          "z_gora": 5.35,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1555,8 +1556,8 @@
               9.0
             ]
           },
-          "z_dol": 4.05,
-          "z_gora": 5.55,
+          "z_dol": 3.85,
+          "z_gora": 5.35,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1587,8 +1588,8 @@
               9.0
             ]
           },
-          "z_dol": 4.35,
-          "z_gora": 5.55,
+          "z_dol": 4.15,
+          "z_gora": 5.35,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
@@ -1619,8 +1620,8 @@
               4.05
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.05,
+          "z_gora": 5.1,
           "zawiasy": {
             "strona": "E",
             "x": 3.0,
@@ -1657,8 +1658,8 @@
               5.53
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.05,
+          "z_gora": 5.1,
           "zawiasy": {
             "strona": "W",
             "x": 2.4,
@@ -1696,8 +1697,8 @@
               4.05
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.05,
+          "z_gora": 5.1,
           "zawiasy": {
             "strona": "E",
             "x": 6.1,
@@ -1735,8 +1736,8 @@
               7.0
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.05,
+          "z_gora": 5.1,
           "zawiasy": {
             "strona": "S",
             "x": 7.37,
@@ -1774,8 +1775,8 @@
               4.05
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.05,
+          "z_gora": 5.1,
           "zawiasy": {
             "strona": "E",
             "x": 11.47,
@@ -1813,8 +1814,8 @@
               4.05
             ]
           },
-          "z_dol": 3.25,
-          "z_gora": 5.3,
+          "z_dol": 3.05,
+          "z_gora": 5.1,
           "zawiasy": {
             "strona": "W",
             "x": 7.0,
