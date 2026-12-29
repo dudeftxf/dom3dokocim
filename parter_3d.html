@@ -58,6 +58,11 @@ select{width:100%;height:36px;padding:0 8px;background:var(--pole);border:1px so
 .kolor code{font:12.5px ui-monospace,Consolas,monospace;color:var(--cichy)}
 .ostrzezenie{margin-top:12px;padding:8px 10px;border-radius:5px;background:var(--uwaga-tlo);color:var(--uwaga);font-size:13px}
 #wlasciwosci .przycisk{margin-top:14px;width:100%}
+#wlasciwosci .usuwanie{color:var(--uwaga)}
+#wlasciwosci .usuwanie:hover{border-color:var(--uwaga)}
+h3{margin:16px 0 4px;font-size:13px;font-weight:650}
+#usuniete ul{list-style:none;margin:0;padding:0}
+#usuniete li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0}
 footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(--panel)}
 #stan{margin:0 0 8px;min-height:20px;font-size:13px;color:var(--cichy)}
 #stan.blad{color:var(--uwaga)}
@@ -106,6 +111,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         <button class="przycisk" type="button" id="reset">Przywróć oryginał</button>
         <button class="przycisk szeroki" type="button" id="wczytaj">Wczytaj wyeksportowany JSON</button>
         <input type="file" id="plik" accept=".json,application/json" hidden>
+      </div>
+      <div id="usuniete" hidden>
+        <h3>Usunięte okna</h3>
+        <ul id="usuniete-lista"></ul>
       </div>
     </section>
   </div>
@@ -2074,6 +2083,15 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const KLUCZ = 'dom-okocim-parter-3d';
 const ORYGINAL = document.getElementById('dane-domu').textContent;
 
+// Okno kotłowni usunięte na życzenie inwestora 2026-12-29. Dane zostają w "usuniete_okna", więc można je przywrócić.
+const WERSJA_EDYTORA = 2;
+function bezOknaKotlowni(doc) {
+  const p = doc.kondygnacje.parter, i = p.okna.findIndex(o => o.id === 'P-O4');
+  if (i >= 0) p.usuniete_okna = [...(p.usuniete_okna || []), { ...p.okna.splice(i, 1)[0], lista: 'okna' }];
+  return doc;
+}
+const oryginal = () => bezOknaKotlowni(JSON.parse(ORYGINAL));
+
 const KOLORY = {
   elewacja: '#cdb193', scianaZew: '#f0ebe1', scianaWew: '#ebe5da',
   rama: '#7a5236', drzwiZew: '#8a5a38', drzwiWew: '#c8a57a',
@@ -2146,7 +2164,7 @@ function stanZJson(doc) {
   const B = liczba(doc.bryla.szerokosc_y, 'szerokość domu');
   const g = liczba(doc.sciany.zewnetrzne.grubosc, 'grubość ścian zewnętrznych');
   const H = liczba(p.wysokosc_w_swietle, 'wysokość parteru');
-  const s = { L, B, g, H, sciany: [], otwory: [], meble: [], pomieszczenia: [], podloga: {}, schody: null };
+  const s = { L, B, g, H, sciany: [], otwory: [], usuniete: [], meble: [], pomieszczenia: [], podloga: {}, schody: null };
 
   // Ściany zewnętrzne: północna i południowa na całą długość, boczne pomiędzy nimi.
   const zapisaneZew = Array.isArray(p.sciany_zewnetrzne) ? p.sciany_zewnetrzne : [];
@@ -2180,6 +2198,9 @@ function stanZJson(doc) {
     uwaga: 'Jest na rzucie parteru v20, nie było go w pierwotnym JSON.'
   }];
   przejscia.forEach(o => surowe.push(['przejscia', 'przejscie', o]));
+
+  const usuniete = Array.isArray(p.usuniete_okna) ? p.usuniete_okna : [];
+  usuniete.forEach(o => surowe.push(o.lista === 'doswietla' ? ['doswietla', 'doswietle', o] : ['okna', 'okno', o]));
 
   const bezSciany = [];
   surowe.forEach(([lista, rodzaj, o]) => {
@@ -2237,6 +2258,9 @@ function stanZJson(doc) {
     }
     o.orig = { w: o.w, h: o.h, spod: o.spod, wzdluz: sc.os === 'x' ? o.cx : o.cy };
   });
+
+  s.usuniete = s.otwory.filter(o => usuniete.some(u => u.id === o.id));
+  s.otwory = s.otwory.filter(o => !s.usuniete.includes(o));
 
   // Pomieszczenia i podłoga
   s.podloga = { id: 'podloga', kolor: kolorLub(p.podloga && p.podloga.kolor, KOLORY.podloga) };
@@ -2322,7 +2346,14 @@ function jsonZeStanu() {
     status: { szerokosc_i_polozenie: 'zmierzone_z_rzutu', wysokosc: 'zalozenie_do_potwierdzenia' },
     uwaga: 'Jest na rzucie parteru v20, nie było go w pierwotnym JSON.' }));
 
-  stan.otwory.forEach(o => {
+  // Usunięte okna na chwilę wracają na listy, a na końcu trafiają do osobnej sekcji.
+  (p.usuniete_okna || []).forEach(({ lista, ...o }) => {
+    (p[lista] = p[lista] || []).push(o);
+    p[lista].sort((a, b) => a.id.localeCompare(b.id, 'pl', { numeric: true }));
+  });
+  delete p.usuniete_okna;
+
+  [...stan.otwory, ...stan.usuniete].forEach(o => {
     const j = p[o.lista].find(e => e.id === o.id);
     const sc = stan.sciany.find(z => z.id === o.sciana);
     const os = sc.os, c = os === 'x' ? o.cx : o.cy, q = o.orig;
@@ -2353,6 +2384,11 @@ function jsonZeStanu() {
     if (o.rodzaj === 'drzwi') { j.kolor_skrzydla = o.kolorSkrzydla; j.kat_otwarcia_stopnie = o.kat; }
   });
 
+  if (stan.usuniete.length) p.usuniete_okna = stan.usuniete.map(o => {
+    const i = p[o.lista].findIndex(e => e.id === o.id);
+    return { ...p[o.lista].splice(i, 1)[0], lista: o.lista };
+  });
+
   p.podloga = { kolor: stan.podloga.kolor };
   stan.pomieszczenia.forEach(r => { p.pomieszczenia[r.indeks].kolor_podlogi = r.kolor; });
   if (stan.schody) doc.schody.glowne.kolor = stan.schody.kolor;
@@ -2377,6 +2413,7 @@ function jsonZeStanu() {
   });
 
   if (doc.dokument) {
+    doc.dokument.wersja_edytora_3d = WERSJA_EDYTORA;
     doc.dokument.zapis_z_edytora_3d = new Date().toISOString();
     if (zmianaWymiarow && doc.dokument.legenda_statusow) doc.dokument.legenda_statusow[NOWY] = 'zmienione przez inwestora w edytorze 3D parteru';
   }
@@ -2963,6 +3000,7 @@ function cofnij() {
   niezapisane = true;
   komunikat('Cofnięto ostatnią zmianę. Zapisz, żeby ją zachować.');
   budujWszystko();
+  wypelnijListe();
   zaznacz(zaznaczony);
 }
 function komunikat(t, blad = false) { $('stan').textContent = t; $('stan').classList.toggle('blad', blad); }
@@ -3104,6 +3142,50 @@ function wlasciwosciOtworu(o, naglowek) {
     stan.otwory.filter(q => (drzwi ? q.rodzaj === 'drzwi' : q.rodzaj === 'okno' || q.rodzaj === 'doswietle')).forEach(q => {
       q.kolorRamy = o.kolorRamy; if (drzwi) q.kolorSkrzydla = o.kolorSkrzydla; budujOtwor(q);
     }));
+  if (doUsuniecia(o)) {
+    const b = el('button', 'przycisk usuwanie', o.rodzaj === 'okno' ? 'Usuń okno' : 'Usuń doświetle');
+    b.type = 'button';
+    b.addEventListener('click', () => usunOkno(o));
+    wl.append(b);
+  }
+}
+
+/* ---------- Usuwanie i przywracanie okien ---------- */
+const doUsuniecia = o => o.rodzaj === 'okno' || o.rodzaj === 'doswietle';
+function przeniesOkno(o, skad, dokad) {
+  migawka();
+  skad.splice(skad.indexOf(o), 1);
+  dokad.push(o);
+  dokad.sort((a, b) => a.id.localeCompare(b.id, 'pl', { numeric: true }));
+  zatwierdz();
+  budujSciane(stan.sciany.find(s => s.id === o.sciana));
+  wypelnijListe();
+}
+function usunOkno(o) {
+  przeniesOkno(o, stan.otwory, stan.usuniete);
+  usun(obiekty.get(o.id));
+  obiekty.delete(o.id);
+  zaznacz(null);
+  odswiez();
+  komunikat('Usunięto ' + o.id + ' (' + o.opis + '). Masz niezapisane zmiany.');
+}
+function przywrocOkno(o) {
+  przeniesOkno(o, stan.usuniete, stan.otwory);
+  budujOtwor(o);
+  zaznacz(o.id);
+  odswiez();
+  komunikat('Przywrócono ' + o.id + ' (' + o.opis + '). Masz niezapisane zmiany.');
+}
+function pokazUsuniete() {
+  $('usuniete').hidden = !stan.usuniete.length;
+  $('usuniete-lista').replaceChildren(...stan.usuniete.map(o => {
+    const w = el('li', '', ''), b = el('button', 'przycisk', 'Przywróć');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Przywróć ' + o.id);
+    b.addEventListener('click', () => przywrocOkno(o));
+    w.append(el('span', '', o.id + ', ' + o.opis), b);
+    return w;
+  }));
 }
 
 function wlasciwosciMebla(m, naglowek) {
@@ -3124,6 +3206,7 @@ function wlasciwosciMebla(m, naglowek) {
 }
 
 function wypelnijListe() {
+  pokazUsuniete();
   const l = $('lista');
   l.replaceChildren(new Option('Nic nie zaznaczono', ''));
   const grupa = (nazwa, pozycje) => {
@@ -3227,6 +3310,10 @@ $('eksport').addEventListener('click', () => {
 });
 $('cofnij').addEventListener('click', cofnij);
 window.addEventListener('keydown', e => {
+  if (e.key === 'Delete' && !/^(INPUT|SELECT)$/.test(e.target.tagName)) {
+    const z = znajdz(zaznaczony);
+    if (z && z.rodzaj === 'otwor' && doUsuniecia(z.el)) usunOkno(z.el);
+  }
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && e.target.type !== 'number') { e.preventDefault(); cofnij(); }
 });
 // Pierwsze kliknięcie pyta, drugie przywraca.
@@ -3239,7 +3326,7 @@ $('reset').addEventListener('click', () => {
     return;
   }
   clearTimeout(resetCzas); resetCzas = 0; b.textContent = 'Przywróć oryginał';
-  wczytajDokument(JSON.parse(ORYGINAL));
+  wczytajDokument(oryginal());
   niezapisane = true;
   komunikat('Przywrócono oryginał. Zapisany stan zmieni się dopiero po kliknięciu „Zapisz”.');
 });
@@ -3261,14 +3348,21 @@ window.addEventListener('beforeunload', e => { if (niezapisane) e.preventDefault
 /* =====================================================================
    7. START
    ===================================================================== */
-let zapisany = null, startTekst = 'Oryginalne wymiary z pliku JSON.';
+let zapisany = null, startTekst = 'Wymiary z pliku JSON, bez okna w kotłowni.';
 try { zapisany = localStorage.getItem(KLUCZ); } catch (e) { /* zapis niedostępny */ }
 let wczytano = false;
 if (zapisany) {
-  try { wczytajDokument(JSON.parse(zapisany)); wczytano = true; startTekst = 'Wczytano zmiany zapisane w tej przeglądarce.'; }
+  try {
+    const doc = JSON.parse(zapisany);
+    const starszy = !(doc.dokument && doc.dokument.wersja_edytora_3d >= WERSJA_EDYTORA);
+    wczytajDokument(starszy ? bezOknaKotlowni(doc) : doc);   // zapis z pierwszej wersji miał jeszcze to okno
+    wczytano = true;
+    niezapisane = starszy;
+    startTekst = starszy ? 'Wczytano Twoje zmiany i usunięto okno w kotłowni. Zapisz, żeby to zachować.' : 'Wczytano zmiany zapisane w tej przeglądarce.';
+  }
   catch (e) { startTekst = 'Zapisany stan był uszkodzony, więc pokazuję oryginał.'; }
 }
-if (!wczytano) wczytajDokument(JSON.parse(ORYGINAL));
+if (!wczytano) wczytajDokument(oryginal());
 komunikat(startTekst);
 ustawPanel(true);
 widokUkos(false);
