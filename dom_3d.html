@@ -1,0 +1,4330 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dom w 3D – parter i piętro</title>
+<style>
+:root{
+  --tlo:#eceeed; --panel:#fbfbfa; --linia:#d9dcda; --tekst:#25302c; --cichy:#5f6b66;
+  --akcent:#0f6b52; --akcent-tlo:#e2efea; --uwaga:#8a3b12; --uwaga-tlo:#fbece2; --pole:#ffffff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--tlo);color:var(--tekst);
+  font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+#scena{position:fixed;inset:0}
+#scena canvas{display:block;touch-action:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--akcent);outline-offset:2px}
+[hidden]{display:none!important}
+
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(340px,100vw);background:var(--panel);
+  border-left:1px solid var(--linia);display:flex;flex-direction:column;transition:transform .22s ease;z-index:2}
+#panel.zwiniety{transform:translateX(100%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+#przelacz{position:fixed;top:12px;right:min(352px,calc(100vw - 48px));z-index:3;height:36px;min-width:36px;padding:0 12px;
+  background:var(--panel);border:1px solid var(--linia);border-radius:6px;transition:right .22s ease}
+body.panel-zwiniety #przelacz{right:12px}
+#panel header{padding:14px 18px 12px;border-bottom:1px solid var(--linia)}
+#panel h1{margin:0;font-size:17px;font-weight:650}
+#panel header p{margin:2px 0 0;color:var(--cichy);font-size:13px}
+#tresc{flex:1;overflow-y:auto;padding:0 18px 18px}
+section{padding:16px 0;border-bottom:1px solid var(--linia)}
+section:last-child{border-bottom:0}
+h2{margin:0 0 10px;font-size:14px;font-weight:650}
+.siatka{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.przycisk{min-height:36px;padding:6px 10px;background:var(--pole);border:1px solid var(--linia);border-radius:6px;text-align:center}
+.przycisk:hover:not(:disabled){border-color:var(--akcent)}
+.przycisk:disabled{opacity:.45;cursor:default}
+.przycisk[aria-pressed="true"]{background:var(--akcent-tlo);border-color:var(--akcent);color:#0a4d3b}
+.glowny{background:var(--akcent);border-color:var(--akcent);color:#fff}
+.glowny:hover:not(:disabled){background:#0b5742}
+.szeroki{grid-column:1/-1}
+select{width:100%;height:36px;padding:0 8px;background:var(--pole);border:1px solid var(--linia);border-radius:6px}
+#nazwa{margin:14px 0 0;font-size:16px;font-weight:650;overflow-wrap:anywhere}
+#opis{margin:2px 0 0;color:var(--cichy);font-size:13px}
+.pole{margin-top:14px}
+.pole .gora{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pole label{flex:1}
+.pole .liczba{display:flex;align-items:center;gap:5px;color:var(--cichy)}
+.pole input[type=number]{width:78px;height:30px;padding:0 6px;text-align:right;background:var(--pole);color:var(--tekst);
+  border:1px solid var(--linia);border-radius:5px;font-variant-numeric:tabular-nums}
+.pole input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--akcent)}
+.pole input:disabled{opacity:.45}
+.pole small,.notka{display:block;color:var(--cichy);font-size:12.5px}
+.kolor{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.kolor label{flex:1}
+.kolor input[type=color]{width:46px;height:30px;padding:2px;background:var(--pole);border:1px solid var(--linia);border-radius:5px;cursor:pointer}
+.kolor code{font:12.5px ui-monospace,Consolas,monospace;color:var(--cichy)}
+.ostrzezenie{margin-top:12px;padding:8px 10px;border-radius:5px;background:var(--uwaga-tlo);color:var(--uwaga);font-size:13px}
+#wlasciwosci .przycisk{margin-top:14px;width:100%}
+#wlasciwosci .usuwanie{color:var(--uwaga)}
+#wlasciwosci .usuwanie:hover{border-color:var(--uwaga)}
+h3{margin:16px 0 4px;font-size:13px;font-weight:650}
+#usuniete ul{list-style:none;margin:0;padding:0}
+#usuniete>.przycisk{width:100%;margin-top:6px}
+#usuniete li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0}
+footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(--panel)}
+#stan{margin:0 0 8px;min-height:20px;font-size:13px;color:var(--cichy)}
+#stan.blad{color:var(--uwaga)}
+#pomoc{position:fixed;left:14px;bottom:12px;margin:0;color:#4c5853;font-size:13px;pointer-events:none;
+  background:rgba(236,238,237,.82);padding:3px 8px;border-radius:5px;max-width:calc(100vw - 28px)}
+#pasek{position:absolute;top:12px;left:12px;right:120px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;z-index:1;pointer-events:none}
+#pasek>*{pointer-events:auto}
+#pasek-tekst{background:rgba(251,251,250,.94);border:1px solid var(--linia);border-radius:6px;padding:7px 12px;font-weight:600}
+#pasek .glowny{font-weight:650;padding:6px 16px}
+#domek{position:absolute;left:18px;top:72px;width:148px;z-index:1;filter:drop-shadow(0 3px 8px rgba(37,48,44,.16))}
+#domek svg{display:block;width:148px;height:46px;fill:#9a6a4c}
+#domek button{display:flex;align-items:center;justify-content:space-between;width:128px;height:54px;margin:0 10px;padding:0 14px;
+  background:var(--panel);border:0;border-top:1px solid var(--linia);font-weight:600;transition:background .2s ease,color .2s ease}
+#domek svg+button{border-top:0}
+#domek button:last-child{border-radius:0 0 6px 6px}
+#domek button:hover:not([aria-pressed="true"]){background:var(--akcent-tlo)}
+#domek button[aria-pressed="true"]{background:var(--akcent);color:#fff;cursor:default}
+#domek i{width:11px;height:17px;border-radius:1px;background:#cfdcdf;transition:background .2s ease}
+#domek button[aria-pressed="true"] i{background:#ffe3a3}
+#mapka{position:absolute;z-index:1;left:12px;bottom:46px;border:1px solid var(--linia);border-radius:6px;background:#fbfbfa;cursor:pointer;touch-action:none}
+#scena.stawianie canvas:not(#mapka){cursor:crosshair}
+#scena.pov canvas:not(#mapka){cursor:grab}
+#blad{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:var(--tlo);z-index:9}
+#blad div{max-width:460px}
+#blad h2{font-size:19px}
+@media (max-width:700px){
+  #panel{top:auto;left:0;width:100%;height:56vh;border-left:0;border-top:1px solid var(--linia)}
+  #panel.zwiniety{transform:translateY(100%)}
+  #przelacz,body.panel-zwiniety #przelacz{right:12px}
+  #pomoc{display:none}
+  #pasek{right:12px;top:56px}
+  #mapka{bottom:12px}
+  #domek{left:12px;top:12px;width:auto;display:flex;flex-direction:row-reverse}
+  #domek svg,#domek i{display:none}
+  #domek button,#domek button:last-child{width:auto;height:36px;margin:0;border-radius:0 6px 6px 0}
+  #domek button:last-child{border-radius:6px 0 0 6px}
+}
+@media (prefers-reduced-motion:reduce){#panel,#przelacz,#domek *{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="scena">
+  <div id="pasek" hidden>
+    <span id="pasek-tekst" role="status"></span>
+    <button class="przycisk" type="button" id="pov-mysz" title="Kursor znika, a widok podąża za myszką. Esc oddaje kursor.">Myszka jak w grze</button>
+    <button class="przycisk" type="button" id="pov-przestaw">Przestaw kukiełkę</button>
+    <button class="przycisk glowny" type="button" id="pov-wyjdz">Wyjdź z trybu POV</button>
+    <button class="przycisk" type="button" id="staw-anuluj">Anuluj</button>
+  </div>
+  <div id="domek" role="group" aria-label="Wybór kondygnacji">
+    <svg viewBox="0 0 148 46" aria-hidden="true"><path d="M104 6h13v22h-13z"/><path d="M74 2 146 44H2z"/></svg>
+    <button type="button" data-poziom="pietro" aria-pressed="false"><i></i><span>Piętro</span><i></i></button>
+    <button type="button" data-poziom="parter" aria-pressed="true"><i></i><span>Parter</span><i></i></button>
+  </div>
+  <canvas id="mapka" hidden role="img" aria-label="Plan piętra z położeniem kukiełki. Kliknięcie przenosi kukiełkę."></canvas>
+</div>
+<p id="pomoc">Lewy przycisk: obrót i zaznaczanie. Prawy: przesuwanie. Kółko: przybliżanie.</p>
+<button id="przelacz" type="button" aria-expanded="true" aria-controls="panel">Zwiń panel</button>
+
+<aside id="panel" aria-label="Panel sterowania">
+  <header><h1 id="tytul">Parter</h1><p id="podtytul"></p><p id="zrodlo-opis"></p></header>
+  <div id="tresc">
+    <section aria-labelledby="h-widok">
+      <h2 id="h-widok">Widok</h2>
+      <div class="siatka">
+        <button class="przycisk" type="button" id="w-sciany" aria-pressed="true">Ściany</button>
+        <button class="przycisk" type="button" id="w-meble" aria-pressed="true">Meble</button>
+        <button class="przycisk szeroki" type="button" id="w-przezroczyste" aria-pressed="false">Półprzezroczyste ściany</button>
+        <button class="przycisk szeroki" type="button" id="w-nazwy" aria-pressed="false">Nazwy pomieszczeń</button>
+        <button class="przycisk" type="button" id="k-gora">Widok z góry</button>
+        <button class="przycisk" type="button" id="k-start">Widok z ukosa</button>
+      </div>
+    </section>
+    <section aria-labelledby="h-pov">
+      <h2 id="h-pov">Kukiełka i widok z oczu</h2>
+      <div class="siatka">
+        <button class="przycisk glowny szeroki" type="button" id="kuk-wrzuc">Wrzuć kukiełkę (tryb POV)</button>
+        <button class="przycisk" type="button" id="kuk-oczy" disabled>Widok z oczu</button>
+        <button class="przycisk" type="button" id="kuk-zabierz" disabled>Zabierz kukiełkę</button>
+      </div>
+      <div class="pole">
+        <div class="gora"><label for="oczy-n">Wysokość oczu</label><span class="liczba"><input type="number" id="oczy-n" min="1" max="2" step="0.01">m</span></div>
+        <input type="range" id="oczy-s" min="1" max="2" step="0.01" aria-label="Wysokość oczu, suwak">
+        <small id="oczy-opis"></small>
+      </div>
+    </section>
+    <section aria-labelledby="h-element">
+      <h2 id="h-element">Zaznaczony element</h2>
+      <select id="lista" aria-label="Wybierz element z listy"></select>
+      <div id="wlasciwosci"></div>
+    </section>
+    <section aria-labelledby="h-plik">
+      <h2 id="h-plik">Zmiany</h2>
+      <div class="siatka">
+        <button class="przycisk" type="button" id="cofnij" disabled>Cofnij</button>
+        <button class="przycisk" type="button" id="reset">Przywróć oryginał</button>
+        <button class="przycisk szeroki" type="button" id="wczytaj">Wczytaj wyeksportowany JSON</button>
+        <button class="przycisk szeroki" type="button" id="wczesniejsze" hidden>Wczytaj mój wcześniejszy zapis</button>
+        <input type="file" id="plik" accept=".json,application/json" hidden>
+      </div>
+      <div id="usuniete" hidden>
+        <h3>Usunięte okna</h3>
+        <ul id="usuniete-lista"></ul>
+        <button class="przycisk" type="button" id="przywroc-wszystkie">Przywróć usunięte okna</button>
+      </div>
+    </section>
+  </div>
+  <footer>
+    <p id="stan" role="status"></p>
+    <div class="siatka">
+      <button class="przycisk glowny szeroki" type="button" id="zapisz">Zapisz zmiany w przeglądarce</button>
+      <button class="przycisk szeroki" type="button" id="eksport">Eksportuj zaktualizowany JSON</button>
+    </div>
+  </footer>
+</aside>
+
+<div id="blad" hidden><div><h2>Nie udało się uruchomić widoku 3D</h2><p id="blad-tekst"></p></div></div>
+
+<!-- Model zapasowy (specyfikacja 1.2). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
+<script type="application/json" id="dane-domu">
+{
+  "dokument": {
+    "nazwa": "Specyfikacja techniczna domu – koncepcja",
+    "lokalizacja": "Okocim, działka 750/5",
+    "wersja": "1.2",
+    "data": "2026-12-29",
+    "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
+    "zrodla": [
+      "rzut parteru v21.png",
+      "rzut piętra v13.png",
+      "poddasze z lukarną.png",
+      "ustalenia inwestora"
+    ],
+    "dokladnosc": "Współrzędne odczytane z rzutów w skali 160 px = 1 m, dokładność ok. ±1–2 cm względem rysunku. Koncepcja, nie projekt budowlany; bez tynków.",
+    "konwencja_drzwi": "skrzydlo_wg_strony_zawiasow: patrząc od strony, na którą drzwi się otwierają; prawe = zawiasy po prawej",
+    "legenda_statusow": {
+      "ustalone_przez_inwestora": "podane wprost w rozmowie",
+      "zmierzone_z_rzutu": "odczytane z rysunku",
+      "opis_na_rzucie": "wartość wpisana na rysunku",
+      "zalozenie_do_potwierdzenia": "przyjęte przeze mnie, bo nie ma tego na rysunkach",
+      "bez_zmian_wg_rzutu": "tak jak na poprzednim rzucie"
+    }
+  },
+  "uklad_wspolrzednych": {
+    "poczatek": "południowo-zachodni zewnętrzny narożnik ścian bez ocieplenia (0, 0); ocieplenie sięga do -0,20",
+    "os_x": "na wschód, wzdłuż ściany 12 m",
+    "os_y": "na północ, wzdłuż ściany 9 m",
+    "os_z": "w górę; 0,00 = gotowa podłoga parteru",
+    "srodek_otworu": "w połowie szerokości otworu i w połowie grubości ściany bez ocieplenia"
+  },
+  "bryla": {
+    "dlugosc_x": 12.0,
+    "szerokosc_y": 9.0,
+    "uwaga": "dlugosc_x i szerokosc_y to obrys ścian bez ocieplenia",
+    "z_ociepleniem": {
+      "dlugosc_x": 12.4,
+      "szerokosc_y": 9.4,
+      "zakres": {
+        "x": [
+          -0.2,
+          12.2
+        ],
+        "y": [
+          -0.2,
+          9.2
+        ]
+      },
+      "powierzchnia_zabudowy_bez_zadaszenia_m2": 116.6
+    },
+    "kondygnacje": [
+      "parter",
+      "piętro",
+      "poddasze"
+    ],
+    "zadaszenie": {
+      "opis": "zadaszenie w kształcie L (na rzucie „dach altany”)",
+      "czesc_polnocna": {
+        "x": [
+          -1.2,
+          6.0
+        ],
+        "y": [
+          9.0,
+          12.1
+        ]
+      },
+      "pas_zachodni": {
+        "x": [
+          -1.2,
+          0.0
+        ],
+        "y": [
+          4.0,
+          9.0
+        ],
+        "wysuniecie_przed_ocieplenie": 1.0
+      }
+    }
+  },
+  "sciany": {
+    "zewnetrzne": {
+      "grubosc": 0.45,
+      "ocieplenie": 0.2,
+      "grubosc_calkowita": 0.65,
+      "warstwy_od_wewnatrz": [
+        {
+          "nazwa": "ściana wg rzutu",
+          "grubosc": 0.45,
+          "material": null,
+          "status": "zmierzone_z_rzutu"
+        },
+        {
+          "nazwa": "ocieplenie zewnętrzne",
+          "grubosc": 0.2,
+          "material": null,
+          "status": "ustalone_przez_inwestora"
+        }
+      ],
+      "uwaga": "Pole grubosc to ściana bez ocieplenia. Ocieplenie dodano po zewnętrznej stronie, na wszystkich ścianach zewnętrznych, więc wnętrza i współrzędne otworów się nie zmieniły."
+    },
+    "nosne_wewnetrzne": {
+      "grubosci": [
+        0.2,
+        0.3
+      ],
+      "status": "nośność założona na podstawie grubości; potwierdza konstruktor"
+    },
+    "dzialowe": {
+      "grubosci": [
+        0.12,
+        0.15
+      ],
+      "uwaga": "Wartości zaokrąglone; dokładny odczyt każdej ściany jest niżej. Zakresy ścian biegną przez otwory drzwiowe."
+    }
+  },
+  "wysokosci": {
+    "parter": 2.9,
+    "pietro": 2.55,
+    "status": "ustalone_przez_inwestora",
+    "interpretacja": "wysokość w świetle, od gotowej podłogi do sufitu (potwierdzone 2026-12-29)",
+    "strop_z_podloga_nad_parterem": {
+      "wartosc": 0.35,
+      "status": "zalozenie_do_potwierdzenia"
+    },
+    "poziom_podlogi_pietra": 3.25,
+    "poziom_sufitu_pietra": 5.8,
+    "warstwy_na_stropie_nad_pietrem": {
+      "ocieplenie": 0.3,
+      "wylewka": 0.05,
+      "status": "ustalone_przez_inwestora"
+    }
+  },
+  "instalacje": {
+    "ogrzewanie": {
+      "typ": "podłogowe wodne",
+      "status": "ustalone_przez_inwestora",
+      "kondygnacje": [
+        "parter",
+        "piętro"
+      ],
+      "kondygnacje_status": "zalozenie_do_potwierdzenia",
+      "zrodlo_ciepla": "piec gazowy w kotłowni (z rzutu)",
+      "zasobnik_cwu": "kotłownia",
+      "kominek": "przy ścianie P-S9, komin K1",
+      "grubosc_warstw_podlogi": null
+    },
+    "wentylacja": {
+      "typ": "mechaniczna z odzyskiem ciepła (rekuperacja)",
+      "status": "ustalone_przez_inwestora",
+      "centrala": {
+        "pomieszczenie": "kotłownia + pralnia",
+        "zakres": {
+          "x": [
+            2.45,
+            3.45
+          ],
+          "y": [
+            0.5,
+            1.35
+          ]
+        }
+      },
+      "trasy_kanalow": null,
+      "czerpnia_i_wyrzutnia": null
+    },
+    "kominy": [
+      {
+        "id": "K1",
+        "funkcja": "kominek",
+        "srodek": {
+          "x": 3.27,
+          "y": 3.62
+        },
+        "wymiar": [
+          0.36,
+          0.36
+        ]
+      },
+      {
+        "id": "K2",
+        "funkcja": "piec gazowy",
+        "srodek": {
+          "x": 3.27,
+          "y": 3.22
+        },
+        "wymiar": [
+          0.36,
+          0.36
+        ]
+      }
+    ],
+    "piony_wod_kan": [
+      {
+        "id": "W1",
+        "opis": "pion łazienki na piętrze",
+        "srodek": {
+          "x": 3.45,
+          "y": 8.38
+        }
+      },
+      {
+        "id": "W2",
+        "opis": "pion kuchni",
+        "srodek": {
+          "x": 11.1,
+          "y": 8.38
+        }
+      }
+    ],
+    "zsyp_na_pranie": {
+      "z": "gabinet",
+      "do": "kotłownia + pralnia",
+      "srodek": {
+        "x": 0.8,
+        "y": 3.25
+      },
+      "wymiar": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "schody": {
+    "glowne": {
+      "typ": "dwubiegowe ze spocznikiem",
+      "szerokosc_biegu": 0.85,
+      "glebokosc_stopnia": 0.27,
+      "liczba_wysokosci": 19,
+      "wysokosc_stopnia": 0.171,
+      "wysokosc_calkowita": 3.25,
+      "sprawdzenie_2h_plus_s": 0.612,
+      "status": "rzut zmierzony; wysokość stopnia zależy od założonej grubości stropu"
+    },
+    "na_poddasze": {
+      "typ": "spiralne",
+      "srednica": 1.31,
+      "srodek": {
+        "x": 1.12,
+        "y": 4.72
+      },
+      "status": "poglądowe, do zaprojektowania"
+    }
+  },
+  "kondygnacje": {
+    "parter": {
+      "poziom_podlogi": 0.0,
+      "wysokosc_w_swietle": 2.9,
+      "pomieszczenia": [
+        {
+          "nazwa": "wiatrołap",
+          "zakres": {
+            "x": [
+              0.45,
+              2.25
+            ],
+            "y": [
+              4.05,
+              8.55
+            ]
+          },
+          "wymiary_z_rzutu": [
+            1.8,
+            4.5
+          ],
+          "powierzchnia_m2": 8.1,
+          "wymiary_opisane_na_rzucie_cm": [
+            180,
+            450
+          ]
+        },
+        {
+          "nazwa": "łazienka",
+          "zakres": {
+            "x": [
+              2.37,
+              3.72
+            ],
+            "y": [
+              5.75,
+              8.55
+            ]
+          },
+          "wymiary_z_rzutu": [
+            1.34,
+            2.8
+          ],
+          "powierzchnia_m2": 3.8,
+          "wymiary_opisane_na_rzucie_cm": [
+            135,
+            280
+          ]
+        },
+        {
+          "nazwa": "schody",
+          "zakres": {
+            "x": [
+              3.92,
+              5.72
+            ],
+            "y": [
+              5.5,
+              8.55
+            ]
+          },
+          "wymiary_z_rzutu": [
+            1.79,
+            3.05
+          ],
+          "powierzchnia_m2": 5.5,
+          "wymiary_opisane_na_rzucie_cm": [
+            180,
+            306
+          ]
+        },
+        {
+          "nazwa": "spiżarnia",
+          "zakres": {
+            "x": [
+              5.92,
+              7.07
+            ],
+            "y": [
+              5.5,
+              8.55
+            ]
+          },
+          "wymiary_z_rzutu": [
+            1.14,
+            3.05
+          ],
+          "powierzchnia_m2": 3.5,
+          "wymiary_opisane_na_rzucie_cm": [
+            115,
+            305
+          ]
+        },
+        {
+          "nazwa": "kuchnia",
+          "zakres": {
+            "x": [
+              7.37,
+              11.55
+            ],
+            "y": [
+              5.35,
+              8.55
+            ]
+          },
+          "wymiary_z_rzutu": [
+            4.18,
+            3.21
+          ],
+          "powierzchnia_m2": 13.4,
+          "wymiary_opisane_na_rzucie_cm": [
+            418,
+            320
+          ]
+        },
+        {
+          "nazwa": "salon z jadalnią",
+          "zakres": {
+            "x": [
+              3.75,
+              11.55
+            ],
+            "y": [
+              0.45,
+              5.35
+            ]
+          },
+          "wymiary_z_rzutu": [
+            7.8,
+            4.9
+          ],
+          "powierzchnia_m2": 38.2,
+          "wymiary_opisane_na_rzucie_cm": [
+            780,
+            490
+          ]
+        },
+        {
+          "nazwa": "kotłownia + pralnia",
+          "zakres": {
+            "x": [
+              0.45,
+              3.45
+            ],
+            "y": [
+              0.45,
+              3.9
+            ]
+          },
+          "wymiary_z_rzutu": [
+            3.0,
+            3.45
+          ],
+          "powierzchnia_m2": 10.3,
+          "wymiary_opisane_na_rzucie_cm": [
+            300,
+            345
+          ]
+        }
+      ],
+      "sciany_wewnetrzne": [
+        {
+          "id": "P-S1",
+          "rodzaj": "działowa",
+          "grubosc_z_rzutu": 0.125,
+          "zakres": {
+            "x": [
+              2.25,
+              2.37
+            ],
+            "y": [
+              5.6,
+              8.55
+            ]
+          }
+        },
+        {
+          "id": "P-S2",
+          "rodzaj": "działowa",
+          "grubosc_z_rzutu": 0.15,
+          "zakres": {
+            "x": [
+              2.25,
+              3.92
+            ],
+            "y": [
+              5.6,
+              5.75
+            ]
+          }
+        },
+        {
+          "id": "P-S3",
+          "rodzaj": "nośna (założenie)",
+          "grubosc_z_rzutu": 0.206,
+          "zakres": {
+            "x": [
+              3.72,
+              3.92
+            ],
+            "y": [
+              5.6,
+              8.55
+            ]
+          }
+        },
+        {
+          "id": "P-S4",
+          "rodzaj": "między biegami schodów",
+          "grubosc_z_rzutu": 0.1,
+          "zakres": {
+            "x": [
+              4.77,
+              4.87
+            ],
+            "y": [
+              5.35,
+              7.65
+            ]
+          }
+        },
+        {
+          "id": "P-S5",
+          "rodzaj": "nośna (założenie)",
+          "grubosc_z_rzutu": 0.206,
+          "zakres": {
+            "x": [
+              5.72,
+              5.92
+            ],
+            "y": [
+              5.35,
+              8.55
+            ]
+          }
+        },
+        {
+          "id": "P-S6",
+          "rodzaj": "działowa",
+          "grubosc_z_rzutu": 0.156,
+          "zakres": {
+            "x": [
+              4.77,
+              7.37
+            ],
+            "y": [
+              5.35,
+              5.5
+            ]
+          }
+        },
+        {
+          "id": "P-S7",
+          "rodzaj": "nośna (założenie)",
+          "grubosc_z_rzutu": 0.306,
+          "zakres": {
+            "x": [
+              7.07,
+              7.37
+            ],
+            "y": [
+              5.35,
+              8.55
+            ]
+          }
+        },
+        {
+          "id": "P-S8",
+          "rodzaj": "działowa",
+          "grubosc_z_rzutu": 0.156,
+          "zakres": {
+            "x": [
+              0.45,
+              3.75
+            ],
+            "y": [
+              3.9,
+              4.05
+            ]
+          }
+        },
+        {
+          "id": "P-S9",
+          "rodzaj": "nośna (założenie)",
+          "grubosc_z_rzutu": 0.306,
+          "zakres": {
+            "x": [
+              3.45,
+              3.75
+            ],
+            "y": [
+              0.45,
+              4.05
+            ]
+          }
+        }
+      ],
+      "okna": [
+        {
+          "id": "P-O1",
+          "typ": "przeszklenie stałe lub uchylne",
+          "sciana": "S",
+          "pomieszczenie": "salon",
+          "szerokosc": 2.8,
+          "wysokosc": 2.5,
+          "parapet_nad_podloga": 0,
+          "nadproze_nad_podloga": 2.5,
+          "od_podlogi": true,
+          "srodek": {
+            "x": 6.0,
+            "y": 0.225
+          },
+          "zakres": {
+            "x": [
+              4.6,
+              7.4
+            ],
+            "y": [
+              0.0,
+              0.45
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.5,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "ustalone_przez_inwestora"
+          }
+        },
+        {
+          "id": "P-O2",
+          "typ": "drzwi przesuwne HS na taras",
+          "sciana": "S",
+          "pomieszczenie": "salon",
+          "szerokosc": 2.8,
+          "wysokosc": 2.5,
+          "parapet_nad_podloga": 0,
+          "nadproze_nad_podloga": 2.5,
+          "od_podlogi": true,
+          "srodek": {
+            "x": 10.0,
+            "y": 0.225
+          },
+          "zakres": {
+            "x": [
+              8.6,
+              11.4
+            ],
+            "y": [
+              0.0,
+              0.45
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.5,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "ustalone_przez_inwestora"
+          }
+        },
+        {
+          "id": "P-O3",
+          "typ": "okno",
+          "sciana": "W",
+          "pomieszczenie": "wiatrołap",
+          "szerokosc": 1.2,
+          "wysokosc": 1.3,
+          "parapet_nad_podloga": 0.9,
+          "nadproze_nad_podloga": 2.2,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 0.225,
+            "y": 7.2
+          },
+          "zakres": {
+            "x": [
+              0.0,
+              0.45
+            ],
+            "y": [
+              6.6,
+              7.8
+            ]
+          },
+          "z_dol": 0.9,
+          "z_gora": 2.2,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          }
+        },
+        {
+          "id": "P-O5",
+          "typ": "okno",
+          "sciana": "E",
+          "pomieszczenie": "kuchnia",
+          "szerokosc": 1.2,
+          "wysokosc": 1.05,
+          "parapet_nad_podloga": 1.15,
+          "nadproze_nad_podloga": 2.2,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 11.775,
+            "y": 7.2
+          },
+          "zakres": {
+            "x": [
+              11.55,
+              12.0
+            ],
+            "y": [
+              6.6,
+              7.8
+            ]
+          },
+          "z_dol": 1.15,
+          "z_gora": 2.2,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          },
+          "uwaga": "Parapet i wysokość przyjęte jak dla okna północnego, bo pod oknem jest blat."
+        },
+        {
+          "id": "P-O6",
+          "typ": "okno",
+          "sciana": "E",
+          "pomieszczenie": "salon",
+          "szerokosc": 1.5,
+          "wysokosc": 2.5,
+          "parapet_nad_podloga": 0,
+          "nadproze_nad_podloga": 2.5,
+          "od_podlogi": true,
+          "srodek": {
+            "x": 11.775,
+            "y": 1.8
+          },
+          "zakres": {
+            "x": [
+              11.55,
+              12.0
+            ],
+            "y": [
+              1.05,
+              2.55
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.5,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Od podłogi, potwierdzone 2026-12-29."
+        },
+        {
+          "id": "P-O7",
+          "typ": "okno stałe (FIX)",
+          "sciana": "N",
+          "pomieszczenie": "kuchnia",
+          "szerokosc": 2.0,
+          "wysokosc": 1.05,
+          "parapet_nad_podloga": 1.15,
+          "nadproze_nad_podloga": 2.2,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 10.0,
+            "y": 8.775
+          },
+          "zakres": {
+            "x": [
+              9.0,
+              11.0
+            ],
+            "y": [
+              8.55,
+              9.0
+            ]
+          },
+          "z_dol": 1.15,
+          "z_gora": 2.2,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "opis_na_rzucie",
+            "parapet": "opis_na_rzucie"
+          }
+        }
+      ],
+      "przejscia": [
+        {
+          "id": "P-P1",
+          "typ": "przejście bez drzwi",
+          "z": "spiżarnia",
+          "do": "schowek pod schodami",
+          "szerokosc": 1.01,
+          "wysokosc": 2.05,
+          "parapet_nad_podloga": 0,
+          "srodek": {
+            "x": 5.82,
+            "y": 6.505
+          },
+          "zakres": {
+            "x": [
+              5.72,
+              5.92
+            ],
+            "y": [
+              6.0,
+              7.01
+            ]
+          },
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia"
+          }
+        }
+      ],
+      "doswietla": [
+        {
+          "id": "P-F1",
+          "typ": "doświetle stałe",
+          "sciana": "W",
+          "pomieszczenie": "wiatrołap, na północ od drzwi wejściowych",
+          "szerokosc": 0.35,
+          "wysokosc": 2.15,
+          "parapet_nad_podloga": 0,
+          "srodek": {
+            "x": 0.22,
+            "y": 5.925
+          },
+          "zakres": {
+            "x": [
+              0.07,
+              0.37
+            ],
+            "y": [
+              5.75,
+              6.1
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.15,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          }
+        },
+        {
+          "id": "P-F2",
+          "typ": "doświetle stałe",
+          "sciana": "W",
+          "pomieszczenie": "wiatrołap, na południe od drzwi wejściowych",
+          "szerokosc": 0.35,
+          "wysokosc": 2.15,
+          "parapet_nad_podloga": 0,
+          "srodek": {
+            "x": 0.22,
+            "y": 4.525
+          },
+          "zakres": {
+            "x": [
+              0.07,
+              0.37
+            ],
+            "y": [
+              4.35,
+              4.7
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.15,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          }
+        },
+        {
+          "id": "P-F3",
+          "typ": "doświetle stałe",
+          "sciana": "wewnętrzna",
+          "pomieszczenie": "wiatrołap / korytarz, obok drzwi szklanych",
+          "szerokosc": 0.61,
+          "wysokosc": 2.05,
+          "parapet_nad_podloga": 0,
+          "srodek": {
+            "x": 2.31,
+            "y": 4.365
+          },
+          "zakres": {
+            "x": [
+              2.25,
+              2.37
+            ],
+            "y": [
+              4.06,
+              4.67
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.05,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          }
+        }
+      ],
+      "drzwi": [
+        {
+          "id": "P-D1",
+          "typ": "drzwi wejściowe",
+          "z": "zewnątrz (zachód)",
+          "do": "wiatrołap",
+          "biegnie_w_osi": "y",
+          "szerokosc_otworu_w_murze": 1.04,
+          "wysokosc_otworu": 2.15,
+          "srodek": {
+            "x": 0.225,
+            "y": 5.225
+          },
+          "zakres": {
+            "x": [
+              0.0,
+              0.45
+            ],
+            "y": [
+              4.7,
+              5.75
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.15,
+          "zawiasy": {
+            "strona": "S",
+            "x": 0.0,
+            "y": 4.7
+          },
+          "otwiera_sie_w_kierunku": "W",
+          "skrzydlo_wg_strony_zawiasow": "prawe",
+          "zmienione_2026_12_29": true,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Skrzydło ok. 0,95 m; otwiera się na zewnątrz, jak dotąd. Po bokach dwa stałe doświetla."
+        },
+        {
+          "id": "P-D2",
+          "typ": "drzwi szklane",
+          "z": "wiatrołap",
+          "do": "korytarz",
+          "biegnie_w_osi": "y",
+          "szerokosc_otworu_w_murze": 0.94,
+          "wysokosc_otworu": 2.05,
+          "srodek": {
+            "x": 2.31,
+            "y": 5.135
+          },
+          "zakres": {
+            "x": [
+              2.25,
+              2.37
+            ],
+            "y": [
+              4.67,
+              5.6
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.05,
+          "zawiasy": {
+            "strona": "S",
+            "x": 2.25,
+            "y": 4.67
+          },
+          "otwiera_sie_w_kierunku": "W",
+          "skrzydlo_wg_strony_zawiasow": "prawe",
+          "zmienione_2026_12_29": true,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Otwarte pod kątem 90° zostawiają ok. 62 cm przed ścianą z drzwiami do kotłowni."
+        },
+        {
+          "id": "P-D3",
+          "typ": "drzwi wewnętrzne",
+          "z": "korytarz",
+          "do": "łazienka",
+          "biegnie_w_osi": "x",
+          "szerokosc_otworu_w_murze": 0.9,
+          "wysokosc_otworu": 2.05,
+          "srodek": {
+            "x": 3.27,
+            "y": 5.675
+          },
+          "zakres": {
+            "x": [
+              2.82,
+              3.72
+            ],
+            "y": [
+              5.6,
+              5.75
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.05,
+          "zawiasy": {
+            "strona": "W",
+            "x": 2.82,
+            "y": 5.6
+          },
+          "otwiera_sie_w_kierunku": "S",
+          "skrzydlo_wg_strony_zawiasow": "lewe",
+          "zmienione_2026_12_29": true,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Przesunięte w prawo (na wschód) do ściany schodów, żeby wejście omijało umywalkę. Otwór poszerzony z 0,82 do 0,90 m, by uzyskać 0,80 m w świetle ościeżnicy."
+        },
+        {
+          "id": "P-D4",
+          "typ": "drzwi wewnętrzne",
+          "z": "salon / korytarz",
+          "do": "spiżarnia",
+          "biegnie_w_osi": "x",
+          "szerokosc_otworu_w_murze": 0.93,
+          "wysokosc_otworu": 2.05,
+          "srodek": {
+            "x": 6.49,
+            "y": 5.425
+          },
+          "zakres": {
+            "x": [
+              6.03,
+              6.95
+            ],
+            "y": [
+              5.35,
+              5.5
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.05,
+          "zawiasy": {
+            "strona": "W",
+            "x": 6.03,
+            "y": 5.35
+          },
+          "otwiera_sie_w_kierunku": "S",
+          "skrzydlo_wg_strony_zawiasow": "lewe",
+          "zmienione_2026_12_29": true,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Otwarte skrzydło staje w poprzek przejścia z korytarza do salonu; można je odchylić o 180° na ścianę schodów."
+        },
+        {
+          "id": "P-D5",
+          "typ": "drzwi wewnętrzne",
+          "z": "wiatrołap",
+          "do": "kotłownia + pralnia",
+          "biegnie_w_osi": "x",
+          "szerokosc_otworu_w_murze": 0.91,
+          "wysokosc_otworu": 2.05,
+          "srodek": {
+            "x": 1.35,
+            "y": 3.975
+          },
+          "zakres": {
+            "x": [
+              0.9,
+              1.8
+            ],
+            "y": [
+              3.9,
+              4.05
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.05,
+          "zawiasy": {
+            "strona": "E",
+            "x": 1.8,
+            "y": 3.9
+          },
+          "otwiera_sie_w_kierunku": "S",
+          "skrzydlo_wg_strony_zawiasow": "prawe",
+          "zmienione_2026_12_29": false,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "bez_zmian_wg_rzutu"
+          }
+        },
+        {
+          "id": "P-D6",
+          "typ": "drzwi zewnętrzne",
+          "z": "kotłownia + pralnia",
+          "do": "ogród (południe)",
+          "biegnie_w_osi": "x",
+          "szerokosc_otworu_w_murze": 0.91,
+          "wysokosc_otworu": 2.15,
+          "srodek": {
+            "x": 2.0,
+            "y": 0.225
+          },
+          "zakres": {
+            "x": [
+              1.55,
+              2.45
+            ],
+            "y": [
+              0.0,
+              0.45
+            ]
+          },
+          "z_dol": 0.0,
+          "z_gora": 2.15,
+          "zawiasy": {
+            "strona": "W",
+            "x": 1.55,
+            "y": 0.0
+          },
+          "otwiera_sie_w_kierunku": "S",
+          "skrzydlo_wg_strony_zawiasow": "lewe",
+          "zmienione_2026_12_29": false,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "bez_zmian_wg_rzutu"
+          }
+        }
+      ]
+    },
+    "pietro": {
+      "poziom_podlogi": 3.25,
+      "wysokosc_w_swietle": 2.55,
+      "pomieszczenia": [
+        {
+          "nazwa": "łazienka",
+          "powierzchnia_m2": 9.5
+        },
+        {
+          "nazwa": "gabinet",
+          "powierzchnia_m2": 10.1
+        },
+        {
+          "nazwa": "pokój 1",
+          "powierzchnia_m2": 10.8
+        },
+        {
+          "nazwa": "pokój 2",
+          "powierzchnia_m2": 10.4
+        },
+        {
+          "nazwa": "sypialnia główna",
+          "powierzchnia_m2": 16.1
+        },
+        {
+          "nazwa": "garderoba",
+          "powierzchnia_m2": 6.2
+        }
+      ],
+      "sciany_wewnetrzne": [
+        {
+          "id": "I-S1",
+          "rodzaj": "nośna (założenie)",
+          "grubosc_z_rzutu": 0.206,
+          "zakres": {
+            "x": [
+              3.72,
+              3.92
+            ],
+            "y": [
+              5.4,
+              8.55
+            ]
+          }
+        },
+        {
+          "id": "I-S2",
+          "rodzaj": "nośna (założenie)",
+          "grubosc_z_rzutu": 0.306,
+          "zakres": {
+            "x": [
+              7.07,
+              7.37
+            ],
+            "y": [
+              5.85,
+              8.55
+            ]
+          }
+        },
+        {
+          "id": "I-S3",
+          "rodzaj": "nośna (założenie)",
+          "grubosc_z_rzutu": 0.275,
+          "zakres": {
+            "x": [
+              3.45,
+              3.72
+            ],
+            "y": [
+              0.45,
+              4.05
+            ]
+          }
+        },
+        {
+          "id": "I-S4",
+          "rodzaj": "instalacyjna / działowa",
+          "grubosc_z_rzutu": 0.119,
+          "zakres": {
+            "x": [
+              3.6,
+              3.72
+            ],
+            "y": [
+              5.4,
+              8.55
+            ]
+          }
+        },
+        {
+          "id": "I-S5",
+          "rodzaj": "działowa",
+          "grubosc_z_rzutu": 0.131,
+          "zakres": {
+            "x": [
+              0.45,
+              3.72
+            ],
+            "y": [
+              5.4,
+              5.53
+            ]
+          }
+        },
+        {
+          "id": "I-S6",
+          "rodzaj": "działowa",
+          "grubosc_z_rzutu": 0.156,
+          "zakres": {
+            "x": [
+              0.45,
+              3.45
+            ],
+            "y": [
+              3.9,
+              4.05
+            ]
+          }
+        },
+        {
+          "id": "I-S7",
+          "rodzaj": "działowa",
+          "grubosc_z_rzutu": 0.156,
+          "zakres": {
+            "x": [
+              3.72,
+              11.55
+            ],
+            "y": [
+              3.9,
+              4.05
+            ]
+          }
+        },
+        {
+          "id": "I-S8",
+          "rodzaj": "działowa",
+          "grubosc_z_rzutu": 0.156,
+          "zakres": {
+            "x": [
+              6.72,
+              6.87
+            ],
+            "y": [
+              0.45,
+              4.05
+            ]
+          }
+        },
+        {
+          "id": "I-S9",
+          "rodzaj": "działowa",
+          "grubosc_z_rzutu": 0.125,
+          "zakres": {
+            "x": [
+              8.0,
+              8.12
+            ],
+            "y": [
+              4.05,
+              5.98
+            ]
+          }
+        },
+        {
+          "id": "I-S10",
+          "rodzaj": "działowa",
+          "grubosc_z_rzutu": 0.131,
+          "zakres": {
+            "x": [
+              7.37,
+              11.55
+            ],
+            "y": [
+              5.85,
+              5.98
+            ]
+          }
+        }
+      ],
+      "okna": [
+        {
+          "id": "I-O1",
+          "typ": "okno",
+          "sciana": "S",
+          "pomieszczenie": "gabinet",
+          "szerokosc": 1.5,
+          "wysokosc": 2.3,
+          "parapet_nad_podloga": 0,
+          "nadproze_nad_podloga": 2.3,
+          "od_podlogi": true,
+          "srodek": {
+            "x": 2.0,
+            "y": 0.225
+          },
+          "zakres": {
+            "x": [
+              1.25,
+              2.75
+            ],
+            "y": [
+              0.0,
+              0.45
+            ]
+          },
+          "z_dol": 3.25,
+          "z_gora": 5.55,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Przed oknem stoi biurko."
+        },
+        {
+          "id": "I-O2",
+          "typ": "okno",
+          "sciana": "S",
+          "pomieszczenie": "pokój 2",
+          "szerokosc": 1.5,
+          "wysokosc": 2.3,
+          "parapet_nad_podloga": 0,
+          "nadproze_nad_podloga": 2.3,
+          "od_podlogi": true,
+          "srodek": {
+            "x": 6.0,
+            "y": 0.225
+          },
+          "zakres": {
+            "x": [
+              5.25,
+              6.75
+            ],
+            "y": [
+              0.0,
+              0.45
+            ]
+          },
+          "z_dol": 3.25,
+          "z_gora": 5.55,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Otwór zachodzi ok. 3 cm na ściankę działową przy sypialni; przed oknem stoi biurko."
+        },
+        {
+          "id": "I-O3",
+          "typ": "okno",
+          "sciana": "S",
+          "pomieszczenie": "sypialnia główna",
+          "szerokosc": 1.5,
+          "wysokosc": 2.3,
+          "parapet_nad_podloga": 0,
+          "nadproze_nad_podloga": 2.3,
+          "od_podlogi": true,
+          "srodek": {
+            "x": 10.0,
+            "y": 0.225
+          },
+          "zakres": {
+            "x": [
+              9.25,
+              10.75
+            ],
+            "y": [
+              0.0,
+              0.45
+            ]
+          },
+          "z_dol": 3.25,
+          "z_gora": 5.55,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "ustalone_przez_inwestora"
+          }
+        },
+        {
+          "id": "I-O4",
+          "typ": "okno",
+          "sciana": "W",
+          "pomieszczenie": "łazienka",
+          "szerokosc": 1.2,
+          "wysokosc": 1.4,
+          "parapet_nad_podloga": 0.9,
+          "nadproze_nad_podloga": 2.3,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 0.225,
+            "y": 7.2
+          },
+          "zakres": {
+            "x": [
+              0.0,
+              0.45
+            ],
+            "y": [
+              6.6,
+              7.8
+            ]
+          },
+          "z_dol": 4.15,
+          "z_gora": 5.55,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          },
+          "uwaga": "Pod oknem stoi wanna."
+        },
+        {
+          "id": "I-O5",
+          "typ": "okno",
+          "sciana": "W",
+          "pomieszczenie": "gabinet",
+          "szerokosc": 1.2,
+          "wysokosc": 1.4,
+          "parapet_nad_podloga": 0.9,
+          "nadproze_nad_podloga": 2.3,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 0.225,
+            "y": 1.8
+          },
+          "zakres": {
+            "x": [
+              0.0,
+              0.45
+            ],
+            "y": [
+              1.2,
+              2.4
+            ]
+          },
+          "z_dol": 4.15,
+          "z_gora": 5.55,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          }
+        },
+        {
+          "id": "I-O6",
+          "typ": "okno",
+          "sciana": "E",
+          "pomieszczenie": "pokój 1",
+          "szerokosc": 1.2,
+          "wysokosc": 1.4,
+          "parapet_nad_podloga": 0.9,
+          "nadproze_nad_podloga": 2.3,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 11.775,
+            "y": 7.2
+          },
+          "zakres": {
+            "x": [
+              11.55,
+              12.0
+            ],
+            "y": [
+              6.6,
+              7.8
+            ]
+          },
+          "z_dol": 4.15,
+          "z_gora": 5.55,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          }
+        },
+        {
+          "id": "I-O7",
+          "typ": "okno",
+          "sciana": "E",
+          "pomieszczenie": "sypialnia główna",
+          "szerokosc": 1.2,
+          "wysokosc": 1.4,
+          "parapet_nad_podloga": 0.9,
+          "nadproze_nad_podloga": 2.3,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 11.775,
+            "y": 1.8
+          },
+          "zakres": {
+            "x": [
+              11.55,
+              12.0
+            ],
+            "y": [
+              1.2,
+              2.4
+            ]
+          },
+          "z_dol": 4.15,
+          "z_gora": 5.55,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          }
+        },
+        {
+          "id": "I-O8",
+          "typ": "okno",
+          "sciana": "N",
+          "pomieszczenie": "łazienka",
+          "szerokosc": 1.2,
+          "wysokosc": 1.2,
+          "parapet_nad_podloga": 1.1,
+          "nadproze_nad_podloga": 2.3,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 2.0,
+            "y": 8.775
+          },
+          "zakres": {
+            "x": [
+              1.4,
+              2.6
+            ],
+            "y": [
+              8.55,
+              9.0
+            ]
+          },
+          "z_dol": 4.35,
+          "z_gora": 5.55,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          }
+        },
+        {
+          "id": "I-O9",
+          "typ": "okno",
+          "sciana": "N",
+          "pomieszczenie": "schody",
+          "szerokosc": 1.0,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.8,
+          "nadproze_nad_podloga": 2.3,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 6.0,
+            "y": 8.775
+          },
+          "zakres": {
+            "x": [
+              5.5,
+              6.5
+            ],
+            "y": [
+              8.55,
+              9.0
+            ]
+          },
+          "z_dol": 4.05,
+          "z_gora": 5.55,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          }
+        },
+        {
+          "id": "I-O10",
+          "typ": "okno",
+          "sciana": "N",
+          "pomieszczenie": "pokój 1",
+          "szerokosc": 1.2,
+          "wysokosc": 1.2,
+          "parapet_nad_podloga": 1.1,
+          "nadproze_nad_podloga": 2.3,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 10.0,
+            "y": 8.775
+          },
+          "zakres": {
+            "x": [
+              9.4,
+              10.6
+            ],
+            "y": [
+              8.55,
+              9.0
+            ]
+          },
+          "z_dol": 4.35,
+          "z_gora": 5.55,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "parapet": "zalozenie_do_potwierdzenia"
+          }
+        }
+      ],
+      "drzwi": [
+        {
+          "id": "I-D1",
+          "typ": "drzwi wewnętrzne",
+          "z": "hol",
+          "do": "gabinet",
+          "biegnie_w_osi": "x",
+          "szerokosc_otworu_w_murze": 0.86,
+          "wysokosc_otworu": 2.05,
+          "srodek": {
+            "x": 2.575,
+            "y": 3.975
+          },
+          "zakres": {
+            "x": [
+              2.15,
+              3.0
+            ],
+            "y": [
+              3.9,
+              4.05
+            ]
+          },
+          "z_dol": 3.25,
+          "z_gora": 5.3,
+          "zawiasy": {
+            "strona": "E",
+            "x": 3.0,
+            "y": 3.9
+          },
+          "otwiera_sie_w_kierunku": "S",
+          "skrzydlo_wg_strony_zawiasow": "prawe",
+          "zmienione_2026_12_29": true,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "ustalone_przez_inwestora"
+          }
+        },
+        {
+          "id": "I-D2",
+          "typ": "drzwi wewnętrzne",
+          "z": "hol",
+          "do": "łazienka",
+          "biegnie_w_osi": "x",
+          "szerokosc_otworu_w_murze": 0.91,
+          "wysokosc_otworu": 2.05,
+          "srodek": {
+            "x": 2.85,
+            "y": 5.465
+          },
+          "zakres": {
+            "x": [
+              2.4,
+              3.3
+            ],
+            "y": [
+              5.4,
+              5.53
+            ]
+          },
+          "z_dol": 3.25,
+          "z_gora": 5.3,
+          "zawiasy": {
+            "strona": "W",
+            "x": 2.4,
+            "y": 5.4
+          },
+          "otwiera_sie_w_kierunku": "S",
+          "skrzydlo_wg_strony_zawiasow": "lewe",
+          "zmienione_2026_12_29": true,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Otwierają się do holu; stojąc w holu, do siebie i w lewo. Otwarte skrzydło staje przed wejściem na spiralę."
+        },
+        {
+          "id": "I-D3",
+          "typ": "drzwi wewnętrzne",
+          "z": "hol",
+          "do": "pokój 2",
+          "biegnie_w_osi": "x",
+          "szerokosc_otworu_w_murze": 0.91,
+          "wysokosc_otworu": 2.05,
+          "srodek": {
+            "x": 5.65,
+            "y": 3.975
+          },
+          "zakres": {
+            "x": [
+              5.2,
+              6.1
+            ],
+            "y": [
+              3.9,
+              4.05
+            ]
+          },
+          "z_dol": 3.25,
+          "z_gora": 5.3,
+          "zawiasy": {
+            "strona": "E",
+            "x": 6.1,
+            "y": 3.9
+          },
+          "otwiera_sie_w_kierunku": "S",
+          "skrzydlo_wg_strony_zawiasow": "prawe",
+          "zmienione_2026_12_29": true,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Otwarte skrzydło zasłania ok. 60 cm szafy."
+        },
+        {
+          "id": "I-D4",
+          "typ": "drzwi wewnętrzne",
+          "z": "hol",
+          "do": "pokój 1",
+          "biegnie_w_osi": "y",
+          "szerokosc_otworu_w_murze": 0.91,
+          "wysokosc_otworu": 2.05,
+          "srodek": {
+            "x": 7.22,
+            "y": 6.55
+          },
+          "zakres": {
+            "x": [
+              7.07,
+              7.37
+            ],
+            "y": [
+              6.1,
+              7.0
+            ]
+          },
+          "z_dol": 3.25,
+          "z_gora": 5.3,
+          "zawiasy": {
+            "strona": "S",
+            "x": 7.37,
+            "y": 6.1
+          },
+          "otwiera_sie_w_kierunku": "E",
+          "skrzydlo_wg_strony_zawiasow": "lewe",
+          "zmienione_2026_12_29": true,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Do środka i na prawo, patrząc od wejścia z holu. W nazewnictwie producentów (patrząc od strony zawiasów) to skrzydło lewe. Skrzydło kładzie się przy ścianie garderoby."
+        },
+        {
+          "id": "I-D5",
+          "typ": "drzwi wewnętrzne",
+          "z": "sypialnia główna",
+          "do": "garderoba",
+          "biegnie_w_osi": "x",
+          "szerokosc_otworu_w_murze": 0.86,
+          "wysokosc_otworu": 2.05,
+          "srodek": {
+            "x": 11.045,
+            "y": 3.975
+          },
+          "zakres": {
+            "x": [
+              10.62,
+              11.47
+            ],
+            "y": [
+              3.9,
+              4.05
+            ]
+          },
+          "z_dol": 3.25,
+          "z_gora": 5.3,
+          "zawiasy": {
+            "strona": "E",
+            "x": 11.47,
+            "y": 3.9
+          },
+          "otwiera_sie_w_kierunku": "S",
+          "skrzydlo_wg_strony_zawiasow": "prawe",
+          "zmienione_2026_12_29": true,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Otwierają się do sypialni, jak dotąd."
+        },
+        {
+          "id": "I-D6",
+          "typ": "drzwi wewnętrzne",
+          "z": "hol",
+          "do": "sypialnia główna",
+          "biegnie_w_osi": "x",
+          "szerokosc_otworu_w_murze": 0.91,
+          "wysokosc_otworu": 2.05,
+          "srodek": {
+            "x": 7.45,
+            "y": 3.975
+          },
+          "zakres": {
+            "x": [
+              7.0,
+              7.9
+            ],
+            "y": [
+              3.9,
+              4.05
+            ]
+          },
+          "z_dol": 3.25,
+          "z_gora": 5.3,
+          "zawiasy": {
+            "strona": "W",
+            "x": 7.0,
+            "y": 3.9
+          },
+          "otwiera_sie_w_kierunku": "S",
+          "skrzydlo_wg_strony_zawiasow": "lewe",
+          "zmienione_2026_12_29": false,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "zalozenie_do_potwierdzenia",
+            "kierunek_otwierania": "bez_zmian_wg_rzutu"
+          }
+        }
+      ]
+    },
+    "poddasze": {
+      "scianka_kolankowa": 0.7,
+      "scianka_kolankowa_nad_wylewka": 0.35,
+      "wysokosc_w_kalenicy_pod_konstrukcja": 2.7,
+      "okna": [
+        {
+          "id": "A-O1",
+          "typ": "okno lukarny",
+          "sciana": "S (lukarna)",
+          "szerokosc": 1.4,
+          "wysokosc": 1.3,
+          "parapet_nad_podloga": 0.7,
+          "nadproze_nad_podloga": 2.0,
+          "srodek": {
+            "x": 4.0,
+            "y": 0.225
+          },
+          "zakres": {
+            "x": [
+              3.3,
+              4.7
+            ],
+            "y": [
+              0.0,
+              0.45
+            ]
+          },
+          "status": {
+            "szerokosc_i_wysokosc": "opis_na_rzucie",
+            "polozenie": "zmierzone_z_rzutu"
+          }
+        },
+        {
+          "id": "A-O2",
+          "typ": "okno lukarny",
+          "sciana": "S (lukarna)",
+          "szerokosc": 1.4,
+          "wysokosc": 1.3,
+          "parapet_nad_podloga": 0.7,
+          "nadproze_nad_podloga": 2.0,
+          "srodek": {
+            "x": 6.0,
+            "y": 0.225
+          },
+          "zakres": {
+            "x": [
+              5.3,
+              6.7
+            ],
+            "y": [
+              0.0,
+              0.45
+            ]
+          },
+          "status": {
+            "szerokosc_i_wysokosc": "opis_na_rzucie",
+            "polozenie": "zmierzone_z_rzutu"
+          }
+        },
+        {
+          "id": "A-O3",
+          "typ": "okno lukarny",
+          "sciana": "S (lukarna)",
+          "szerokosc": 1.4,
+          "wysokosc": 1.3,
+          "parapet_nad_podloga": 0.7,
+          "nadproze_nad_podloga": 2.0,
+          "srodek": {
+            "x": 8.0,
+            "y": 0.225
+          },
+          "zakres": {
+            "x": [
+              7.3,
+              8.7
+            ],
+            "y": [
+              0.0,
+              0.45
+            ]
+          },
+          "status": {
+            "szerokosc_i_wysokosc": "opis_na_rzucie",
+            "polozenie": "zmierzone_z_rzutu"
+          }
+        }
+      ]
+    }
+  },
+  "dach": {
+    "typ": "dwuspadowy",
+    "kat_stopnie": 30,
+    "kalenica": "wzdłuż osi x, y = 4,50",
+    "lukarna": {
+      "typ": "pulpitowa od południa",
+      "szerokosc": 6.4,
+      "x": [
+        2.8,
+        9.2
+      ],
+      "kat_stopnie": 7
+    }
+  },
+  "do_potwierdzenia": [
+    "Schody na poddasze są poglądowe: w miejscu o szerokości ok. 1,34 m nie zmieści się spirala z biegiem 0,80 m.",
+    "Wysokości okien i drzwi ze statusem założenia.",
+    "Okna piętra od podłogi (I-O1, I-O2, I-O3) wymagają zabezpieczenia przed wypadnięciem, np. balustrady.",
+    "I-O2 trzeba odsunąć od ścianki I-S8 albo przesunąć ściankę.",
+    "Szerokości otworów w murze przeliczyć na konkretne ościeżnice.",
+    "Czy ściana 45 cm z rzutu ma być samym murem (razem z ociepleniem 65 cm), czy ma już zawierać 20 cm ocieplenia.",
+    "Wentylację i oświetlenie kotłowni z piecem gazowym po usunięciu okna.",
+    "Materiały i warstwy ścian, stropy, podciągi i nadproża dobiera konstruktor."
+  ]
+}
+</script>
+
+<script>
+// Komunikat, gdy biblioteka Three.js nie załaduje się z internetu.
+window.pokazBlad = function (tekst) {
+  document.getElementById('blad-tekst').textContent = tekst;
+  document.getElementById('blad').hidden = false;
+};
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    if (!window.edytorGotowy && document.getElementById('blad').hidden) {
+      window.pokazBlad('Biblioteka Three.js jest pobierana z cdn.jsdelivr.net. Sprawdź połączenie z internetem i odśwież stronę.');
+    }
+  }, 4000);
+});
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* =====================================================================
+   1. USTAWIENIA I DANE POCZĄTKOWE
+   Osie JSON: x na wschód, y na północ. Osie sceny: X = x, Z = -y, Y w górę.
+   W panelu "Z" pokazuje wartość y z JSON, czyli odległość od ściany południowej.
+   ===================================================================== */
+const KLUCZ = 'dom-okocim-3d';
+const KLUCZ_POZIOMU = 'dom-okocim-3d-poziom';
+// Zapisy dwóch wcześniejszych, osobnych aplikacji. Tylko je czytamy, nigdy nie zmieniamy.
+const STARE_KLUCZE = { parter: 'dom-okocim-parter-3d', pietro: 'dom-okocim-pietro-3d' };
+const WERSJA_EDYTORA = 3;
+// Model leży w pliku obok strony. Druga nazwa jest na wypadek, gdyby spacja zmieniła się przy pobieraniu w podkreślenie.
+const PLIKI_MODELU = ['specyfikacja domu.json', 'specyfikacja_domu.json'];
+const KLUCZ_PLIKU = 'dom-okocim-3d-plik';               // z której wersji pliku pochodzi zapis w przeglądarce
+const KLUCZ_POPRZEDNI = 'dom-okocim-3d-poprzedni';      // zapis zrobiony na starszym pliku
+const ZAPASOWY = document.getElementById('dane-domu').textContent;
+let ORYGINAL = ZAPASOWY;                                // treść pliku modelu, do niej wraca „Przywróć oryginał”
+let odcisk = null;                                      // skrót wczytanego pliku; null = model wbudowany
+
+// Okno kotłowni na parterze usunięte na życzenie inwestora 2026-12-29. Dane zostają w "usuniete_okna", więc można je przywrócić.
+function bezOknaKotlowni(doc) {
+  const p = doc.kondygnacje.parter, i = p.okna.findIndex(o => o.id === 'P-O4');
+  if (i >= 0) p.usuniete_okna = [...(p.usuniete_okna || []), { ...p.okna.splice(i, 1)[0], lista: 'okna' }];
+  return doc;
+}
+const oryginal = () => JSON.parse(ORYGINAL);   // dokładnie to, co jest w pliku
+
+const KOLORY = {
+  elewacja: '#cdb193', scianaZew: '#f0ebe1', scianaWew: '#ebe5da',
+  rama: '#7a5236', drzwiZew: '#8a5a38', drzwiWew: '#c8a57a',
+  podloga: '#c9a67c', plytki: '#cfcac0', schody: '#b98f62'
+};
+
+// Mebli nie ma w oryginalnym JSON. Położenie i obrys: rzut parteru v20 i rzut piętra v12 (160 px = 1 m).
+// Wysokości i kolory są przyjęte. obrot 0 = front na południe, 90 = na wschód, 180 = na północ, 270 = na zachód.
+// Kolejność: id, typ, nazwa, pomieszczenie, x, y, szerokość, głębokość, wysokość, spód nad podłogą, obrót, kolor
+const MEBLE_PARTERU = [
+  ['M-szafa', 'szafa', 'Szafa', 'wiatrołap', 1.95, 7.275, 2.55, 0.6, 2.4, 0, 270, '#c2a079'],
+  ['M-prysznic', 'prysznic', 'Prysznic', 'łazienka', 3.045, 8.1, 1.35, 0.9, 2.0, 0, 0, '#e6e8e6'],
+  ['M-wc', 'wc', 'WC', 'łazienka', 2.685, 7.1, 0.4, 0.63, 0.85, 0, 90, '#f4f4f1'],
+  ['M-umywalka-laz', 'umywalka', 'Umywalka w łazience', 'łazienka', 2.595, 6.2, 0.6, 0.45, 0.85, 0, 90, '#b98f62'],
+  ['M-regal', 'regal', 'Regał w spiżarni', 'spiżarnia', 6.495, 8.275, 1.14, 0.55, 2.2, 0, 0, '#c2a079'],
+  ['M-polki', 'regal', 'Półki w spiżarni', 'spiżarnia', 6.945, 7.5, 0.9, 0.25, 2.0, 0, 270, '#c2a079'],
+  ['M-cargo', 'slupek', 'Cargo', 'kuchnia', 7.655, 8.25, 0.57, 0.6, 2.2, 0, 0, '#b48a5e'],
+  ['M-lodowka', 'slupek', 'Lodówka', 'kuchnia', 7.655, 7.475, 0.95, 0.57, 2.2, 0, 90, '#b48a5e'],
+  ['M-piekarnik', 'piekarnik', 'Słupek z piekarnikiem', 'kuchnia', 7.655, 6.55, 0.9, 0.57, 2.2, 0, 90, '#b48a5e'],
+  ['M-blat-n', 'szafki', 'Szafki z blatem, północ', 'kuchnia', 9.745, 8.25, 3.61, 0.6, 1.0, 0, 0, '#dcd6c6'],
+  ['M-plyta', 'plyta', 'Płyta grzewcza', 'kuchnia', 8.61, 8.255, 0.62, 0.53, 0.02, 1.0, 0, '#26282a'],
+  ['M-zlew', 'zlew', 'Zlew', 'kuchnia', 10.25, 8.255, 0.8, 0.43, 0.3, 1.0, 0, '#aeb4b5'],
+  ['M-zmywarka', 'szafki', 'Zmywarka', 'kuchnia', 11.265, 7.63, 0.64, 0.57, 1.0, 0, 270, '#dcd6c6'],
+  ['M-blat-e', 'szafki', 'Szafki z blatem, wschód', 'kuchnia', 11.265, 6.655, 1.31, 0.57, 1.0, 0, 270, '#dcd6c6'],
+  ['M-wyspa', 'szafki', 'Wyspa', 'kuchnia', 9.46, 6.6, 1.33, 0.8, 1.0, 0, 180, '#b48a5e'],
+  ['M-stol', 'stol', 'Stół złożony', 'salon z jadalnią', 9.46, 5.45, 0.85, 1.5, 0.76, 0, 0, '#c1935f'],
+  ['M-krzeslo-1', 'krzeslo', 'Krzesło 1', 'salon z jadalnią', 8.79, 5.75, 0.5, 0.37, 0.85, 0, 90, '#6d7a70'],
+  ['M-krzeslo-2', 'krzeslo', 'Krzesło 2', 'salon z jadalnią', 8.79, 5.05, 0.5, 0.37, 0.85, 0, 90, '#6d7a70'],
+  ['M-krzeslo-3', 'krzeslo', 'Krzesło 3', 'salon z jadalnią', 10.125, 5.75, 0.5, 0.37, 0.85, 0, 270, '#6d7a70'],
+  ['M-krzeslo-4', 'krzeslo', 'Krzesło 4', 'salon z jadalnią', 10.125, 5.05, 0.5, 0.37, 0.85, 0, 270, '#6d7a70'],
+  ['M-krzeslo-5', 'krzeslo', 'Krzesło 5', 'salon z jadalnią', 9.46, 4.45, 0.47, 0.4, 0.85, 0, 180, '#6d7a70'],
+  ['M-sofa', 'sofa', 'Sofa narożna', 'salon z jadalnią', 6.855, 2.2, 2.8, 1.91, 0.8, 0, 270, '#b9ab95'],
+  ['M-stolik', 'stolik', 'Stolik kawowy', 'salon z jadalnią', 5.8, 2.45, 0.8, 0.8, 0.4, 0, 0, '#a67a4f'],
+  ['M-szafka-tv', 'szafki', 'Szafka RTV', 'salon z jadalnią', 3.95, 1.425, 1.55, 0.4, 0.45, 0, 90, '#b48a5e'],
+  ['M-tv', 'tv', 'Telewizor', 'salon z jadalnią', 3.79, 1.425, 1.4, 0.06, 0.8, 0.85, 90, '#1f2123'],
+  ['M-kominek', 'kominek', 'Kominek', 'salon z jadalnią', 4.025, 3.55, 1.0, 0.55, 1.2, 0, 90, '#c4a68a'],
+  ['M-pralka', 'pralka', 'Pralka', 'kotłownia + pralnia', 0.75, 3.05, 0.6, 0.6, 0.85, 0, 90, '#eceeed'],
+  ['M-suszarka', 'pralka', 'Suszarka', 'kotłownia + pralnia', 0.75, 2.4, 0.6, 0.6, 0.85, 0, 90, '#eceeed'],
+  ['M-umywalka-gosp', 'umywalka', 'Umywalka gospodarcza', 'kotłownia + pralnia', 0.7, 1.8, 0.6, 0.5, 0.85, 0, 90, '#dcd6c6'],
+  ['M-zasobnik', 'zasobnik', 'Zasobnik CWU', 'kotłownia + pralnia', 0.75, 0.9, 0.7, 0.6, 1.6, 0, 90, '#d5d9da'],
+  ['M-piec', 'urzadzenie', 'Piec gazowy', 'kotłownia + pralnia', 3.2, 1.875, 0.65, 0.5, 0.8, 1.2, 270, '#e3e6e6']
+];
+
+// Piętro: rzut piętra v12
+const MEBLE_PIETRA = [
+  ['MI-wanna', 'wanna', 'Wanna', 'łazienka', 0.825, 7.205, 1.7, 0.75, 0.58, 0, 90, '#f4f4f1'],
+  ['MI-wc', 'wc', 'WC', 'łazienka', 2.92, 8.205, 0.4, 0.68, 0.85, 0, 0, '#f4f4f1'],
+  ['MI-umywalka-1', 'umywalka', 'Umywalka 1', 'łazienka', 3.35, 7.53, 0.65, 0.5, 0.85, 0, 270, '#b98f62'],
+  ['MI-umywalka-2', 'umywalka', 'Umywalka 2', 'łazienka', 3.35, 6.78, 0.65, 0.5, 0.85, 0, 270, '#b98f62'],
+  ['MI-sofa', 'kanapa', 'Sofa', 'gabinet', 0.875, 1.98, 1.75, 0.85, 0.82, 0, 90, '#b9ab95'],
+  ['MI-biurko-gab', 'biurko', 'Biurko w gabinecie', 'gabinet', 2.0, 0.755, 1.6, 0.6, 0.75, 0, 180, '#c1935f'],
+  ['MI-fotel', 'fotel', 'Fotel', 'gabinet', 2.0, 1.4, 0.6, 0.6, 0.95, 0, 0, '#6d7a70'],
+  ['MI-regal', 'regal', 'Regał', 'gabinet', 3.25, 1.755, 2.1, 0.4, 2.1, 0, 270, '#c2a079'],
+  ['MI-lozko-2', 'lozko', 'Łóżko w pokoju 2', 'pokój 2', 4.2, 1.54, 0.9, 2.02, 0.95, 0, 180, '#8b9a8c'],
+  ['MI-biurko-2', 'biurko', 'Biurko w pokoju 2', 'pokój 2', 5.455, 0.755, 1.2, 0.6, 0.75, 0, 180, '#c1935f'],
+  ['MI-szafa-2', 'szafa', 'Szafa w pokoju 2', 'pokój 2', 6.42, 2.605, 2.0, 0.6, 2.3, 0, 270, '#c2a079'],
+  ['MI-lozko', 'lozko', 'Łóżko 180×200', 'sypialnia główna', 9.255, 2.9, 1.8, 2.0, 1.0, 0, 0, '#a7937c'],
+  ['MI-szafka-1', 'szafki', 'Szafka nocna, zachód', 'sypialnia główna', 8.12, 3.7, 0.4, 0.4, 0.5, 0, 0, '#b48a5e'],
+  ['MI-szafka-2', 'szafki', 'Szafka nocna, wschód', 'sypialnia główna', 10.38, 3.7, 0.4, 0.4, 0.5, 0, 0, '#b48a5e'],
+  ['MI-toaletka', 'toaletka', 'Toaletka z lustrem', 'sypialnia główna', 11.3, 1.755, 1.2, 0.5, 1.3, 0, 270, '#c1935f'],
+  ['MI-pufa', 'pufa', 'Pufa', 'sypialnia główna', 10.72, 1.755, 0.48, 0.48, 0.45, 0, 0, '#b9ab95'],
+  ['MI-garderoba-n', 'garderoba', 'Garderoba, długa zabudowa', 'garderoba', 9.835, 5.55, 3.43, 0.6, 2.3, 0, 0, '#c2a079'],
+  ['MI-garderoba-w', 'garderoba', 'Garderoba, krótka zabudowa', 'garderoba', 8.42, 4.65, 1.2, 0.6, 2.3, 0, 90, '#c2a079'],
+  ['MI-szafa-1', 'szafa', 'Szafa w pokoju 1', 'pokój 1', 7.67, 7.88, 1.35, 0.6, 2.3, 0, 90, '#c2a079'],
+  ['MI-biurko-1', 'biurko', 'Biurko w pokoju 1', 'pokój 1', 10.05, 8.25, 1.2, 0.6, 0.75, 0, 0, '#c1935f'],
+  ['MI-lozko-1', 'lozko', 'Łóżko w pokoju 1', 'pokój 1', 10.55, 6.43, 0.9, 2.0, 0.95, 0, 270, '#8b9a8c'],
+  ['MI-bal-e', 'balustrada', 'Balustrada przy holu', 'schody', 5.775, 7.01, 3.08, 0.05, 1.0, 0, 90, '#8a5a38'],
+  ['MI-bal-s', 'balustrada', 'Balustrada nad biegiem', 'schody', 4.345, 5.475, 0.85, 0.05, 1.0, 0, 0, '#8a5a38'],
+  ['MI-bal-m', 'scianka', 'Ścianka między biegami', 'schody', 4.82, 6.575, 2.15, 0.1, 1.0, 0, 90, '#ebe5da']
+];
+
+// Dla piętra JSON podaje tylko nazwy i powierzchnie pomieszczeń.
+// Tu są środki pomieszczeń, a granice wyznaczają najbliższe ściany, więc działa to też po przesunięciu ścian w pliku.
+const SRODKI = { 'łazienka': [2.0, 7.0], 'gabinet': [1.95, 2.2], 'pokój 1': [9.45, 7.25], 'pokój 2': [5.2, 2.2], 'sypialnia główna': [9.2, 2.2], 'garderoba': [9.85, 4.95] };
+function zakresZeScian(nazwa, sciany, L, B) {
+  const c = SRODKI[nazwa];
+  if (!c) return null;
+  const [x, y] = c, r = { x: [0, L], y: [0, B] };
+  sciany.forEach(w => {
+    if (y > w.y[0] && y < w.y[1]) { if (w.x[1] <= x) r.x[0] = Math.max(r.x[0], w.x[1]); else if (w.x[0] >= x) r.x[1] = Math.min(r.x[1], w.x[0]); }
+    if (x > w.x[0] && x < w.x[1]) { if (w.y[1] <= y) r.y[0] = Math.max(r.y[0], w.y[1]); else if (w.y[0] >= y) r.y[1] = Math.min(r.y[1], w.y[0]); }
+  });
+  return r;
+}
+
+// Wszystko, czym kondygnacje się różnią
+const KONDYGNACJE = {
+  parter: { tytul: 'Parter', zew: 'P-Z-', meble: MEBLE_PARTERU, grunt: -0.16, plyta: 0.15, hol: 'korytarz', calosc: 'parteru', pelny: 'Cały parter? Kliknij' },
+  pietro: { tytul: 'Piętro', zew: 'I-Z-', meble: MEBLE_PIETRA, grunt: -0.36, plyta: 0.35, hol: 'hol', calosc: 'piętra', pelny: 'Całe piętro? Kliknij' }
+};
+const POZIOMY = Object.keys(KONDYGNACJE);
+// Zakres pochodzi z pomieszczenia „schody” na parterze; ustawia go wczytajDokument().
+let KLATKA = { x: [3.92, 5.75], y: [5.5, 8.55] };
+
+/* =====================================================================
+   2. STAN APLIKACJI: odczyt z JSON i zapis do JSON
+   ===================================================================== */
+let zrodlo = null;   // pełny dokument JSON, na którym pracujemy
+let aktywny = 'parter';   // pokazywana kondygnacja
+let stany = {};      // płaski, edytowalny opis każdej kondygnacji
+let stan = null;     // to samo co stany[aktywny]
+
+const zaokr = (v, n = 3) => { const p = 10 ** n; return Math.round((v + Number.EPSILON) * p) / p; };
+const ogr = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
+const rozne = (a, b) => Math.abs(a - b) > 0.0005;
+const liczba = (v, opis) => {
+  if (typeof v !== 'number' || !Number.isFinite(v)) throw new Error('Brak liczby: ' + opis);
+  return v;
+};
+const kolorLub = (v, domyslny) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : domyslny);
+const para = (z, opis) => {
+  if (!Array.isArray(z) || z.length !== 2) throw new Error('Brak zakresu: ' + opis);
+  return [liczba(z[0], opis), liczba(z[1], opis)];
+};
+const tekst = (v, domyslny = '') => (typeof v === 'string' ? v : domyslny);
+
+function stanZJson(doc, kond) {
+  const K = KONDYGNACJE[kond], naParterze = kond === 'parter';
+  const p = doc && doc.kondygnacje && doc.kondygnacje[kond];
+  if (!p || !Array.isArray(p.sciany_wewnetrzne) || !Array.isArray(p.okna) || !Array.isArray(p.drzwi)) {
+    throw new Error('W pliku nie ma kompletnego opisu kondygnacji: ' + K.tytul + '.');
+  }
+  const L = liczba(doc.bryla.dlugosc_x, 'długość domu');
+  const B = liczba(doc.bryla.szerokosc_y, 'szerokość domu');
+  const g = liczba(doc.sciany.zewnetrzne.grubosc, 'grubość ścian zewnętrznych');
+  const H = liczba(p.wysokosc_w_swietle, 'wysokość kondygnacji');
+  const poziom = liczba(p.poziom_podlogi, 'poziom podłogi');
+  const oc = Number(doc.sciany.zewnetrzne.ocieplenie) || 0;   // warstwa na zewnątrz obrysu L × B
+  const s = { kond, L, B, g, oc, H, poziom, sciany: [], otwory: [], usuniete: [], meble: [], pomieszczenia: [], podloga: {}, schody: null };
+
+  // Ściany zewnętrzne: północna i południowa na całą długość, boczne pomiędzy nimi.
+  const zapisaneZew = Array.isArray(p.sciany_zewnetrzne) ? p.sciany_zewnetrzne : [];
+  [['S', 'południowa', [0, L], [0, g]], ['N', 'północna', [0, L], [B - g, B]],
+   ['W', 'zachodnia', [0, g], [g, B - g]], ['E', 'wschodnia', [L - g, L], [g, B - g]]]
+    .forEach(([strona, nazwa, x, y]) => {
+      const z = zapisaneZew.find(e => e.id === K.zew + strona) || {};
+      s.sciany.push({ id: K.zew + strona, nazwa: 'Ściana ' + nazwa, rodzaj: 'zewnętrzna', strona,
+        os: strona === 'S' || strona === 'N' ? 'x' : 'y', x, y, dol: 0, grubosc: g,
+        kolor: kolorLub(z.kolor_wewnatrz, KOLORY.scianaZew), kolorZew: kolorLub(z.kolor_elewacji, KOLORY.elewacja) });
+    });
+
+  p.sciany_wewnetrzne.forEach(w => {
+    const x = para(w.zakres.x, w.id), y = para(w.zakres.y, w.id);
+    s.sciany.push({ id: w.id, nazwa: 'Ściana ' + w.id, rodzaj: tekst(w.rodzaj, 'wewnętrzna'), strona: null,
+      os: x[1] - x[0] >= y[1] - y[0] ? 'x' : 'y', x, y, dol: 0, grubosc: liczba(w.grubosc_z_rzutu, w.id),
+      kolor: kolorLub(w.kolor, KOLORY.scianaWew), kolorZew: null });
+  });
+  przytnijNaroza(s.sciany);
+
+  // Otwory
+  const surowe = [];
+  p.okna.forEach(o => surowe.push(['okna', 'okno', o]));
+  (p.doswietla || []).forEach(o => surowe.push(['doswietla', 'doswietle', o]));
+  p.drzwi.forEach(o => surowe.push(['drzwi', 'drzwi', o]));
+  const przejscia = Array.isArray(p.przejscia) ? p.przejscia : naParterze ? [{
+    id: 'P-P1', typ: 'przejście bez drzwi', z: 'spiżarnia', do: 'schowek pod schodami',
+    szerokosc: 1.01, wysokosc: 2.05, parapet_nad_podloga: 0, srodek: { x: 5.82, y: 6.505 },
+    zakres: { x: [5.72, 5.92], y: [6.0, 7.01] },
+    status: { szerokosc_i_polozenie: 'zmierzone_z_rzutu', wysokosc: 'zalozenie_do_potwierdzenia' },
+    uwaga: 'Jest na rzucie parteru v20, nie było go w pierwotnym JSON.'
+  }] : [];
+  przejscia.forEach(o => surowe.push(['przejscia', 'przejscie', o]));
+
+  const usuniete = Array.isArray(p.usuniete_okna) ? p.usuniete_okna : [];
+  usuniete.forEach(o => surowe.push(o.lista === 'doswietla' ? ['doswietla', 'doswietle', o] : ['okna', 'okno', o]));
+
+  const bezSciany = [];
+  surowe.forEach(([lista, rodzaj, o]) => {
+    const zx = para(o.zakres.x, o.id), zy = para(o.zakres.y, o.id);
+    const cx = liczba(o.srodek.x, o.id), cy = liczba(o.srodek.y, o.id);
+    const w = liczba(rodzaj === 'drzwi' ? o.szerokosc_otworu_w_murze : o.szerokosc, o.id);
+    const h = liczba(rodzaj === 'drzwi' ? o.wysokosc_otworu : o.wysokosc, o.id);
+    const spod = rodzaj === 'drzwi' ? zaokr(liczba(o.z_dol ?? poziom, o.id) - poziom) : liczba(o.parapet_nad_podloga ?? 0, o.id);
+    const typ = tekst(o.typ);
+    const otw = { id: o.id, lista, rodzaj, typ, opis: '', w, h, spod, cx, cy, d: 0, zx, zy,
+      styl: /HS|przesuwne/.test(typ) ? 'hs' : /FIX/.test(typ) || rodzaj === 'doswietle' ? 'fix' : /szklane/.test(typ) ? 'szklane' : 'zwykly',
+      kolorRamy: null, kolorSkrzydla: null, kat: 0, zawias: null, kierunek: null, sciana: null };
+    if (rodzaj === 'drzwi') {
+      otw.opis = tekst(o.z) + ' → ' + tekst(o.do);
+      otw.zawias = o.zawiasy.strona; otw.kierunek = o.otwiera_sie_w_kierunku;
+      const zew = /zewn|wejściowe/.test(typ);
+      otw.kat = Number.isFinite(o.kat_otwarcia_stopnie) ? o.kat_otwarcia_stopnie : zew ? 0 : 90;
+      otw.kolorSkrzydla = kolorLub(o.kolor_skrzydla, zew ? KOLORY.drzwiZew : KOLORY.drzwiWew);
+      otw.kolorRamy = kolorLub(o.kolor_ramy, zew || otw.styl === 'szklane' ? KOLORY.rama : KOLORY.drzwiWew);
+    } else if (rodzaj === 'przejscie') {
+      otw.opis = tekst(o.z) + ' → ' + tekst(o.do);
+    } else {
+      otw.opis = tekst(o.pomieszczenie);
+      otw.kolorRamy = kolorLub(o.kolor_ramy, KOLORY.rama);
+    }
+    const sc = s.sciany.find(z => cx >= z.x[0] && cx <= z.x[1] && cy >= z.y[0] && cy <= z.y[1]);
+    if (!sc && !naParterze) throw new Error('Otwór poza ścianą: ' + o.id);
+    if (sc) otw.sciana = sc.id; else bezSciany.push(otw);
+    otw.zapisanaRama = o.rama || null;
+    s.otwory.push(otw);
+  });
+
+  // Przeszklenie wiatrołapu (P-F3 i P-D2) nie ma w JSON swojej ściany.
+  // Dostaje pas ściany z nadprożem, żeby drzwi nie wisiały w powietrzu.
+  if (bezSciany.length) {
+    const x = [Math.min(...bezSciany.map(o => o.zx[0])), Math.max(...bezSciany.map(o => o.zx[1]))];
+    const y = [Math.min(...bezSciany.map(o => o.zy[0])), Math.max(...bezSciany.map(o => o.zy[1]))];
+    const z = (p.sciany_dodane_w_edytorze || [])[0] || {};
+    s.sciany.push({ id: 'P-N1', nazwa: 'Nadproże nad przeszkleniem', rodzaj: 'dodana w edytorze, nie ma jej w JSON', strona: null,
+      os: x[1] - x[0] >= y[1] - y[0] ? 'x' : 'y', x, y, dol: 0,
+      grubosc: zaokr(Math.min(x[1] - x[0], y[1] - y[0])), kolor: kolorLub(z.kolor, KOLORY.scianaWew), kolorZew: null });
+    bezSciany.forEach(o => { o.sciana = 'P-N1'; });
+  }
+
+  s.otwory.forEach(o => {
+    const sc = s.sciany.find(z => z.id === o.sciana);
+    const t = grub(sc);
+    const r = o.zapisanaRama;
+    delete o.zapisanaRama;
+    o.d = o.rodzaj === 'przejscie' ? t : sc.strona ? (o.styl === 'hs' ? 0.16 : 0.1) : o.rodzaj === 'drzwi' ? zaokr(t + 0.02) : Math.min(0.1, t);
+    if (r) {
+      if (Number.isFinite(r.glebokosc)) o.d = r.glebokosc;
+      if (r.srodek && Number.isFinite(r.srodek.x) && Number.isFinite(r.srodek.y)) {
+        if (sc.os === 'x') o.cy = r.srodek.y; else o.cx = r.srodek.x;
+      }
+    }
+  });
+
+  s.usuniete = s.otwory.filter(o => usuniete.some(u => u.id === o.id));
+  s.otwory = s.otwory.filter(o => !s.usuniete.includes(o));
+
+  // Pomieszczenia i podłoga
+  s.podloga = { id: 'podloga', kolor: kolorLub(p.podloga && p.podloga.kolor, KOLORY.podloga) };
+  (p.pomieszczenia || []).forEach((r, i) => {
+    const z = r.zakres || zakresZeScian(r.nazwa, s.sciany, L, B);
+    if (!z || r.nazwa === 'schody') return;
+    const mokre = /łazienka|kotłownia|wiatrołap|spiżarnia/.test(r.nazwa);
+    s.pomieszczenia.push({ id: 'pom-' + i, indeks: i, nazwa: r.nazwa, x: para(z.x, r.nazwa), y: para(z.y, r.nazwa),
+      pow: r.powierzchnia_m2, wzor: mokre ? 'plytki' : 'deski',
+      kolor: kolorLub(r.kolor_podlogi, mokre ? KOLORY.plytki : KOLORY.podloga) });
+  });
+
+  // Schody z parteru: ich rzut jest w opisie parteru
+  const par = doc.kondygnacje.parter || {};
+  const sg = doc.schody && doc.schody.glowne;
+  const ps = (par.pomieszczenia || []).find(r => r.nazwa === 'schody');
+  const dz = (par.sciany_wewnetrzne || []).find(w => /schod/.test(tekst(w.rodzaj)));
+  if (sg && ps && dz) {
+    s.schody = { id: 'schody', x: ps.zakres.x, yOd: ps.zakres.y[0], yPodest: dz.zakres.y[1], yKoniec: ps.zakres.y[1], dzielaca: dz.zakres.x,
+      stopien: sg.glebokosc_stopnia, n: sg.liczba_wysokosci, hs: sg.wysokosc_calkowita / sg.liczba_wysokosci,
+      kolor: kolorLub(sg.kolor, KOLORY.schody) };
+  }
+
+  // Meble
+  if (Array.isArray(p.meble)) {
+    p.meble.forEach(m => s.meble.push({ id: String(m.id), typ: tekst(m.typ, 'urzadzenie'), nazwa: tekst(m.nazwa, String(m.id)),
+      pom: tekst(m.pomieszczenie), x: liczba(m.srodek.x, m.id), y: liczba(m.srodek.y, m.id),
+      w: liczba(m.szerokosc, m.id), d: liczba(m.glebokosc, m.id), h: liczba(m.wysokosc, m.id),
+      spod: liczba(m.spod_nad_podloga ?? 0, m.id), obrot: liczba(m.obrot_stopnie ?? 0, m.id),
+      kolor: kolorLub(m.kolor, '#c2a079'), zJson: tekst(m.zrodlo_w_json) || null }));
+  } else {
+    K.meble.forEach(([id, typ, nazwa, pom, x, y, w, d, h, spod, obrot, kolor]) =>
+      s.meble.push({ id, typ, nazwa, pom, x, y, w, d, h, spod, obrot, kolor, zJson: null }));
+    // Kominy, piony, zsyp i spirala mają współrzędne w JSON.
+    const ins = doc.instalacje || {};
+    const gdzie = (x, y) => { const r = s.pomieszczenia.find(q => x > q.x[0] && x < q.x[1] && y > q.y[0] && y < q.y[1]); return r ? r.nazwa : K.hol; };
+    (ins.kominy || []).forEach(k => s.meble.push({ id: k.id, typ: 'komin', nazwa: 'Komin ' + k.id + ' (' + k.funkcja + ')', pom: gdzie(k.srodek.x, k.srodek.y),
+      x: k.srodek.x, y: k.srodek.y, w: k.wymiar[0], d: k.wymiar[1], h: H, spod: 0, obrot: 0, kolor: '#b77a5a', zJson: 'instalacje.kominy' }));
+    if (!naParterze) (ins.piony_wod_kan || []).forEach(k => s.meble.push({ id: k.id, typ: 'pion', nazwa: 'Pion ' + k.id + ' (' + k.opis + ')', pom: gdzie(k.srodek.x, k.srodek.y),
+      x: k.srodek.x, y: k.srodek.y, w: 0.26, d: 0.26, h: H, spod: 0, obrot: 0, kolor: '#e4e2dc', zJson: 'instalacje.piony_wod_kan' }));
+    const c = ins.wentylacja && ins.wentylacja.centrala && ins.wentylacja.centrala.zakres;
+    if (c && naParterze) s.meble.push({ id: 'M-rekuperator', typ: 'urzadzenie', nazwa: 'Rekuperator', pom: 'kotłownia + pralnia',
+      x: zaokr((c.x[0] + c.x[1]) / 2), y: zaokr((c.y[0] + c.y[1]) / 2), w: zaokr(c.x[1] - c.x[0]), d: zaokr(c.y[1] - c.y[0]),
+      h: 1.5, spod: 0, obrot: 180, kolor: '#d5d9da', zJson: 'instalacje.wentylacja' });
+    const z = ins.zsyp_na_pranie;
+    if (z && naParterze) s.meble.push({ id: 'M-zsyp', typ: 'urzadzenie', nazwa: 'Zsyp na pranie', pom: 'kotłownia + pralnia', x: z.srodek.x, y: z.srodek.y,
+      w: z.wymiar[0], d: z.wymiar[1], h: 0.6, spod: zaokr(H - 0.6), obrot: 0, kolor: '#c2a079', zJson: 'instalacje.zsyp_na_pranie' });
+    else if (z) s.meble.push({ id: 'MI-zsyp', typ: 'zsyp', nazwa: 'Zsyp do pralni', pom: 'gabinet', x: z.srodek.x, y: z.srodek.y,
+      w: z.wymiar[0], d: z.wymiar[1], h: 0.9, spod: 0, obrot: 90, kolor: '#c2a079', zJson: 'instalacje.zsyp_na_pranie' });
+    const sp = doc.schody && doc.schody.na_poddasze;
+    if (sp && !naParterze) s.meble.push({ id: 'MI-spirala', typ: 'spirala', nazwa: 'Schody spiralne na poddasze (poglądowe)', pom: 'hol', x: sp.srodek.x, y: sp.srodek.y,
+      w: sp.srednica, d: sp.srednica, h: H, spod: 0, obrot: 0, kolor: '#b98f62', zJson: 'schody.na_poddasze' });
+  }
+  return s;
+}
+
+const grub = sc => (sc.os === 'x' ? sc.y[1] - sc.y[0] : sc.x[1] - sc.x[0]);
+const wzdluz = sc => (sc.os === 'x' ? sc.x : sc.y);
+
+// Zakresy ścian w JSON nachodzą na siebie w narożach. Cieńsza ściana kończy się na licu grubszej,
+// dzięki temu w jednym miejscu nie ma dwóch nałożonych brył.
+function przytnijNaroza(sciany) {
+  const e = 0.006;
+  for (const a of sciany) for (const b of sciany) {
+    if (a === b || a.strona) continue;
+    const ox = [Math.max(a.x[0], b.x[0]), Math.min(a.x[1], b.x[1])];
+    const oy = [Math.max(a.y[0], b.y[0]), Math.min(a.y[1], b.y[1])];
+    if (ox[1] - ox[0] <= e || oy[1] - oy[0] <= e || a.os === b.os) continue;
+    const u = a.os === 'x' ? ox : oy, za = wzdluz(a), zb = wzdluz(b), ub = b.os === 'x' ? ox : oy;
+    const naKoncuA = u[0] - za[0] < e || za[1] - u[1] < e;
+    const naKoncuB = ub[0] - zb[0] < e || zb[1] - ub[1] < e;
+    if (!naKoncuA || (naKoncuB && grub(a) >= grub(b))) continue;
+    if (u[0] - za[0] < e) za[0] = u[1]; else za[1] = u[0];
+  }
+}
+
+function jsonZeStanu() {
+  const doc = JSON.parse(JSON.stringify(zrodlo));
+  // Najpierw piętro, potem parter: wspólne kominy i zsyp zapisuje na końcu parter.
+  const zmiany = ['pietro', 'parter'].map(k => zapiszKondygnacje(doc, k, stany[k]));
+  if (doc.dokument) {
+    doc.dokument.wersja_edytora_3d = WERSJA_EDYTORA;
+    doc.dokument.zapis_z_edytora_3d = new Date().toISOString();
+    if (zmiany.includes(true) && doc.dokument.legenda_statusow) doc.dokument.legenda_statusow.zmienione_w_edytorze_3d = 'zmienione przez inwestora w edytorze 3D';
+  }
+  return doc;
+}
+function zapiszKondygnacje(doc, kond, stan) {
+  const p = doc.kondygnacje[kond], kukielka = kond === aktywny ? biezacaKukielka() : kukielki[kond];
+  const NOWY = 'zmienione_w_edytorze_3d';
+  let zmianaWymiarow = false;
+
+  p.sciany_zewnetrzne = stan.sciany.filter(z => z.strona).map(z => ({ id: z.id, strona: z.strona, grubosc: z.grubosc,
+    zakres: { x: z.x.map(v => zaokr(v)), y: z.y.map(v => zaokr(v)) }, kolor_elewacji: z.kolorZew, kolor_wewnatrz: z.kolor }));
+  p.sciany_wewnetrzne.forEach(w => { const z = stan.sciany.find(e => e.id === w.id); if (z) w.kolor = z.kolor; });
+
+  const dodane = stan.sciany.filter(z => z.id === 'P-N1');
+  if (dodane.length) p.sciany_dodane_w_edytorze = dodane.map(z => ({ id: z.id, opis: 'nadproże nad P-F3 i P-D2', zakres: { x: z.x, y: z.y }, kolor: z.kolor }));
+
+  if (kond === 'parter' && !Array.isArray(p.przejscia)) p.przejscia = stan.otwory.filter(o => o.rodzaj === 'przejscie').map(o => ({
+    id: o.id, typ: o.typ, z: 'spiżarnia', do: 'schowek pod schodami', szerokosc: 1.01, wysokosc: 2.05,
+    parapet_nad_podloga: 0, nadproze_nad_podloga: 2.05, srodek: { x: 5.82, y: 6.505 }, zakres: { x: o.zx, y: o.zy }, z_dol: 0, z_gora: 2.05,
+    status: { szerokosc_i_polozenie: 'zmierzone_z_rzutu', wysokosc: 'zalozenie_do_potwierdzenia' },
+    uwaga: 'Jest na rzucie parteru v20, nie było go w pierwotnym JSON.' }));
+
+  // Usunięte okna na chwilę wracają na listy, a na końcu trafiają do osobnej sekcji.
+  (p.usuniete_okna || []).forEach(({ lista, ...o }) => {
+    (p[lista] = p[lista] || []).push(o);
+    p[lista].sort((a, b) => a.id.localeCompare(b.id, 'pl', { numeric: true }));
+  });
+  delete p.usuniete_okna;
+
+  [...stan.otwory, ...stan.usuniete].forEach(o => {
+    const j = p[o.lista].find(e => e.id === o.id);
+    const sc = stan.sciany.find(z => z.id === o.sciana);
+    const os = sc.os, c = os === 'x' ? o.cx : o.cy;
+    const q = { w: o.rodzaj === 'drzwi' ? j.szerokosc_otworu_w_murze : j.szerokosc, h: o.rodzaj === 'drzwi' ? j.wysokosc_otworu : j.wysokosc,
+      spod: o.rodzaj === 'drzwi' ? (j.z_dol ?? stan.poziom) - stan.poziom : j.parapet_nad_podloga ?? 0, wzdluz: j.srodek[os] };
+    const zmW = rozne(o.w, q.w) || rozne(c, q.wzdluz), zmH = rozne(o.h, q.h), zmS = rozne(o.spod, q.spod);
+    if (zmW) {
+      j[o.rodzaj === 'drzwi' ? 'szerokosc_otworu_w_murze' : 'szerokosc'] = zaokr(o.w);
+      j.srodek[os] = zaokr(c);
+      j.zakres[os] = [zaokr(c - o.w / 2), zaokr(c + o.w / 2)];
+      if (j.zawiasy) j.zawiasy[os] = j.zakres[os][/[SW]/.test(j.zawiasy.strona) ? 0 : 1];
+    }
+    if (zmH) j[o.rodzaj === 'drzwi' ? 'wysokosc_otworu' : 'wysokosc'] = zaokr(o.h);
+    if (zmH || zmS) {
+      j.z_dol = zaokr(stan.poziom + o.spod); j.z_gora = zaokr(stan.poziom + o.spod + o.h);
+      if ('nadproze_nad_podloga' in j) j.nadproze_nad_podloga = zaokr(o.spod + o.h);
+    }
+    if (zmS) { j.parapet_nad_podloga = zaokr(o.spod); if ('od_podlogi' in j) j.od_podlogi = o.spod < 0.005; }
+    if (zmW || zmH || zmS) {
+      zmianaWymiarow = true;
+      j.status = j.status || {};
+      if (zmW) j.status.szerokosc_i_polozenie = NOWY;
+      if (zmH) j.status.wysokosc = NOWY;
+      if (zmS) j.status.parapet = NOWY;
+    }
+    if (o.rodzaj !== 'przejscie') {
+      j.kolor_ramy = o.kolorRamy;
+      j.rama = { glebokosc: zaokr(o.d), srodek: { x: zaokr(o.cx), y: zaokr(o.cy) } };
+    }
+    if (o.rodzaj === 'drzwi') { j.kolor_skrzydla = o.kolorSkrzydla; j.kat_otwarcia_stopnie = o.kat; }
+  });
+
+  if (stan.usuniete.length) p.usuniete_okna = stan.usuniete.map(o => {
+    const i = p[o.lista].findIndex(e => e.id === o.id);
+    return { ...p[o.lista].splice(i, 1)[0], lista: o.lista };
+  });
+
+  p.podloga = { kolor: stan.podloga.kolor };
+  stan.pomieszczenia.forEach(r => { Object.assign(p.pomieszczenia[r.indeks], { zakres: { x: r.x, y: r.y }, kolor_podlogi: r.kolor }); });
+  if (kond === 'parter' && stan.schody) doc.schody.glowne.kolor = stan.schody.kolor;
+
+  p.meble = stan.meble.map(m => {
+    const w = { id: m.id, typ: m.typ, nazwa: m.nazwa, pomieszczenie: m.pom, srodek: { x: zaokr(m.x), y: zaokr(m.y) },
+      szerokosc: zaokr(m.w), glebokosc: zaokr(m.d), wysokosc: zaokr(m.h), spod_nad_podloga: zaokr(m.spod), obrot_stopnie: m.obrot, kolor: m.kolor };
+    if (m.zJson) w.zrodlo_w_json = m.zJson;
+    return w;
+  });
+  // Elementy, które mają własny wpis w sekcji instalacji, aktualizujemy też tam.
+  const ins = doc.instalacje || {};
+  stan.meble.forEach(m => {
+    const obrocony = Math.round(m.obrot / 90) % 2 === 1;
+    const wx = zaokr(obrocony ? m.d : m.w), wy = zaokr(obrocony ? m.w : m.d);
+    const cel = m.zJson === 'instalacje.kominy' ? (ins.kominy || []).find(k => k.id === m.id)
+      : m.zJson === 'instalacje.zsyp_na_pranie' ? ins.zsyp_na_pranie : null;
+    if (cel) { cel.srodek = { x: zaokr(m.x), y: zaokr(m.y) }; cel.wymiar = [wx, wy]; }
+    const pion = m.zJson === 'instalacje.piony_wod_kan' && (ins.piony_wod_kan || []).find(k => k.id === m.id);
+    if (m.zJson === 'instalacje.wentylacja' && ins.wentylacja && ins.wentylacja.centrala) {
+      ins.wentylacja.centrala.zakres = { x: [zaokr(m.x - wx / 2), zaokr(m.x + wx / 2)], y: [zaokr(m.y - wy / 2), zaokr(m.y + wy / 2)] };
+    }
+    if (pion) pion.srodek = { x: zaokr(m.x), y: zaokr(m.y) };
+    if (m.zJson === 'schody.na_poddasze') Object.assign(doc.schody.na_poddasze, { srednica: zaokr(Math.min(m.w, m.d)), srodek: { x: zaokr(m.x), y: zaokr(m.y) } });
+  });
+
+  if (kukielka) p.kukielka = { srodek: { x: zaokr(kukielka.x), y: zaokr(kukielka.y) }, wysokosc_oczu: oczy, kierunek_stopnie: Math.round(((-kukielka.yaw * 180 / Math.PI) % 360 + 360) % 360) };
+  else delete p.kukielka;
+
+  return zmianaWymiarow;
+}
+
+/* =====================================================================
+   3. SCENA
+   ===================================================================== */
+const kontener = document.getElementById('scena');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+} catch (e) {
+  window.pokazBlad('Ta przeglądarka nie udostępnia WebGL. Włącz przyspieszenie sprzętowe w ustawieniach albo otwórz plik w Chrome, Edge lub Firefox.');
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;
+kontener.appendChild(renderer.domElement);
+
+const FOV = 42, FOV_OCZU = 66;
+const scena = new THREE.Scene();
+scena.background = new THREE.Color('#eceeed');
+const kamera = new THREE.PerspectiveCamera(FOV, 1, 0.06, 400);
+const sterowanie = new OrbitControls(kamera, renderer.domElement);
+sterowanie.enableDamping = true;
+sterowanie.dampingFactor = 0.09;
+sterowanie.minDistance = 1.5;
+sterowanie.maxDistance = 60;
+sterowanie.maxPolarAngle = Math.PI / 2 - 0.02;
+sterowanie.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+
+scena.add(new THREE.HemisphereLight('#ffffff', '#d9d2c6', 2.2));
+const slonce = new THREE.DirectionalLight('#fff3e0', 2.1);
+slonce.position.set(-7, 15, 9);
+slonce.castShadow = true;
+slonce.shadow.mapSize.set(4096, 4096);
+Object.assign(slonce.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 40 });
+slonce.shadow.bias = -0.0004;
+slonce.shadow.normalBias = 0.025;
+slonce.shadow.radius = 5;
+slonce.shadow.intensity = 0.72;
+scena.add(slonce);
+
+// Poziom 0 to podłoga pokazywanej kondygnacji. Na piętrze siatka leży tuż pod stropem,
+// a w widoku z oczu teren opada o całą wysokość parteru.
+const STROP = 0.35;
+const grunt = () => KONDYGNACJE[aktywny].grunt;
+const terenMat = new THREE.MeshBasicMaterial({ color: '#eceeed', polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 });
+
+// dom: grupa w układzie JSON (x, -y), przesunięta tak, by środek domu był w zerze
+const dom = new THREE.Group();
+scena.add(dom);
+const gSciany = new THREE.Group(), gOtwory = new THREE.Group(), gMeble = new THREE.Group(),
+  gPodlogi = new THREE.Group(), gNazwy = new THREE.Group(), gInne = new THREE.Group(),
+  gTeren = new THREE.Group(), gSufit = new THREE.Group(), gKukielka = new THREE.Group();
+dom.add(gTeren, gSufit, gKukielka, gSciany, gOtwory, gMeble, gPodlogi, gNazwy, gInne);
+gNazwy.visible = false;
+
+const obrysMat = new THREE.LineBasicMaterial({ color: '#0f8f6b', depthTest: false, transparent: true });
+let obrys = null;
+const obiekty = new Map();  // id elementu -> obiekt w scenie
+const widok = { sciany: true, meble: true, przezroczyste: false, nazwy: false };
+let doRysowania = true;
+let pov = false, stawianie = false, lot = null;      // tryb widoku z oczu, stawianie kukiełki, przelot kamery
+let kukielki = { parter: null, pietro: null }, kukielka = null, oczy = 1.64;                    // { x, y, yaw, pitch } w metrach i radianach; wysokość oczu
+const odswiez = (cienie = true) => { doRysowania = true; if (cienie) renderer.shadowMap.needsUpdate = true; };
+
+const mat = (kolor, opcje = {}) => new THREE.MeshStandardMaterial({ color: kolor, roughness: 0.82, metalness: 0, ...opcje });
+const ciemniej = (kolor, k) => new THREE.Color(kolor).multiplyScalar(k);
+const SZKLO = { color: '#a9cdd8', transparent: true, opacity: 0.28, roughness: 0.08, depthWrite: false };
+
+function usun(ob) {
+  if (!ob) return;
+  ob.removeFromParent();
+  ob.traverse(o => {
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) [].concat(o.material).forEach(m => { if (m.userData.wlasnaTekstura) m.map.dispose(); m.dispose(); });
+  });
+}
+function podmien(id, grupa, nowy) {
+  usun(obiekty.get(id));
+  nowy.userData.id = id;
+  grupa.add(nowy);
+  obiekty.set(id, nowy);
+}
+function pudelko(rodzic, w, h, d, x, y, z, material, cien = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(Math.max(w, 0.002), Math.max(h, 0.002), Math.max(d, 0.002)), material);
+  m.position.set(x, y + h / 2, z);
+  m.castShadow = cien; m.receiveShadow = true;
+  rodzic.add(m);
+  return m;
+}
+function walec(rodzic, r1, r2, h, x, y, z, material, odcinki = 28) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, odcinki), material);
+  m.position.set(x, y + h / 2, z);
+  m.castShadow = true; m.receiveShadow = true;
+  rodzic.add(m);
+  return m;
+}
+
+/* ---------- Ściany ---------- */
+// Lokalny układ ściany: u wzdłuż (na wschód lub północ), v w górę, n w poprzek (na południe lub wschód).
+function budujSciane(sc) {
+  // Ściana zewnętrzna dostaje od zewnątrz ocieplenie; ściany N i S zamykają nim także naroża.
+  const oc = sc.strona ? stan.oc : 0, naroza = sc.strona && sc.os === 'x' ? oc : 0;
+  const [r0, r1] = wzdluz(sc), u0 = r0 - naroza, u1 = r1 + naroza, t = grub(sc), H = stan.H, tol = 0.015;
+  const dziury = stan.otwory.filter(o => o.sciana === sc.id).map(o => {
+    const c = sc.os === 'x' ? o.cx : o.cy;
+    return [c - o.w / 2, c + o.w / 2, o.spod, o.spod + o.h];
+  });
+  // Szczeliny do 1,5 cm to zaokrąglenia odczytu, a nie słupki muru.
+  dziury.forEach((a, i) => {
+    if (Math.abs(a[0] - u0) < tol) a[0] = u0;
+    if (Math.abs(a[1] - u1) < tol) a[1] = u1;
+    dziury.forEach((b, k) => { if (i !== k && Math.abs(a[1] - b[0]) < tol) a[1] = b[0]; });
+  });
+  const uniq = l => [...new Set(l.map(v => zaokr(v, 4)))].sort((a, b) => a - b);
+  const U = uniq([u0, u1, ...dziury.flatMap(d => [ogr(d[0], u0, u1), ogr(d[1], u0, u1)])]);
+  const V = uniq([0, H, ...dziury.flatMap(d => [ogr(d[2], 0, H), ogr(d[3], 0, H)])]);
+  const pelne = (i, j) => {
+    if (i < 0 || j < 0 || i >= U.length - 1 || j >= V.length - 1) return false;
+    const u = (U[i] + U[i + 1]) / 2, v = (V[j] + V[j + 1]) / 2;
+    return !dziury.some(d => u > d[0] && u < d[1] && v > d[2] && v < d[3]);
+  };
+  // Grupy materiałów: 0 wnętrze i ościeża, 1 elewacja, 2 wierzch
+  const kosze = [[], [], []];
+  const n0 = -t / 2 - (sc.strona === 'N' || sc.strona === 'W' ? oc : 0), n1 = t / 2 + (sc.strona === 'S' || sc.strona === 'E' ? oc : 0), su = (u0 + u1) / 2;
+  const sciankaZewPlus = sc.strona === 'S' || sc.strona === 'E', sciankaZewMinus = sc.strona === 'N' || sc.strona === 'W';
+  // Ościeże ściany zewnętrznej: od środka muru na zewnątrz ma kolor elewacji.
+  const pasy = sc.strona ? [[n0, 0, sciankaZewMinus ? 1 : 0], [0, n1, sciankaZewPlus ? 1 : 0]] : [[n0, n1, 0]];
+  const quad = (k, a, b, c, d) => kosze[k].push(...a, ...b, ...c, ...a, ...c, ...d);
+  for (let i = 0; i < U.length - 1; i++) for (let j = 0; j < V.length - 1; j++) {
+    if (!pelne(i, j)) continue;
+    const a = U[i] - su, b = U[i + 1] - su, c = V[j], d = V[j + 1];
+    quad(sciankaZewPlus ? 1 : 0, [a, c, n1], [b, c, n1], [b, d, n1], [a, d, n1]);
+    quad(sciankaZewMinus ? 1 : 0, [b, c, n0], [a, c, n0], [a, d, n0], [b, d, n0]);
+    pasy.forEach(([p, q, k]) => {
+      if (!pelne(i - 1, j)) quad(i === 0 && sc.strona ? 1 : k, [a, c, p], [a, c, q], [a, d, q], [a, d, p]);
+      if (!pelne(i + 1, j)) quad(i === U.length - 2 && sc.strona ? 1 : k, [b, c, q], [b, c, p], [b, d, p], [b, d, q]);
+      if (!pelne(i, j + 1)) quad(j === V.length - 2 ? 2 : k, [a, d, q], [b, d, q], [b, d, p], [a, d, p]);
+      if (!pelne(i, j - 1)) quad(k, [a, c, p], [b, c, p], [b, c, q], [a, c, q]);
+    });
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(kosze.flat(), 3));
+  let start = 0;
+  kosze.forEach((k, i) => { const ile = k.length / 3; if (ile) geo.addGroup(start, ile, i); start += ile; });
+  geo.computeVertexNormals();
+  const przez = widok.przezroczyste;
+  const op = przez ? { transparent: true, opacity: 0.2, depthWrite: false } : {};
+  const siatka = new THREE.Mesh(geo, [mat(sc.kolor, op), mat(sc.kolorZew || sc.kolor, op), mat(ciemniej(sc.kolorZew || sc.kolor, 0.72), op)]);
+  siatka.castShadow = !przez; siatka.receiveShadow = !przez;
+  siatka.position.set(sc.os === 'x' ? su : (sc.x[0] + sc.x[1]) / 2, 0, sc.os === 'x' ? -(sc.y[0] + sc.y[1]) / 2 : -su);
+  if (sc.os === 'y') siatka.rotation.y = Math.PI / 2;
+  siatka.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20),
+    new THREE.LineBasicMaterial({ color: '#6b6255', transparent: true, opacity: przez ? 0.55 : 0.28 })));
+  podmien(sc.id, gSciany, siatka);
+}
+
+/* ---------- Okna, doświetla, drzwi, przejścia ---------- */
+function budujOtwor(o) {
+  const sc = stan.sciany.find(z => z.id === o.sciana);
+  const g = new THREE.Group();
+  g.position.set(o.cx, o.spod, -o.cy);
+  if (sc.os === 'y') g.rotation.y = Math.PI / 2;
+  const { w, h, d } = o;
+  if (o.rodzaj === 'przejscie') {
+    // Niewidoczna bryła, żeby przejście dało się kliknąć.
+    pudelko(g, w, h, d * 0.9, 0, 0, 0, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }), false).receiveShadow = false;
+  } else if (o.rodzaj === 'drzwi') {
+    const r = Math.min(0.05, w / 6), rama = mat(o.kolorRamy), skrz = mat(o.kolorSkrzydla), metal = mat('#8d8a82', { metalness: 0.6, roughness: 0.35 });
+    pudelko(g, r, h, d, -w / 2 + r / 2, 0, 0, rama);
+    pudelko(g, r, h, d, w / 2 - r / 2, 0, 0, rama);
+    pudelko(g, w - 2 * r, r, d, 0, h - r, 0, rama);
+    // Zawias po stronie "-" to zachód (ściany wzdłuż x) lub południe (ściany wzdłuż y).
+    const s = o.zawias === 'W' || o.zawias === 'S' ? 1 : -1;
+    const kier = o.kierunek === 'S' || o.kierunek === 'E' ? 1 : -1;
+    const lw = w - 2 * r - 0.006, lh = h - r - 0.012, gr = 0.045;
+    const os = new THREE.Group();
+    os.position.set(-s * (w / 2 - r - 0.003), 0.008, kier * d / 2);
+    os.rotation.y = -s * kier * THREE.MathUtils.degToRad(o.kat);
+    g.add(os);
+    const z = -kier * gr / 2, cx = s * lw / 2;
+    if (o.styl === 'szklane') {
+      const p = Math.min(0.08, lw / 5);
+      pudelko(os, p, lh, gr, cx - lw / 2 + p / 2, 0, z, skrz);
+      pudelko(os, p, lh, gr, cx + lw / 2 - p / 2, 0, z, skrz);
+      pudelko(os, lw - 2 * p, p, gr, cx, 0, z, skrz);
+      pudelko(os, lw - 2 * p, p, gr, cx, lh - p, z, skrz);
+      pudelko(os, lw - 2 * p, lh - 2 * p, 0.012, cx, p, z, mat('#fff', SZKLO), false);
+    } else {
+      pudelko(os, lw, lh, gr, cx, 0, z, skrz);
+    }
+    const hk = Math.min(1.02, lh * 0.55);
+    [-1, 1].forEach(q => pudelko(os, 0.12, 0.022, 0.03, s * (lw - 0.12), hk, z + q * (gr / 2 + 0.03), metal));
+  } else {
+    const r = Math.min(0.07, w / 5, h / 5), rama = mat(o.kolorRamy);
+    pudelko(g, r, h, d, -w / 2 + r / 2, 0, 0, rama);
+    pudelko(g, r, h, d, w / 2 - r / 2, 0, 0, rama);
+    pudelko(g, w - 2 * r, r, d, 0, 0, 0, rama);
+    pudelko(g, w - 2 * r, r, d, 0, h - r, 0, rama);
+    if (o.styl === 'hs') {
+      // Dwa skrzydła na sąsiednich torach
+      const p = 0.08, sw = (w - 2 * r) / 2 + p / 2, sh = h - 2 * r;
+      [[-1, 0.25], [1, -0.25]].forEach(([q, tor]) => {
+        const sx = q * ((w - 2 * r) / 2 - sw / 2), sz = d * tor, sd = d * 0.42;
+        pudelko(g, p, sh, sd, sx - sw / 2 + p / 2, r, sz, rama);
+        pudelko(g, p, sh, sd, sx + sw / 2 - p / 2, r, sz, rama);
+        pudelko(g, sw - 2 * p, p, sd, sx, r, sz, rama);
+        pudelko(g, sw - 2 * p, p, sd, sx, h - r - p, sz, rama);
+        pudelko(g, sw - 2 * p, sh - 2 * p, 0.02, sx, r + p, sz, mat('#fff', SZKLO), false);
+      });
+    } else {
+      if (o.styl === 'zwykly' && w > 1) pudelko(g, r * 1.3, h - 2 * r, d * 0.96, 0, r, 0, rama);
+      pudelko(g, w - 2 * r, h - 2 * r, 0.024, 0, r, 0, mat('#fff', SZKLO), false);
+    }
+  }
+  g.userData.bryla = [w, h, d];
+  podmien(o.id, gOtwory, g);
+}
+
+/* ---------- Meble: front każdego mebla patrzy w lokalne +Z ---------- */
+function walecWycinek(r, h, od, kat, material) {
+  const w = new THREE.Shape();
+  w.moveTo(0, 0);
+  for (let i = 0; i <= 6; i++) { const a = od + kat * i / 6; w.lineTo(Math.sin(a) * r, -Math.cos(a) * r); }
+  w.closePath();
+  const geo = new THREE.ExtrudeGeometry(w, { depth: h, bevelEnabled: false });
+  geo.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(geo, material);
+  m.castShadow = m.receiveShadow = true;
+  return m;
+}
+const MEBLE = {
+  szafa(g, m, k) {
+    const n = Math.max(1, Math.round(m.w / 0.65)), s = m.w / n;
+    pudelko(g, m.w, m.h, m.d - 0.02, 0, 0, -0.01, k.ciemny);
+    for (let i = 0; i < n; i++) pudelko(g, s - 0.008, m.h - 0.08, 0.02, -m.w / 2 + s * (i + 0.5), 0.07, m.d / 2 - 0.01, k.glowny);
+  },
+  slupek(g, m, k) {
+    pudelko(g, m.w, m.h, m.d - 0.02, 0, 0, -0.01, k.ciemny);
+    pudelko(g, m.w - 0.008, m.h * 0.36, 0.02, 0, 0.08, m.d / 2 - 0.01, k.glowny);
+    pudelko(g, m.w - 0.008, m.h * 0.64 - 0.09, 0.02, 0, m.h * 0.36 + 0.088, m.d / 2 - 0.01, k.glowny);
+  },
+  piekarnik(g, m, k) {
+    pudelko(g, m.w, m.h, m.d - 0.02, 0, 0, -0.01, k.ciemny);
+    const a = m.h * 0.36, b = Math.min(0.6, m.h * 0.28);
+    pudelko(g, m.w - 0.008, a - 0.088, 0.02, 0, 0.08, m.d / 2 - 0.01, k.glowny);
+    pudelko(g, m.w - 0.03, b, 0.02, 0, a, m.d / 2 - 0.01, k.czarny);
+    pudelko(g, m.w * 0.75, 0.02, 0.02, 0, a + b * 0.8, m.d / 2 + 0.012, k.metal);
+    pudelko(g, m.w - 0.008, m.h - a - b - 0.016, 0.02, 0, a + b + 0.008, m.d / 2 - 0.01, k.glowny);
+  },
+  szafki(g, m, k) {
+    const bl = Math.min(0.04, m.h / 4), n = Math.max(1, Math.round(m.w / 0.65)), s = m.w / n, cokol = Math.min(0.09, m.h / 5);
+    pudelko(g, m.w - 0.004, m.h - bl, m.d - 0.04, 0, 0, -0.02, k.ciemny);
+    for (let i = 0; i < n; i++) pudelko(g, s - 0.008, m.h - bl - cokol - 0.012, 0.02, -m.w / 2 + s * (i + 0.5), cokol, m.d / 2 - 0.022, k.glowny);
+    pudelko(g, m.w, bl, m.d, 0, m.h - bl, 0, k.jasny);
+  },
+  regal(g, m, k) {
+    const n = Math.max(2, Math.round(m.h / 0.42)), t = 0.03;
+    [-1, 1].forEach(q => pudelko(g, t, m.h, m.d, q * (m.w / 2 - t / 2), 0, 0, k.ciemny));
+    for (let i = 0; i <= n; i++) pudelko(g, m.w - 2 * t, t, m.d, 0, (m.h - t) * i / n, 0, k.glowny);
+  },
+  prysznic(g, m, k) {
+    pudelko(g, m.w, 0.04, m.d, 0, 0, 0, k.glowny);
+    pudelko(g, m.w * 0.55, m.h - 0.04, 0.012, -m.w * 0.225, 0.04, m.d / 2 - 0.02, k.szklo, false);
+    pudelko(g, 0.03, m.h * 0.55, 0.03, m.w / 2 - 0.08, m.h * 0.45, 0, k.metal);
+    walec(g, 0.11, 0.11, 0.02, m.w / 2 - 0.2, m.h - 0.02, 0, k.metal);
+    pudelko(g, 0.13, 0.02, 0.02, m.w / 2 - 0.13, m.h - 0.02, 0, k.metal);
+  },
+  wc(g, m, k) {
+    pudelko(g, m.w, m.h, m.d * 0.27, 0, 0, -m.d * 0.365, k.glowny);
+    const mis = walec(g, 0.5, 0.36, m.h * 0.46, 0, 0, m.d * 0.13, k.glowny);
+    mis.scale.set(m.w * 0.94, 1, m.d * 0.73);
+    const des = walec(g, 0.5, 0.5, 0.025, 0, m.h * 0.46, m.d * 0.13, k.jasny);
+    des.scale.set(m.w * 0.96, 1, m.d * 0.74);
+  },
+  umywalka(g, m, k) {
+    const c = Math.min(0.13, m.h / 3);
+    pudelko(g, m.w * 0.96, m.h - c - 0.12, m.d * 0.94, 0, 0.12, 0, k.glowny);
+    pudelko(g, m.w, c, m.d, 0, m.h - c, 0, k.ceramika);
+    pudelko(g, m.w * 0.76, 0.006, m.d * 0.6, 0, m.h - 0.003, m.d * 0.08, k.metal);
+    walec(g, 0.015, 0.015, 0.16, 0, m.h, -m.d * 0.34, k.metal);
+    pudelko(g, 0.024, 0.02, m.d * 0.3, 0, m.h + 0.15, -m.d * 0.22, k.metal);
+  },
+  plyta(g, m, k) {
+    pudelko(g, m.w, m.h, m.d, 0, 0, 0, k.glowny);
+    const r = Math.min(m.w, m.d) * 0.17;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => walec(g, r, r, 0.003, a * m.w * 0.24, m.h, b * m.d * 0.24, k.metal));
+  },
+  zlew(g, m, k) {
+    pudelko(g, m.w, 0.012, m.d, 0, 0, 0, k.glowny);
+    pudelko(g, m.w * 0.86, 0.004, m.d * 0.7, 0, 0.011, m.d * 0.06, k.ciemny);
+    walec(g, 0.016, 0.016, m.h - 0.02, 0, 0, -m.d * 0.4, k.glowny);
+    pudelko(g, 0.028, 0.024, m.d * 0.55, 0, m.h - 0.024, -m.d * 0.16, k.glowny);
+  },
+  stol(g, m, k) {
+    const b = Math.min(0.05, m.h / 4), n = 0.07;
+    pudelko(g, m.w, b, m.d, 0, m.h - b, 0, k.glowny);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, c]) => pudelko(g, n, m.h - b, n, a * (m.w / 2 - n), 0, c * (m.d / 2 - n), k.ciemny));
+  },
+  stolik(g, m, k) {
+    const b = Math.min(0.05, m.h / 4);
+    pudelko(g, m.w, b, m.d, 0, m.h - b, 0, k.glowny);
+    pudelko(g, m.w * 0.9, 0.025, m.d * 0.9, 0, m.h * 0.3, 0, k.ciemny);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, c]) => pudelko(g, 0.05, m.h - b, 0.05, a * (m.w / 2 - 0.04), 0, c * (m.d / 2 - 0.04), k.ciemny));
+  },
+  krzeslo(g, m, k) {
+    const s = m.h * 0.53;
+    pudelko(g, m.w, 0.05, m.d, 0, s - 0.05, 0, k.glowny);
+    pudelko(g, m.w, m.h - s, 0.04, 0, s, -m.d / 2 + 0.02, k.glowny);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, c]) => pudelko(g, 0.035, s - 0.05, 0.035, a * (m.w / 2 - 0.03), 0, c * (m.d / 2 - 0.03), k.ciemny));
+  },
+  sofa(g, m, k) {
+    // Długi bok z oparciem z tyłu, szezlong wysunięty do przodu po stronie lokalnego +X
+    const gl = m.d * 0.5, sz = m.w * 0.39, s = m.h * 0.53, op = Math.min(0.22, gl / 3), pod = Math.min(0.17, m.w / 8);
+    const nog = 0.05, z0 = -m.d / 2;
+    pudelko(g, m.w, s * 0.58, gl, 0, nog, z0 + gl / 2, k.ciemny);
+    pudelko(g, sz, s * 0.58, m.d - gl, m.w / 2 - sz / 2, nog, z0 + gl + (m.d - gl) / 2, k.ciemny);
+    pudelko(g, m.w, m.h - nog, op, 0, nog, z0 + op / 2, k.glowny);
+    pudelko(g, pod, s * 1.25, gl - op, -m.w / 2 + pod / 2, nog, z0 + op + (gl - op) / 2, k.glowny);
+    const y = nog + s * 0.58, hp = s - y, lw = m.w - pod - sz;
+    [0, 1].forEach(i => pudelko(g, lw / 2 - 0.012, hp, gl - op - 0.01, -m.w / 2 + pod + lw * (i + 0.5) / 2, y, z0 + op + (gl - op) / 2, k.glowny));
+    pudelko(g, sz - 0.012, hp, m.d - op - 0.01, m.w / 2 - sz / 2, y, z0 + op + (m.d - op) / 2, k.glowny);
+  },
+  tv(g, m, k) {
+    pudelko(g, m.w, m.h, m.d, 0, 0, 0, k.glowny);
+    pudelko(g, m.w - 0.03, m.h - 0.03, 0.004, 0, 0.015, m.d / 2, k.ekran);
+  },
+  kominek(g, m, k) {
+    const ow = m.w * 0.6, oh = m.h * 0.42, od = m.h * 0.2, bok = (m.w - ow) / 2;
+    pudelko(g, m.w, od, m.d, 0, 0, 0, k.glowny);
+    [-1, 1].forEach(q => pudelko(g, bok, oh, m.d, q * (m.w / 2 - bok / 2), od, 0, k.glowny));
+    pudelko(g, ow, oh, m.d * 0.35, 0, od, -m.d * 0.325, k.czarny);
+    pudelko(g, m.w, m.h - od - oh - 0.05, m.d, 0, od + oh, 0, k.glowny);
+    pudelko(g, m.w, 0.05, m.d, 0, m.h - 0.05, 0, k.ciemny);
+    [-1, 0, 1].forEach(q => { const p = walec(g, 0.035, 0.035, m.d * 0.4, q * 0.09, od, m.d * 0.1, k.ciemny, 10); p.rotation.x = Math.PI / 2; p.position.y = od + 0.04; });
+    pudelko(g, ow, oh, 0.01, 0, od, m.d / 2 - 0.03, k.szklo, false);
+  },
+  pralka(g, m, k) {
+    pudelko(g, m.w, m.h, m.d - 0.02, 0, 0, -0.01, k.glowny);
+    const r = Math.min(m.w, m.h) * 0.29;
+    [[r, k.metal, 0.02], [r * 0.78, k.czarny, 0.028]].forEach(([p, mt, gr]) => {
+      const t = walec(g, p, p, gr, 0, 0, 0, mt); t.rotation.x = Math.PI / 2; t.position.set(0, m.h * 0.46, m.d / 2 - 0.02 + gr / 2);
+    });
+    pudelko(g, m.w * 0.92, m.h * 0.11, 0.008, 0, m.h * 0.86, m.d / 2 - 0.018, k.ciemny);
+  },
+  zasobnik(g, m, k) {
+    const z = walec(g, 0.5, 0.5, m.h - 0.05, 0, 0.05, 0, k.glowny, 40); z.scale.set(m.w, 1, m.d);
+    const p = walec(g, 0.46, 0.46, 0.05, 0, 0, 0, k.czarny, 40); p.scale.set(m.w, 1, m.d);
+  },
+  urzadzenie(g, m, k) {
+    pudelko(g, m.w, m.h, m.d - 0.012, 0, 0, -0.006, k.glowny);
+    pudelko(g, m.w * 0.9, m.h * 0.86, 0.012, 0, m.h * 0.07, m.d / 2 - 0.006, k.jasny);
+  },
+  komin(g, m, k) { pudelko(g, m.w, m.h, m.d, 0, 0, 0, k.glowny); },
+  scianka(g, m, k) { pudelko(g, m.w, m.h, m.d, 0, 0, 0, k.glowny); },
+  pion(g, m, k) { walec(g, 0.5, 0.5, m.h, 0, 0, 0, k.glowny).scale.set(m.w, 1, m.d); },
+  balustrada(g, m, k) {
+    const n = Math.max(2, Math.round(m.w / 0.11)), p = Math.min(0.05, m.h / 5), t = Math.min(0.018, m.d);
+    pudelko(g, m.w, p, m.d, 0, m.h - p, 0, k.glowny);
+    pudelko(g, m.w, 0.03, m.d * 0.7, 0, 0.05, 0, k.glowny);
+    for (let i = 0; i <= n; i++) pudelko(g, t, m.h - p, t, (m.w - t) * (i / n - 0.5), 0, 0, k.czarny);
+  },
+  wanna(g, m, k) {
+    // Rant z czterech boków i dno, żeby wnętrze było naprawdę puste
+    const r = Math.min(0.08, m.w / 6, m.d / 6), dno = m.h * 0.28;
+    [-1, 1].forEach(q => {
+      pudelko(g, m.w, m.h, r, 0, 0, q * (m.d / 2 - r / 2), k.glowny);
+      pudelko(g, r, m.h, m.d - 2 * r, q * (m.w / 2 - r / 2), 0, 0, k.glowny);
+    });
+    pudelko(g, m.w - 2 * r, dno, m.d - 2 * r, 0, 0, 0, k.ceramika);
+    walec(g, 0.016, 0.016, 0.2, m.w * 0.36, m.h, -m.d / 2 + r / 2, k.metal);
+    pudelko(g, 0.028, 0.024, m.d * 0.24, m.w * 0.36, m.h + 0.18, -m.d / 2 + r / 2 + m.d * 0.1, k.metal);
+  },
+  lozko(g, m, k) {
+    // Zagłówek z tyłu (-Z), nogi łóżka z przodu
+    const z = 0.05, leze = m.h * 0.5, rama = m.h * 0.3, dl = m.d - z, zs = z / 2, n = m.w > 1.2 ? 2 : 1, pw = Math.min(0.7, m.w / n - 0.1);
+    pudelko(g, m.w, m.h, z, 0, 0, -m.d / 2 + z / 2, k.drewno);
+    pudelko(g, m.w, rama * 0.75, dl, 0, rama * 0.25, zs, k.drewno);
+    pudelko(g, m.w - 0.05, leze - rama, dl - 0.04, 0, rama, zs, k.ceramika);
+    pudelko(g, m.w - 0.01, 0.07, dl * 0.68, 0, leze - 0.03, zs + dl * 0.15, k.glowny);
+    for (let i = 0; i < n; i++) pudelko(g, pw, 0.11, Math.min(0.42, dl * 0.22), (i - (n - 1) / 2) * m.w / n, leze, -m.d / 2 + z + dl * 0.13, k.ceramika);
+  },
+  biurko(g, m, k) {
+    const b = Math.min(0.035, m.h / 4), sz = Math.min(0.4, m.w * 0.3);
+    pudelko(g, m.w, b, m.d, 0, m.h - b, 0, k.glowny);
+    pudelko(g, sz, m.h - b - 0.06, m.d - 0.06, m.w / 2 - sz / 2 - 0.02, 0.06, 0, k.jasny);
+    [1, 2].forEach(i => pudelko(g, sz - 0.03, 0.008, 0.012, m.w / 2 - sz / 2 - 0.02, 0.06 + (m.h - b - 0.06) * i / 3, m.d / 2 - 0.028, k.ciemny));
+    [-1, 1].forEach(q => pudelko(g, 0.04, m.h - b, 0.04, -m.w / 2 + 0.04, 0, q * (m.d / 2 - 0.04), k.ciemny));
+  },
+  toaletka(g, m, k) {
+    const blat = m.h * 0.58, b = 0.03;
+    pudelko(g, m.w, b, m.d, 0, blat - b, 0, k.glowny);
+    pudelko(g, m.w - 0.04, 0.11, m.d - 0.04, 0, blat - b - 0.11, 0, k.jasny);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, c]) => pudelko(g, 0.035, blat - b, 0.035, a * (m.w / 2 - 0.04), 0, c * (m.d / 2 - 0.04), k.ciemny));
+    const lh = m.h - blat;
+    pudelko(g, m.w * 0.46, lh, 0.025, 0, blat, -m.d / 2 + 0.03, k.ciemny);
+    pudelko(g, m.w * 0.46 - 0.03, lh - 0.03, 0.006, 0, blat + 0.015, -m.d / 2 + 0.045, k.lustro);
+  },
+  pufa(g, m, k) {
+    walec(g, 0.5, 0.47, m.h - 0.04, 0, 0.04, 0, k.glowny, 36).scale.set(m.w, 1, m.d);
+    walec(g, 0.42, 0.42, 0.04, 0, 0, 0, k.czarny, 36).scale.set(m.w, 1, m.d);
+  },
+  kanapa(g, m, k) {
+    const nog = 0.06, s = m.h * 0.53, pod = Math.min(0.16, m.w / 7), op = Math.min(0.2, m.d / 3), y = nog + (s - nog) * 0.6, sw = (m.w - 2 * pod) / 2;
+    pudelko(g, m.w, y - nog, m.d, 0, nog, 0, k.ciemny);
+    pudelko(g, m.w, m.h - y, op, 0, y, -m.d / 2 + op / 2, k.glowny);
+    [-1, 1].forEach(q => {
+      pudelko(g, pod, s * 1.3 - y, m.d - op, q * (m.w / 2 - pod / 2), y, op / 2, k.glowny);
+      pudelko(g, sw - 0.012, s - y, m.d - op - 0.01, q * sw / 2, y, op / 2, k.glowny);
+    });
+  },
+  fotel(g, m, k) {
+    const s = m.h * 0.48, r = Math.min(m.w, m.d) / 2;
+    [0, 1, 2, 3, 4].forEach(i => { const a = i * Math.PI * 0.4, n = pudelko(g, 0.04, 0.035, r * 0.85, Math.sin(a) * r * 0.45, 0.02, Math.cos(a) * r * 0.45, k.czarny); n.rotation.y = a; });
+    walec(g, 0.03, 0.03, s - 0.1, 0, 0.03, 0, k.metal);
+    pudelko(g, m.w * 0.84, 0.08, m.d * 0.82, 0, s - 0.08, m.d * 0.04, k.glowny);
+    pudelko(g, m.w * 0.78, m.h - s - 0.06, 0.06, 0, s + 0.06, -m.d / 2 + 0.05, k.glowny);
+    [-1, 1].forEach(q => pudelko(g, 0.05, 0.035, m.d * 0.55, q * (m.w / 2 - 0.025), s + 0.18, 0, k.czarny));
+    [-1, 1].forEach(q => pudelko(g, 0.03, 0.2, 0.04, q * (m.w / 2 - 0.025), s - 0.02, 0, k.czarny));
+  },
+  garderoba(g, m, k) {
+    // Otwarta zabudowa: półki na przemian z drążkiem i ubraniami
+    const n = Math.max(1, Math.round(m.w / 0.85)), t = 0.02, s = m.w / n;
+    pudelko(g, m.w, m.h, 0.012, 0, 0, -m.d / 2 + 0.006, k.jasny);
+    for (let i = 0; i <= n; i++) pudelko(g, t, m.h, m.d - 0.014, (m.w - t) * (i / n - 0.5), 0, 0.007, k.glowny);
+    for (let i = 0; i < n; i++) {
+      const cx = -m.w / 2 + s * (i + 0.5), pol = i % 2 ? [0.06, 0.2, 0.36, 0.52, 0.68, 0.84] : [0.06, 0.24, 0.84];
+      pol.concat(1).forEach(f => pudelko(g, s - t, t, m.d - 0.014, cx, (m.h - t) * f, 0.007, k.glowny));
+      if (i % 2) continue;
+      const dr = walec(g, 0.012, 0.012, s - t, 0, 0, 0, k.metal, 10); dr.rotation.z = Math.PI / 2; dr.position.set(cx, m.h * 0.8, 0);
+      ['#8b9a8c', '#d8cdb8', '#6b5a4a', '#a96f4e', '#c9c4ba'].forEach((c, j) => pudelko(g, 0.05, m.h * 0.38, m.d * 0.72, cx + (j - 2) * s * 0.15, m.h * 0.41, 0, mat(c)));
+    }
+  },
+  zsyp(g, m, k) {
+    pudelko(g, m.w, m.h - 0.03, m.d, 0, 0, 0, k.glowny);
+    pudelko(g, m.w + 0.01, 0.03, m.d + 0.01, 0, m.h - 0.03, 0, k.ciemny);
+    pudelko(g, m.w * 0.72, m.h * 0.4, 0.014, 0, m.h * 0.48, m.d / 2, k.jasny);
+    pudelko(g, m.w * 0.3, 0.02, 0.03, 0, m.h * 0.82, m.d / 2 + 0.015, k.metal);
+  },
+  spirala(g, m, k) {
+    // Rysunek poglądowy: 14 stopni na obrót, tak jak na rzucie
+    const n = 14, r = 0.5, kat = Math.PI * 2 / n;
+    const s = new THREE.Group(); s.scale.set(m.w, 1, m.d); g.add(s);
+    for (let i = 0; i < n; i++) {
+      const t = walecWycinek(r, 0.045, i * kat, kat * 1.06, k.glowny);
+      t.position.y = (m.h - 0.01) * (i + 1) / n - 0.03;
+      s.add(t);
+      walec(s, 0.009, 0.009, Math.min(0.9, m.h * 0.36), Math.sin((i + 0.5) * kat) * r * 0.95, (m.h - 0.01) * (i + 1) / n - 0.01, Math.cos((i + 0.5) * kat) * r * 0.95, k.czarny, 8);
+    }
+    walec(g, 0.04, 0.04, m.h, 0, 0, 0, k.czarny, 16);
+  }
+};
+
+function budujMebel(m) {
+  const g = new THREE.Group();
+  const k = { glowny: mat(m.kolor), ciemny: mat(ciemniej(m.kolor, 0.62)), jasny: mat(new THREE.Color(m.kolor).lerp(new THREE.Color('#f6efe0'), 0.55)),
+    metal: mat('#9aa0a1', { metalness: 0.55, roughness: 0.35 }), czarny: mat('#26282a', { roughness: 0.35 }), ekran: mat('#0f1113', { roughness: 0.18 }),
+    ceramika: mat('#f6f6f3', { roughness: 0.35 }), szklo: mat('#fff', SZKLO),
+    drewno: mat('#a67a4f'), lustro: mat('#dfe9ec', { metalness: 0.9, roughness: 0.12, emissive: '#8fa3a8', emissiveIntensity: 0.45 }) };
+  (Object.hasOwn(MEBLE, m.typ) ? MEBLE[m.typ] : MEBLE.urzadzenie)(g, m, k);
+  g.position.set(m.x, m.spod, -m.y);
+  g.rotation.y = THREE.MathUtils.degToRad(m.obrot);
+  g.userData.bryla = [m.w, m.h, m.d];
+  podmien(m.id, gMeble, g);
+}
+
+/* ---------- Podłogi, schody, nazwy ---------- */
+const plotna = {};
+function plotno(wzor) {
+  if (plotna[wzor]) return plotna[wzor];
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const x = c.getContext('2d');
+  let ziarno = 7;
+  const los = () => (ziarno = (ziarno * 16807) % 2147483647) / 2147483647;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 512, 512);
+  if (wzor === 'deski') {                      // kafel tekstury = 2,4 x 1,2 m
+    for (let i = 0; i < 8; i++) {
+      const przes = Math.floor(los() * 512);
+      [0, 256].forEach(o => {
+        const j = 232 + Math.floor(los() * 23), px = (o + przes) % 512;
+        x.fillStyle = `rgb(${j},${j},${j})`;
+        x.fillRect(px, i * 64, 256, 64); x.fillRect(px - 512, i * 64, 256, 64);
+        x.fillStyle = 'rgba(70,45,20,.42)'; x.fillRect(px, i * 64, 1.5, 64);
+      });
+      x.fillStyle = 'rgba(70,45,20,.42)'; x.fillRect(0, i * 64, 512, 2);
+    }
+  } else {                                     // kafel tekstury = 1,2 x 1,2 m, płytki 60 cm
+    x.fillStyle = 'rgba(80,75,65,.42)';
+    [0, 256].forEach(o => { x.fillRect(o, 0, 3, 512); x.fillRect(0, o, 512, 3); });
+  }
+  return (plotna[wzor] = c);
+}
+function podlogaMat(kolor, wzor) {
+  const t = new THREE.CanvasTexture(plotno(wzor));
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(wzor === 'deski' ? 1 / 2.4 : 1 / 1.2, 1 / 1.2);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  const m = mat(kolor, { map: t });
+  m.userData.wlasnaTekstura = true;
+  return m;
+}
+// Prostokąt podłogi z UV w metrach, dzięki czemu deski biegną równo między pomieszczeniami.
+function plat(x, y, poziom, material) {
+  const g = new THREE.BufferGeometry();
+  const p = [[x[0], y[0]], [x[1], y[0]], [x[1], y[1]], [x[0], y[1]]];
+  g.setAttribute('position', new THREE.Float32BufferAttribute(p.flatMap(([a, b]) => [a, poziom, -b]), 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(p.flat(), 2));
+  g.setIndex([0, 1, 2, 0, 2, 3]);
+  const m = new THREE.Mesh(g, material);
+  m.receiveShadow = true;
+  return m;
+}
+// Prostokąty podłogi z pominięciem klatki schodowej
+function pasyPodlogi() {
+  const { x, y } = KLATKA, a = -stan.oc, L = stan.L + stan.oc, B = stan.B + stan.oc;
+  return aktywny === 'pietro' ? [[[a, L], [a, y[0]]], [[a, L], [y[1], B]], [[a, x[0]], y], [[x[1], L], y]] : [[[a, L], [a, B]]];
+}
+function budujPodloge() {
+  const g = new THREE.Group();
+  const gr = KONDYGNACJE[aktywny].plyta, strop = mat('#b9b3a7'), posadzka = podlogaMat(stan.podloga.kolor, 'deski');
+  pasyPodlogi().forEach(([x, y]) => {
+    pudelko(g, x[1] - x[0], gr - 0.005, y[1] - y[0], (x[0] + x[1]) / 2, -gr, -(y[0] + y[1]) / 2, strop);
+    g.add(plat(x, y, 0, posadzka));
+  });
+  podmien('podloga', gPodlogi, g);
+}
+function budujPomieszczenie(r) { podmien(r.id, gPodlogi, plat(r.x, r.y, 0.004, podlogaMat(r.kolor, r.wzor))); }
+
+function budujSchody() {
+  const s = stan.schody;
+  if (!s) return;
+  const g = new THREE.Group(), stopnica = mat(s.kolor), pod = mat(ciemniej(s.kolor, 0.78));
+  const naPodest = Math.ceil(s.n / 2), hs = s.hs, gl = s.stopien;   // 19 wysokości: 10 do spocznika, 9 dalej
+  const lewy = [s.x[0], s.dzielaca[0]], prawy = [s.dzielaca[1], s.x[1]];
+  const stopien = (zx, y0, y1, gora, grubosc) => {
+    const w = zx[1] - zx[0] - 0.01, cx = (zx[0] + zx[1]) / 2, d = y1 - y0, z = -(y0 + y1) / 2, b = Math.min(grubosc, gora);
+    pudelko(g, w, 0.04, d + 0.02, cx, gora - 0.04, z, stopnica);
+    pudelko(g, w, b - 0.04, d, cx, gora - b, z, pod);
+  };
+  for (let i = 1; i < naPodest; i++) stopien(lewy, s.yPodest - (naPodest - i) * gl, s.yPodest - (naPodest - i - 1) * gl, i * hs, 0.32);
+  stopien([s.x[0], s.x[1]], s.yPodest, s.yKoniec, naPodest * hs, 0.2);
+  for (let i = naPodest + 1; i < s.n; i++) stopien(prawy, s.yPodest - (i - naPodest) * gl, s.yPodest - (i - naPodest - 1) * gl, i * hs, 0.32);
+  if (aktywny === 'parter') { podmien('schody', gInne, g); return; }
+  g.position.y = -stan.poziom;   // schody zaczynają się na parterze
+  // Obudowa klatki na parterze, widoczna tylko od środka
+  const y0 = s.yPodest - naPodest * gl, hd = stan.poziom - STROP;
+  const sz = new THREE.Mesh(new THREE.BoxGeometry(KLATKA.x[1] - s.x[0], hd, s.yKoniec - y0), mat('#e4ddd0', { side: THREE.BackSide }));
+  sz.position.set((s.x[0] + KLATKA.x[1]) / 2, hd / 2, -(y0 + s.yKoniec) / 2);
+  sz.receiveShadow = true;
+  g.add(sz);
+  // Ścianka między biegami, od podłogi parteru do podłogi piętra
+  pudelko(g, s.dzielaca[1] - s.dzielaca[0], stan.poziom - 0.002, s.yPodest - KLATKA.y[0], (s.dzielaca[0] + s.dzielaca[1]) / 2, 0, -(s.yPodest + KLATKA.y[0]) / 2, mat('#ebe5da'));
+  podmien('schody', gInne, g);
+}
+
+function napis(t, wys, kolor = '#25302c', tlo = 'rgba(251,251,250,.88)') {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), f = '600 44px "Segoe UI",system-ui,sans-serif';
+  x.font = f;
+  c.width = Math.ceil(x.measureText(t).width) + 40; c.height = 68;
+  x.font = f;
+  x.fillStyle = tlo; x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = kolor; x.textBaseline = 'middle'; x.fillText(t, 20, 36);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true });
+  m.userData.wlasnaTekstura = true;
+  const s = new THREE.Sprite(m);
+  s.scale.set(wys * c.width / c.height, wys, 1);
+  s.renderOrder = 5;
+  return s;
+}
+
+function budujOtoczenie() {
+  const g = new THREE.Group();
+  // Linie co 1 m, liczone od południowo-zachodniego narożnika domu, z przerwą na obrys domu
+  const p = [], x0 = -14, x1 = stan.L + 14, y0 = -14, y1 = stan.B + 14, z = grunt() + 0.012;
+  const linia = (a, b, c, d) => p.push(a, z, -b, c, z, -d);
+  for (let x = x0; x <= x1; x++) if (x >= 0 && x <= stan.L) { linia(x, y0, x, 0); linia(x, stan.B, x, y1); } else linia(x, y0, x, y1);
+  for (let y = y0; y <= y1; y++) if (y >= 0 && y <= stan.B) { linia(x0, y, 0, y); linia(stan.L, y, x1, y); } else linia(x0, y, x1, y);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  g.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: '#c6ccc9' })));
+  [['N', stan.L / 2, stan.B + 1.4], ['S', stan.L / 2, -1.4], ['W', -1.4, stan.B / 2], ['E', stan.L + 1.4, stan.B / 2]].forEach(([l, x, y]) => {
+    const n = napis(l, 0.5, l === 'N' ? '#0f6b52' : '#6c7772', 'rgba(0,0,0,0)');
+    n.material.depthTest = true;
+    n.position.set(x, 0.15, -y);
+    g.add(n);
+  });
+  g.visible = !pov;
+  podmien('otoczenie', gInne, g);
+}
+
+// Teren z dziurą pod domem, żeby było widać schody schodzące na parter
+function budujTeren() {
+  [...gTeren.children].forEach(c => { c.removeFromParent(); c.geometry.dispose(); });
+  const r = pov ? 900 : 140;
+  gTeren.position.y = pov ? -stan.poziom - 0.16 : grunt();
+  const k = new THREE.Shape([[-r, -r], [r, -r], [r, r], [-r, r]].map(q => new THREE.Vector2(...q)));
+  if (!pov && aktywny === 'pietro') k.holes.push(new THREE.Path([[0.3, 0.3], [0.3, stan.B - 0.3], [stan.L - 0.3, stan.B - 0.3], [stan.L - 0.3, 0.3]].map(q => new THREE.Vector2(...q))));
+  const geo = new THREE.ShapeGeometry(k);
+  geo.rotateX(-Math.PI / 2);
+  const cien = new THREE.Mesh(geo.clone(), cienMat);
+  cien.position.y = 0.006;
+  cien.receiveShadow = true;
+  gTeren.add(new THREE.Mesh(geo, terenMat), cien);
+}
+const cienMat = new THREE.ShadowMaterial({ opacity: 0.16, depthWrite: false });
+
+// Sufit i bryła sąsiedniej kondygnacji istnieją tylko w widoku z oczu.
+// Na piętrze jest otwór nad spiralą, a na parterze nad schodami.
+function budujSufit() {
+  [...gSufit.children].forEach(usun);
+  if (!pov) return;
+  const k = new THREE.Shape([[0, 0], [stan.L, 0], [stan.L, stan.B], [0, stan.B]].map(q => new THREE.Vector2(...q)));
+  const sp = stan.meble.find(m => m.typ === 'spirala');
+  if (sp) {
+    const r = Math.max(sp.w, sp.d) / 2 + 0.01;
+    k.holes.push(new THREE.Path().absarc(sp.x, sp.y, r, 0, Math.PI * 2, true));
+    const szyb = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1.6, 48), mat('#efeae0', { side: THREE.BackSide }));
+    szyb.position.set(sp.x, stan.H + 0.8, -sp.y);
+    gSufit.add(szyb);
+  }
+  if (aktywny === 'parter') {
+    const { x, y } = KLATKA, w = x[1] - x[0], d = y[1] - y[0], h = stany.pietro.poziom + stany.pietro.H - stan.H;
+    k.holes.push(new THREE.Path([[x[0], y[0]], [x[0], y[1]], [x[1], y[1]], [x[1], y[0]]].map(q => new THREE.Vector2(...q))));
+    const szyb = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [0, 1, 2, 3, 4, 5].map(i => mat('#efeae0', { side: THREE.BackSide, visible: i !== 3, emissive: '#efeae0', emissiveIntensity: 0.12 })));
+    szyb.position.set((x[0] + x[1]) / 2, stan.H + h / 2, -(y[0] + y[1]) / 2);
+    gSufit.add(szyb);
+  }
+  const geo = new THREE.ShapeGeometry(k, 48);
+  geo.rotateX(-Math.PI / 2);
+  // Lekkie świecenie zastępuje światło odbite, którego ta scena nie liczy
+  const s = new THREE.Mesh(geo, mat('#f6f3ec', { side: THREE.DoubleSide, emissive: '#f6f3ec', emissiveIntensity: 0.28 }));
+  s.position.y = stan.H;
+  s.castShadow = true;
+  gSufit.add(s);
+  const naParterze = aktywny === 'parter', dol = naParterze ? stan.H + 0.01 : -stan.poziom;
+  const hd = naParterze ? stany.pietro.poziom + stany.pietro.H - dol : stan.poziom - STROP, mur = mat(stan.sciany[0].kolorZew);
+  const o = stan.oc;
+  [0.1 - o, stan.B - 0.1 + o].forEach(y => pudelko(gSufit, stan.L + 2 * o, hd, 0.2, stan.L / 2, dol, -y, mur));
+  [0.1 - o, stan.L - 0.1 + o].forEach(x => pudelko(gSufit, 0.2, hd, stan.B - 0.4 + 2 * o, x, dol, -stan.B / 2, mur));
+}
+
+function budujWszystko() {
+  obiekty.forEach(usun);
+  obiekty.clear();
+  [...gNazwy.children].forEach(usun);
+  dom.position.set(-stan.L / 2, 0, stan.B / 2);
+  budujOtoczenie();
+  budujTeren();
+  budujSufit();
+  budujPodloge();
+  stan.pomieszczenia.forEach(r => {
+    budujPomieszczenie(r);
+    const n = napis(r.nazwa + (Number.isFinite(r.pow) ? '  ' + String(r.pow).replace('.', ',') + ' m²' : ''), 0.3);
+    n.position.set((r.x[0] + r.x[1]) / 2, 1.3, -(r.y[0] + r.y[1]) / 2);
+    gNazwy.add(n);
+  });
+  if (aktywny === 'pietro') {
+    const n = napis('hol', 0.3);
+    n.position.set(6.4, 1.3, -4.75);
+    gNazwy.add(n);
+  }
+  budujSchody();
+  stan.sciany.forEach(budujSciane);
+  stan.otwory.forEach(budujOtwor);
+  stan.meble.forEach(budujMebel);
+  odswiez();
+}
+
+/* =====================================================================
+   4. ZAZNACZANIE
+   ===================================================================== */
+let zaznaczony = null;
+
+function znajdz(id) {
+  if (!id) return null;
+  if (id === 'podloga') return { rodzaj: 'podloga', el: stan.podloga };
+  if (id === 'schody') return stan.schody ? { rodzaj: 'schody', el: stan.schody } : null;
+  for (const [rodzaj, lista] of [['sciana', stan.sciany], ['otwor', stan.otwory], ['mebel', stan.meble], ['pomieszczenie', stan.pomieszczenia]]) {
+    const el = lista.find(e => e.id === id);
+    if (el) return { rodzaj, el };
+  }
+  return null;
+}
+
+function rysujObrys() {
+  if (obrys) { obrys.removeFromParent(); obrys.geometry.dispose(); obrys = null; }
+  const z = znajdz(zaznaczony), ob = z && obiekty.get(zaznaczony);
+  if (!ob) return;
+  let geo, rodzic = ob, srodek = 0;
+  if (z.rodzaj === 'sciana') geo = new THREE.EdgesGeometry(ob.geometry, 20);
+  else if (ob.userData.bryla) {
+    const [w, h, d] = ob.userData.bryla, b = new THREE.BoxGeometry(w + 0.02, h + 0.02, d + 0.02);
+    geo = new THREE.EdgesGeometry(b); b.dispose(); srodek = h / 2;
+  } else {
+    const b3 = new THREE.Box3().setFromObject(ob), r = b3.getSize(new THREE.Vector3()), b = new THREE.BoxGeometry(r.x, r.y, r.z);
+    geo = new THREE.EdgesGeometry(b); b.dispose();
+    geo.translate(...b3.getCenter(new THREE.Vector3()).toArray());
+    rodzic = scena;
+  }
+  obrys = new THREE.LineSegments(geo, obrysMat);
+  obrys.position.y = srodek;
+  obrys.renderOrder = 10;
+  obrys.raycast = () => {};
+  rodzic.add(obrys);
+}
+
+function zaznacz(id) {
+  zaznaczony = znajdz(id) ? id : null;
+  rysujObrys();
+  pokazWlasciwosci();
+  odswiez(false);
+}
+
+const promien = new THREE.Raycaster();
+function idPodKursorem(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  promien.setFromCamera(new THREE.Vector2((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1), kamera);
+  const cele = [gPodlogi, gInne];
+  if (widok.sciany) cele.push(gSciany, gOtwory);
+  if (widok.meble) cele.push(gMeble);
+  const trafienia = promien.intersectObjects(cele, true).filter(t => t.object.isMesh).map(t => {
+    let o = t.object;
+    while (o && !o.userData.id) o = o.parent;
+    return o && o.userData.id;
+  }).filter(id => znajdz(id));
+  if (!trafienia.length) return null;
+  // Przez półprzezroczystą ścianę można kliknąć mebel, okno lub drzwi za nią.
+  if (widok.przezroczyste) {
+    const za = trafienia.find(id => ['mebel', 'otwor', 'schody'].includes(znajdz(id).rodzaj));
+    return za || trafienia[0];
+  }
+  return trafienia[0];
+}
+let start = null;
+renderer.domElement.addEventListener('pointerdown', e => { start = e.isPrimary && e.button === 0 ? [e.clientX, e.clientY] : null; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 5 && !lot && !document.pointerLockElement) {
+    if (stawianie) postawTu(e); else zaznacz(idPodKursorem(e));
+  }
+  start = null;
+});
+renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
+
+/* =====================================================================
+   5. PANEL
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const wl = $('wlasciwosci');
+const el = (tag, klasa, t) => { const e = document.createElement(tag); if (klasa) e.className = klasa; if (t !== undefined) e.textContent = t; return e; };
+const m2 = v => v.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+
+let historia = [], przedZmiana = null, niezapisane = false;
+function migawka() { if (przedZmiana === null) przedZmiana = JSON.stringify(stany); }
+function zatwierdz() {
+  if (przedZmiana !== null && przedZmiana !== JSON.stringify(stany)) {
+    historia.push([aktywny, przedZmiana]);
+    if (historia.length > 100) historia.shift();
+    niezapisane = true;
+    komunikat('Masz niezapisane zmiany.');
+  }
+  przedZmiana = null;
+  $('cofnij').disabled = !historia.length;
+}
+function cofnij() {
+  zatwierdz();
+  if (!historia.length) return;
+  const [gdzie, bylo] = historia.pop();
+  stany = JSON.parse(bylo);
+  if (gdzie !== aktywny) przelaczPoziom(gdzie);   // pokazujemy to piętro, którego dotyczyła zmiana
+  stan = stany[aktywny];
+  $('cofnij').disabled = !historia.length;
+  niezapisane = true;
+  komunikat('Cofnięto ostatnią zmianę. Zapisz, żeby ją zachować.');
+  budujWszystko();
+  wypelnijListe();
+  zaznacz(zaznaczony);
+  if (pov) patrz();
+}
+function komunikat(t, blad = false) { $('stan').textContent = t; $('stan').classList.toggle('blad', blad); }
+
+let nrPola = 0;
+let odswiezaniePol = [];
+// Pole liczbowe z suwakiem. zakres() daje aktualne granice, bo zależą od innych wymiarów.
+function poleLiczbowe({ etykieta, jednostka = 'm', krok = 0.01, zakres, czytaj, pisz, uwaga, wylaczone }) {
+  const p = el('div', 'pole'), gora = el('div', 'gora'), id = 'pole-' + (++nrPola);
+  const lab = el('label', '', etykieta); lab.htmlFor = id;
+  const box = el('span', 'liczba'), n = el('input'), s = el('input');
+  n.type = 'number'; n.id = id; n.step = krok; s.type = 'range'; s.step = krok;
+  s.setAttribute('aria-label', etykieta + ', suwak');
+  box.append(n, jednostka);
+  gora.append(lab, box);
+  p.append(gora, s);
+  if (uwaga) p.append(el('small', '', uwaga));
+  n.disabled = s.disabled = !!wylaczone;
+  const pokaz = () => {
+    const [a, b] = zakres(), v = zaokr(czytaj());
+    n.min = s.min = zaokr(a); n.max = s.max = zaokr(b);
+    s.value = v;
+    if (document.activeElement !== n) n.value = v;
+  };
+  const ustaw = v => { migawka(); pisz(v); odswiezaniePol.forEach(f => f()); };
+  s.addEventListener('input', () => ustaw(+s.value));
+  s.addEventListener('change', zatwierdz);
+  n.addEventListener('input', () => {
+    const v = parseFloat(n.value), [a, b] = zakres();
+    if (Number.isFinite(v) && v >= a - 1e-6 && v <= b + 1e-6) ustaw(v);
+  });
+  n.addEventListener('change', () => {
+    const v = parseFloat(n.value), [a, b] = zakres();
+    if (Number.isFinite(v)) ustaw(ogr(v, a, b));
+    n.value = zaokr(czytaj());
+    zatwierdz();
+  });
+  odswiezaniePol.push(pokaz);
+  pokaz();
+  wl.append(p);
+}
+function poleKoloru(etykieta, czytaj, pisz) {
+  const p = el('div', 'kolor'), id = 'pole-' + (++nrPola), lab = el('label', '', etykieta), kod = el('code'), i = el('input');
+  lab.htmlFor = id; i.type = 'color'; i.id = id;
+  const pokaz = () => { i.value = czytaj(); kod.textContent = czytaj(); };
+  i.addEventListener('input', () => { migawka(); pisz(i.value); pokaz(); });
+  i.addEventListener('change', zatwierdz);
+  odswiezaniePol.push(pokaz);
+  pokaz();
+  p.append(lab, kod, i);
+  wl.append(p);
+}
+function przyciskWszystkie(t, akcja) {
+  const b = el('button', 'przycisk', t);
+  b.type = 'button';
+  b.addEventListener('click', () => { migawka(); akcja(); zatwierdz(); rysujObrys(); odswiez(); });
+  wl.append(b);
+}
+
+function pokazWlasciwosci() {
+  wl.replaceChildren();
+  odswiezaniePol = [];
+  $('lista').value = zaznaczony || '';
+  const z = znajdz(zaznaczony);
+  if (!z) { wl.append(el('p', 'notka', 'Kliknij ścianę, okno, drzwi, podłogę lub mebel w scenie albo wybierz element z listy.')); wl.lastChild.style.marginTop = '10px'; return; }
+  const e = z.el;
+  const naglowek = (t, o) => { const h = el('p', '', t); h.id = 'nazwa'; const d = el('p', '', o); d.id = 'opis'; wl.append(h, d); };
+
+  if (z.rodzaj === 'sciana') {
+    const [a, b] = wzdluz(e);
+    naglowek(e.nazwa, `${e.rodzaj}. Długość ${m2(b - a)} m, grubość ${m2(e.grubosc)} m${e.strona && stan.oc ? ' + ' + m2(stan.oc) + ' m ocieplenia' : ''}, wysokość ${m2(stan.H)} m.`);
+    const maluj = () => { budujSciane(e); rysujObrys(); odswiez(); };
+    if (e.strona) poleKoloru('Kolor elewacji', () => e.kolorZew, v => { e.kolorZew = v; maluj(); });
+    poleKoloru(e.strona ? 'Kolor od środka' : 'Kolor ściany', () => e.kolor, v => { e.kolor = v; maluj(); });
+    if (e.strona) przyciskWszystkie('Ten kolor elewacji na cały dom', () => {
+      POZIOMY.forEach(k => stany[k].sciany.filter(s => s.strona).forEach(s => { s.kolorZew = e.kolorZew; }));
+      stan.sciany.forEach(budujSciane);
+    });
+    przyciskWszystkie(e.strona ? 'Kolor od środka na wszystkie ściany ' + KONDYGNACJE[aktywny].calosc : 'Ten kolor na wszystkie ściany ' + KONDYGNACJE[aktywny].calosc + ' w środku', () =>
+      stan.sciany.forEach(s => { s.kolor = e.kolor; budujSciane(s); }));
+  } else if (z.rodzaj === 'otwor') wlasciwosciOtworu(e, naglowek);
+  else if (z.rodzaj === 'mebel') wlasciwosciMebla(e, naglowek);
+  else if (z.rodzaj === 'schody') {
+    naglowek('Schody na piętro', `${e.n} stopni po ${m2(e.hs)} m, głębokość stopnia ${m2(e.stopien)} m.`);
+    poleKoloru('Kolor schodów', () => e.kolor, v => { POZIOMY.forEach(k => { if (stany[k].schody) stany[k].schody.kolor = v; }); budujSchody(); rysujObrys(); odswiez(); });
+  } else {
+    const pom = z.rodzaj === 'pomieszczenie';
+    naglowek(pom ? 'Podłoga: ' + e.nazwa : 'Podłoga: ' + KONDYGNACJE[aktywny].hol + ' i progi', pom && Number.isFinite(e.pow) ? `Powierzchnia ${String(e.pow).replace('.', ',')} m².` : 'Widoczna w ' + (aktywny === 'parter' ? 'korytarzu' : 'holu') + ' i w otworach drzwiowych.');
+    poleKoloru('Kolor podłogi', () => e.kolor, v => { e.kolor = v; pom ? budujPomieszczenie(e) : budujPodloge(); rysujObrys(); odswiez(); });
+    przyciskWszystkie('Ten kolor na całą podłogę ' + KONDYGNACJE[aktywny].calosc, () => {
+      stan.podloga.kolor = e.kolor; budujPodloge();
+      stan.pomieszczenia.forEach(r => { r.kolor = e.kolor; budujPomieszczenie(r); });
+    });
+  }
+}
+
+function wlasciwosciOtworu(o, naglowek) {
+  const sc = stan.sciany.find(s => s.id === o.sciana), os = sc.os, [u0, u1] = wzdluz(sc), t = grub(sc);
+  const lic = os === 'x' ? sc.y : sc.x;
+  const kAlong = os === 'x' ? 'cx' : 'cy', kPop = os === 'x' ? 'cy' : 'cx';
+  const drzwi = o.rodzaj === 'drzwi', przejscie = o.rodzaj === 'przejscie';
+  // Naroża domu zajmują ściany poprzeczne, więc otwór nie może w nie wejść.
+  const lo = sc.strona && os === 'x' ? u0 + stan.g : u0, hi = sc.strona && os === 'x' ? u1 - stan.g : u1;
+  naglowek(o.id + ', ' + o.typ, o.opis);
+  const uwaga = el('p', 'ostrzezenie');
+  const przebuduj = () => {
+    const c = o[kAlong];
+    if (c - o.w / 2 < lo - 0.02 || c + o.w / 2 > hi + 0.02) o[kAlong] = zaokr(ogr(c, lo + o.w / 2, hi - o.w / 2), 4);
+    if (o.spod + o.h > stan.H) o.spod = zaokr(Math.max(0, stan.H - o.h), 4);
+    const luz = Math.max(0, (t - o.d) / 2), s = (lic[0] + lic[1]) / 2;
+    o[kPop] = zaokr(ogr(o[kPop], s - luz, s + luz), 4);
+    budujSciane(sc); budujOtwor(o); rysujObrys(); odswiez();
+  };
+  const sprawdz = () => {
+    const kol = stan.otwory.find(q => q !== o && q.sciana === o.sciana &&
+      Math.min(o[kAlong] + o.w / 2, q[kAlong] + q.w / 2) - Math.max(o[kAlong] - o.w / 2, q[kAlong] - q.w / 2) > 0.015 &&
+      Math.min(o.spod + o.h, q.spod + q.h) - Math.max(o.spod, q.spod) > 0.001);
+    uwaga.hidden = !kol;
+    if (kol) uwaga.textContent = 'Ten otwór nachodzi na ' + kol.id + '. Zmień szerokość albo położenie.';
+  };
+  poleLiczbowe({ etykieta: 'Szerokość', zakres: () => [0.3, zaokr(hi - lo)], czytaj: () => o.w, pisz: v => { o.w = v; przebuduj(); } });
+  poleLiczbowe({ etykieta: 'Wysokość', zakres: () => [0.3, stan.H], czytaj: () => o.h, pisz: v => { o.h = v; przebuduj(); } });
+  if (!przejscie) poleLiczbowe({ etykieta: drzwi ? 'Głębokość ościeżnicy' : 'Głębokość ramy', zakres: () => [0.04, zaokr(t + 0.02)],
+    czytaj: () => o.d, pisz: v => { o.d = v; przebuduj(); } });
+  if (!drzwi && !przejscie) poleLiczbowe({ etykieta: 'Parapet nad podłogą', zakres: () => [0, zaokr(stan.H - o.h)], czytaj: () => o.spod, pisz: v => { o.spod = v; przebuduj(); } });
+  const wz = { zakres: () => [zaokr(Math.min(o[kAlong], lo + o.w / 2)), zaokr(Math.max(o[kAlong], hi - o.w / 2))], czytaj: () => o[kAlong], pisz: v => { o[kAlong] = v; przebuduj(); } };
+  const luz = () => Math.max(0, (t - o.d) / 2), sr = (lic[0] + lic[1]) / 2;
+  const pp = { zakres: () => [zaokr(sr - luz()), zaokr(sr + luz())], czytaj: () => o[kPop], pisz: v => { o[kPop] = v; przebuduj(); },
+    uwaga: przejscie ? 'Otwór przechodzi przez całą ścianę.' : 'W poprzek ściany: osadzenie w grubości muru.', wylaczone: przejscie };
+  poleLiczbowe({ etykieta: 'Pozycja X (na wschód)', ...(os === 'x' ? wz : pp) });
+  poleLiczbowe({ etykieta: 'Pozycja Z (na północ)', ...(os === 'x' ? pp : wz) });
+  if (drzwi) poleLiczbowe({ etykieta: 'Otwarcie skrzydła', jednostka: '°', krok: 5, zakres: () => [0, 90], czytaj: () => o.kat, pisz: v => { o.kat = v; budujOtwor(o); rysujObrys(); odswiez(); } });
+  odswiezaniePol.push(sprawdz);
+  wl.append(uwaga);
+  sprawdz();
+  if (przejscie) { wl.append(el('p', 'notka', 'Przejście odczytane z rzutu parteru v20. Nie było go w pliku JSON.')); return; }
+  const maluj = () => { budujOtwor(o); rysujObrys(); odswiez(); };
+  if (drzwi) poleKoloru('Kolor skrzydła', () => o.kolorSkrzydla, v => { o.kolorSkrzydla = v; maluj(); });
+  poleKoloru(drzwi ? 'Kolor ościeżnicy' : 'Kolor ramy', () => o.kolorRamy, v => { o.kolorRamy = v; maluj(); });
+  przyciskWszystkie(drzwi ? 'Te kolory na wszystkie drzwi w domu' : 'Ten kolor na wszystkie okna w domu', () =>
+    POZIOMY.flatMap(k => [...stany[k].otwory, ...stany[k].usuniete]).filter(q => (drzwi ? q.rodzaj === 'drzwi' : q.rodzaj === 'okno' || q.rodzaj === 'doswietle')).forEach(q => {
+      q.kolorRamy = o.kolorRamy; if (drzwi) q.kolorSkrzydla = o.kolorSkrzydla; if (stan.otwory.includes(q)) budujOtwor(q);
+    }));
+  if (doUsuniecia(o)) {
+    const b = el('button', 'przycisk usuwanie', o.rodzaj === 'okno' ? 'Usuń to okno' : 'Usuń to doświetle');
+    b.type = 'button';
+    b.addEventListener('click', () => usunOkno(o));
+    wl.append(b);
+  }
+}
+
+/* ---------- Usuwanie i przywracanie okien ---------- */
+const doUsuniecia = o => o.rodzaj === 'okno' || o.rodzaj === 'doswietle';
+function przeniesOkno(o, skad, dokad) {
+  migawka();
+  skad.splice(skad.indexOf(o), 1);
+  dokad.push(o);
+  dokad.sort((a, b) => a.id.localeCompare(b.id, 'pl', { numeric: true }));
+  zatwierdz();
+  budujSciane(stan.sciany.find(s => s.id === o.sciana));
+  wypelnijListe();
+}
+function usunOkno(o) {
+  przeniesOkno(o, stan.otwory, stan.usuniete);
+  usun(obiekty.get(o.id));
+  obiekty.delete(o.id);
+  zaznacz(null);
+  odswiez();
+  komunikat('Usunięto ' + o.id + ' (' + o.opis + '). Masz niezapisane zmiany.');
+}
+function przywrocOkno(o) {
+  przeniesOkno(o, stan.usuniete, stan.otwory);
+  budujOtwor(o);
+  zaznacz(o.id);
+  odswiez();
+  komunikat('Przywrócono ' + o.id + ' (' + o.opis + '). Masz niezapisane zmiany.');
+}
+function pokazUsuniete() {
+  $('usuniete').hidden = !stan.usuniete.length;
+  $('usuniete-lista').replaceChildren(...stan.usuniete.map(o => {
+    const w = el('li', '', ''), b = el('button', 'przycisk', 'Przywróć');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Przywróć ' + o.id);
+    b.addEventListener('click', () => przywrocOkno(o));
+    w.append(el('span', '', o.id + ', ' + o.opis), b);
+    return w;
+  }));
+}
+
+$('przywroc-wszystkie').addEventListener('click', () => {
+  migawka();
+  const ile = stan.usuniete.length;
+  stan.usuniete.splice(0).forEach(o => {
+    stan.otwory.push(o);
+    budujSciane(stan.sciany.find(s => s.id === o.sciana));
+    budujOtwor(o);
+  });
+  zatwierdz();
+  wypelnijListe();
+  zaznacz(zaznaczony);
+  odswiez();
+  komunikat('Przywrócono wszystkie usunięte okna (' + ile + '). Masz niezapisane zmiany.');
+});
+
+function wlasciwosciMebla(m, naglowek) {
+  naglowek(m.nazwa, m.pom);
+  // Komin i zsyp biegną pionowo przez dom, więc na obu kondygnacjach muszą stać w tym samym miejscu.
+  const drugi = /kominy|zsyp/.test(m.zJson || '') && stany[aktywny === 'parter' ? 'pietro' : 'parter'].meble.find(q => q.zJson === m.zJson && (q.id === m.id || /zsyp/.test(m.zJson)));
+  if (drugi) wl.append(el('p', 'notka', 'Położenie jest wspólne dla parteru i piętra.'));
+  const ob = () => { budujMebel(m); if (m.typ === 'spirala') budujSufit(); rysujObrys(); odswiez(); };
+  const pole = (etykieta, klucz, a, b, reszta = {}) => poleLiczbowe({ etykieta, zakres: () => [Math.min(a, m[klucz]), Math.max(typeof b === 'function' ? b() : b, m[klucz])],
+    czytaj: () => m[klucz], pisz: v => { m[klucz] = v; if (drugi && (klucz === 'x' || klucz === 'y')) drugi[klucz] = v; ob(); }, ...reszta });
+  pole('Szerokość', 'w', 0.05, 5);
+  pole('Wysokość', 'h', 0.01, stan.H);
+  pole('Głębokość', 'd', 0.02, 4);
+  pole('Pozycja X (na wschód)', 'x', 0, stan.L);
+  pole('Pozycja Z (na północ)', 'y', 0, stan.B);
+  pole('Spód nad podłogą', 'spod', 0, stan.H);
+  pole('Obrót', 'obrot', 0, 345, { jednostka: '°', krok: 5 });
+  poleKoloru('Kolor', () => m.kolor, v => { m.kolor = v; ob(); });
+  if (m.typ === 'krzeslo') przyciskWszystkie('Ten kolor na wszystkie krzesła', () =>
+    stan.meble.filter(k => k.typ === 'krzeslo').forEach(k => { k.kolor = m.kolor; budujMebel(k); }));
+}
+
+function wypelnijListe() {
+  pokazUsuniete();
+  const l = $('lista');
+  l.replaceChildren(new Option('Nic nie zaznaczono', ''));
+  const grupa = (nazwa, pozycje) => {
+    const g = document.createElement('optgroup');
+    g.label = nazwa;
+    pozycje.forEach(([id, t]) => g.append(new Option(t, id)));
+    l.append(g);
+  };
+  const otw = r => stan.otwory.filter(o => r.includes(o.rodzaj)).map(o => [o.id, `${o.id} ${o.typ} (${o.opis})`]);
+  grupa(aktywny === 'parter' ? 'Okna i doświetla' : 'Okna', otw(['okno', 'doswietle']));
+  grupa(aktywny === 'parter' ? 'Drzwi i przejścia' : 'Drzwi', otw(['drzwi', 'przejscie']));
+  grupa('Meble i urządzenia', stan.meble.map(m => [m.id, `${m.nazwa} (${m.pom})`]));
+  grupa('Ściany', stan.sciany.map(s => [s.id, s.nazwa]));
+  grupa('Podłogi i schody', [...stan.pomieszczenia.map(r => [r.id, 'Podłoga: ' + r.nazwa]), ['podloga', 'Podłoga: ' + KONDYGNACJE[aktywny].hol + ' i progi'], ...(stan.schody ? [['schody', 'Schody na piętro']] : [])]);
+}
+$('lista').addEventListener('change', e => zaznacz(e.target.value));
+
+function przelacznik(id, klucz, akcja) {
+  $(id).addEventListener('click', () => {
+    widok[klucz] = !widok[klucz];
+    $(id).setAttribute('aria-pressed', widok[klucz]);
+    akcja();
+    rysujObrys();
+    odswiez();
+  });
+}
+przelacznik('w-sciany', 'sciany', () => { gSciany.visible = gOtwory.visible = widok.sciany; });
+przelacznik('w-meble', 'meble', () => { gMeble.visible = widok.meble; });
+przelacznik('w-przezroczyste', 'przezroczyste', () => stan.sciany.forEach(budujSciane));
+przelacznik('w-nazwy', 'nazwy', () => { gNazwy.visible = widok.nazwy && !pov; });
+
+const waskiEkran = () => window.innerWidth <= 700;
+function ustawPanel(otwarty) {
+  $('panel').classList.toggle('zwiniety', !otwarty);
+  document.body.classList.toggle('panel-zwiniety', !otwarty);
+  $('przelacz').textContent = otwarty ? 'Zwiń panel' : 'Pokaż panel';
+  $('przelacz').setAttribute('aria-expanded', otwarty);
+  dopasuj();
+}
+$('przelacz').addEventListener('click', () => ustawPanel($('panel').classList.contains('zwiniety')));
+
+/* ---------- Kamera ---------- */
+let celKamery = null;
+const bezRuchu = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ustawKamere(poz, cel, plynnie = true) {
+  if (!plynnie || bezRuchu()) {
+    kamera.position.copy(poz); sterowanie.target.copy(cel); sterowanie.update(); odswiez(false);
+  } else celKamery = { poz, cel, p0: kamera.position.clone(), c0: sterowanie.target.clone(), t: performance.now() };
+}
+const zoomEkranu = () => Math.max(1, 1.35 / kamera.aspect);
+const widokUkos = p => ustawKamere(new THREE.Vector3(6.5, 14.5, 15).multiplyScalar(zoomEkranu()), new THREE.Vector3(0, 0, 0.3), p);
+$('k-start').addEventListener('click', () => { if (pov) wyjdz(); else widokUkos(true); });
+const widokGora = () => ustawKamere(gora(), new THREE.Vector3(0, 0, 0), true);
+// Z góry cały dom mieści się obok przełącznika kondygnacji, żeby dało się kliknąć każde miejsce na podłodze.
+const gora = () => {
+  const w = kontener.clientWidth, h = kontener.clientHeight, obok = waskiEkran() ? 0 : 178;
+  const zPrzelacznikiem = stan.H + (stan.L + 2 * stan.oc) * h / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2)) / Math.max(120, w - 2 * obok);
+  return new THREE.Vector3(0, Math.min(55, Math.max(17.5 * zoomEkranu(), zPrzelacznikiem)), 0.02);
+};
+$('k-gora').addEventListener('click', () => { if (pov) wyjdz(gora()); else widokGora(); });
+sterowanie.addEventListener('start', () => { celKamery = null; });
+sterowanie.addEventListener('change', () => { doRysowania = true; });
+
+function dopasuj() {
+  const w = window.innerWidth, h = window.innerHeight, otwarty = !$('panel').classList.contains('zwiniety');
+  const pw = otwarty && !waskiEkran() ? 340 : 0, ph = otwarty && waskiEkran() ? Math.round(h * 0.56) : 0;
+  kontener.style.right = pw + 'px'; kontener.style.bottom = ph + 'px';
+  const sw = Math.max(1, w - pw), sh = Math.max(1, h - ph);
+  kamera.aspect = sw / sh;
+  kamera.updateProjectionMatrix();
+  renderer.setSize(sw, sh);
+  odswiez(false);
+}
+window.addEventListener('resize', dopasuj);
+
+/* =====================================================================
+   6. KUKIEŁKA I WIDOK Z OCZU
+   ===================================================================== */
+const PONAD_OCZAMI = 0.11;           // od oczu do czubka głowy
+const PROMIEN_CIALA = 0.2;
+const plotnoSceny = renderer.domElement;
+
+function budujKukielke() {
+  [...gKukielka.children].forEach(usun);
+  $('kuk-oczy').disabled = $('kuk-zabierz').disabled = !kukielka;
+  if (!kukielka) { odswiez(); return; }
+  const s = (oczy + PONAD_OCZAMI) / 1.75, g = new THREE.Group();
+  const ubr = mat('#0f6b52'), spod = mat('#3c4a52'), skora = mat('#d9a882'), but = mat('#2b2d2e');
+  [-1, 1].forEach(q => {
+    walec(g, 0.07, 0.055, 0.78, q * 0.09, 0.06, 0, spod, 16);
+    pudelko(g, 0.09, 0.07, 0.25, q * 0.09, 0, 0.05, but);
+    const r = walec(g, 0.045, 0.035, 0.58, 0, 0, 0, ubr, 14);
+    r.position.set(q * 0.245, 1.13, 0); r.rotation.z = q * 0.09;
+    const d = new THREE.Mesh(new THREE.SphereGeometry(0.043, 14, 10), skora);
+    d.position.set(q * 0.275, 0.82, 0); g.add(d);
+  });
+  const t = walec(g, 0.2, 0.155, 0.62, 0, 0.82, 0, ubr, 24); t.scale.z = 0.6;
+  walec(g, 0.05, 0.055, 0.1, 0, 1.43, 0, skora, 14);
+  const gl = new THREE.Mesh(new THREE.SphereGeometry(0.115, 24, 18), skora);
+  gl.scale.set(0.9, 1.13, 1); gl.position.y = 1.62; gl.castShadow = true;
+  const nos = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.05, 10), skora);
+  nos.rotation.x = Math.PI / 2; nos.position.set(0, 1.61, 0.13);
+  g.add(gl, nos);
+  g.scale.setScalar(s);
+  gKukielka.add(g);
+  ustawFigurke();
+}
+function ustawFigurke() {
+  if (kukielka) { gKukielka.position.set(kukielka.x, 0, -kukielka.y); gKukielka.rotation.y = kukielka.yaw + Math.PI; }
+  gKukielka.visible = !!kukielka && !pov;
+  odswiez();
+}
+const biezacaKukielka = () => kukielka;
+function kukielkaZJson(k) {
+  if (!(k && k.srodek && Number.isFinite(k.srodek.x) && Number.isFinite(k.srodek.y))) return null;
+  if (Number.isFinite(k.wysokosc_oczu)) oczy = ogr(k.wysokosc_oczu, 1, 2);
+  return { x: k.srodek.x, y: k.srodek.y, yaw: -(Number(k.kierunek_stopnie) || 0) * Math.PI / 180, pitch: 0 };
+}
+
+/* ---------- Wysokość oczu ---------- */
+function pokazOczy() {
+  $('oczy-s').value = oczy;
+  if (document.activeElement !== $('oczy-n')) $('oczy-n').value = oczy;
+  $('oczy-opis').textContent = 'Odpowiada wzrostowi ok. ' + (oczy + PONAD_OCZAMI).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m.';
+}
+function ustawOczy(v) {
+  oczy = zaokr(ogr(v, 1, 2), 2);
+  pokazOczy();
+  budujKukielke();
+  if (pov) patrz();
+}
+$('oczy-s').addEventListener('input', () => ustawOczy(+$('oczy-s').value));
+$('oczy-n').addEventListener('input', () => { const v = parseFloat($('oczy-n').value); if (v >= 1 && v <= 2) ustawOczy(v); });
+$('oczy-n').addEventListener('change', () => { const v = parseFloat($('oczy-n').value); if (Number.isFinite(v)) ustawOczy(v); $('oczy-n').value = oczy; });
+
+/* ---------- Gdzie można stanąć ---------- */
+// Pełne odcinki ścian na poziomie człowieka: otwarte drzwi są przejściem, zamknięte drzwi i okna nie.
+function murki() {
+  const wynik = [];
+  stan.sciany.forEach(sc => {
+    const [a, b] = wzdluz(sc);
+    const dziury = stan.otwory.filter(o => o.sciana === sc.id && (o.rodzaj === 'przejscie' || (o.rodzaj === 'drzwi' && o.kat >= 30)) && o.spod < 0.3 && o.spod + o.h > 1)
+      .map(o => { const c = sc.os === 'x' ? o.cx : o.cy; return [c - o.w / 2, c + o.w / 2]; }).sort((p, q) => p[0] - q[0]);
+    let od = a;
+    const dodaj = (p, q) => { if (q - p > 0.02) wynik.push(sc.os === 'x' ? { x: [p, q], y: sc.y } : { x: sc.x, y: [p, q] }); };
+    dziury.forEach(([p, q]) => { dodaj(od, p); od = Math.max(od, q); });
+    dodaj(od, b);
+  });
+  return wynik;
+}
+// Ściany i schody. Na parterze można wejść do schowka pod biegiem, ale tylko tam, gdzie jest co najmniej ok. 1,9 m wysokości.
+function przeszkody() {
+  if (aktywny === 'pietro') return [...murki(), KLATKA];
+  const s = stan.schody;
+  if (!s) return murki();
+  const poczatek = s.yPodest - (Math.ceil(s.n / 2) - 1) * s.stopien;
+  return [...murki(), { x: [s.x[0], s.dzielaca[1]], y: [poczatek, s.yKoniec] }, { x: [s.dzielaca[1], s.x[1]], y: [s.yPodest - 2 * s.stopien, s.yKoniec] }];
+}
+function wolne(x, y, sciany = przeszkody()) {
+  if (x < 0 || y < 0 || x > stan.L || y > stan.B) return false;
+  const blisko = (dx, dy, r) => dx * dx + dy * dy < r * r;
+  if (sciany.some(m => blisko(x - ogr(x, ...m.x), y - ogr(y, ...m.y), PROMIEN_CIALA))) return false;
+  return !stan.meble.some(m => {
+    if (m.spod > 1.7) return false;
+    const a = THREE.MathUtils.degToRad(m.obrot), dx = x - m.x, dy = y - m.y;
+    const u = dx * Math.cos(a) + dy * Math.sin(a), v = -dx * Math.sin(a) + dy * Math.cos(a);
+    return blisko(u - ogr(u, -m.w / 2, m.w / 2), v - ogr(v, -m.d / 2, m.d / 2), 0.14);
+  });
+}
+// Klik tuż przy ścianie lub meblu przesuwa kukiełkę na najbliższe wolne miejsce, najdalej o 60 cm.
+function najblizszeWolne(x, y, najdalej = 0.6) {
+  const sc = przeszkody();
+  if (wolne(x, y, sc)) return [x, y];
+  for (let r = 0.05; r <= najdalej; r += 0.05) for (let i = 0; i < 24; i++) {
+    const a = i * Math.PI / 12, p = [x + Math.cos(a) * r, y + Math.sin(a) * r];
+    if (wolne(...p, sc)) return p;
+  }
+  return null;
+}
+// Na początku patrzymy tam, gdzie jest najdalej do ściany.
+function najdluzszyWidok(x, y) {
+  const sc = przeszkody();
+  let naj = [-1, 0];
+  for (let i = 0; i < 32; i++) {
+    const yaw = i * Math.PI / 16;
+    let d = 0;
+    while (d < 12 && !sc.some(m => { const px = x - Math.sin(yaw) * d, py = y + Math.cos(yaw) * d; return px > m.x[0] && px < m.x[1] && py > m.y[0] && py < m.y[1]; })) d += 0.1;
+    if (d > naj[0] + 0.15) naj = [d, yaw];
+  }
+  return naj[1];
+}
+
+/* ---------- Stawianie ---------- */
+function ustawPasek() {
+  $('pasek').hidden = !pov && !stawianie;
+  $('pov-mysz').hidden = $('pov-przestaw').hidden = $('pov-wyjdz').hidden = !pov;
+  $('staw-anuluj').hidden = !stawianie;
+  $('mapka').hidden = !pov;
+  kontener.classList.toggle('pov', pov);
+  kontener.classList.toggle('stawianie', stawianie);
+  $('pasek-tekst').textContent = stawianie ? 'Kliknij podłogę, żeby postawić kukiełkę' : gdzieStoi();
+  $('kuk-wrzuc').textContent = pov ? 'Wyjdź z trybu POV' : stawianie ? 'Anuluj stawianie' : 'Wrzuć kukiełkę (tryb POV)';
+  $('pomoc').textContent = pov ? 'Przeciąganie myszką: rozglądanie się. WASD lub strzałki: chodzenie, Shift: szybciej. Kółko: zbliżenie. Klik: zaznaczanie. Esc: wyjście.'
+    : stawianie ? 'Kliknij wolne miejsce na podłodze. Esc: anulowanie.'
+    : 'Lewy przycisk: obrót i zaznaczanie. Prawy: przesuwanie. Kółko: przybliżanie.';
+}
+function gdzieStoi() {
+  if (!kukielka) return '';
+  const r = stan.pomieszczenia.find(q => kukielka.x > q.x[0] && kukielka.x < q.x[1] && kukielka.y > q.y[0] && kukielka.y < q.y[1]);
+  const { x, y } = kukielka, pod = aktywny === 'parter' && x > KLATKA.x[0] && x < KLATKA.x[1] && y > KLATKA.y[0];
+  const n = r ? r.nazwa : pod ? 'schowek pod schodami' : KONDYGNACJE[aktywny].hol;
+  return n[0].toUpperCase() + n.slice(1);
+}
+function zacznijStawianie() {
+  stawianie = true;
+  zaznacz(null);
+  if (pov) wyjdz(gora()); else widokGora();   // z góry widać całą podłogę
+  ustawPasek();
+}
+function anulujStawianie() { stawianie = false; ustawFigurke(); ustawPasek(); }
+
+const plaszczyzna = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+function punktPodlogi(ev) {
+  const r = plotnoSceny.getBoundingClientRect(), v = new THREE.Vector3();
+  promien.setFromCamera(new THREE.Vector2((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1), kamera);
+  if (!promien.ray.intersectPlane(plaszczyzna, v)) return null;
+  dom.worldToLocal(v);
+  return najblizszeWolne(v.x, -v.z);
+}
+function postawTu(ev) {
+  const p = punktPodlogi(ev);
+  if (!p) { $('pasek-tekst').textContent = 'Tu nie da się stanąć. Kliknij wolną podłogę'; return; }
+  kukielka = { x: p[0], y: p[1], yaw: najdluzszyWidok(...p), pitch: 0 };
+  stawianie = false;
+  budujKukielke();
+  wejdz();
+}
+$('kuk-wrzuc').addEventListener('click', () => { if (pov) wyjdz(); else if (stawianie) anulujStawianie(); else zacznijStawianie(); });
+$('staw-anuluj').addEventListener('click', anulujStawianie);
+$('pov-przestaw').addEventListener('click', zacznijStawianie);
+$('kuk-oczy').addEventListener('click', () => { if (!pov) wejdz(); });
+$('kuk-zabierz').addEventListener('click', () => { if (pov) wyjdz(); kukielka = null; budujKukielke(); });
+
+/* ---------- Wejście, wyjście i przelot kamery ---------- */
+const pozycjaOczu = () => dom.localToWorld(new THREE.Vector3(kukielka.x, oczy, -kukielka.y));
+const obrotOczu = () => new THREE.Quaternion().setFromEuler(new THREE.Euler(kukielka.pitch, kukielka.yaw, 0, 'YXZ'));
+function lec(poz, obrot, fov, koniec) {
+  celKamery = null;
+  sterowanie.enabled = false;
+  lot = { p0: kamera.position.clone(), q0: kamera.quaternion.clone(), f0: kamera.fov, poz, obrot, fov, koniec, t: performance.now(), ms: bezRuchu() ? 1 : 1300 };
+}
+function dokonczLot() { lot.ms = 0.001; lot.t = -1e6; krokLotu(performance.now()); }
+function krokLotu(teraz) {
+  const l = lot, k = ogr((teraz - l.t) / l.ms, 0, 1), e = k * k * (3 - 2 * k);
+  kamera.position.lerpVectors(l.p0, l.poz, e);
+  kamera.quaternion.slerpQuaternions(l.q0, l.obrot, e);
+  kamera.fov = l.f0 + (l.fov - l.f0) * e;
+  kamera.updateProjectionMatrix();
+  doRysowania = true;
+  if (k === 1) { lot = null; l.koniec(); }
+}
+function ustawOtoczenie() {
+  budujTeren();
+  gNazwy.visible = widok.nazwy && !pov;
+  terenMat.color.set(pov ? '#b7c2a4' : '#eceeed');
+  scena.background.set(pov ? '#dbe8ef' : '#eceeed');
+  const o = obiekty.get('otoczenie');
+  if (o) o.visible = !pov;
+  budujSufit();
+}
+function wejdz() {
+  if (!kukielka || lot) return;
+  stawianie = false;
+  if (!wolne(kukielka.x, kukielka.y)) {        // ktoś mógł w międzyczasie przesunąć mebel
+    const p = najblizszeWolne(kukielka.x, kukielka.y);
+    if (p) [kukielka.x, kukielka.y] = p;
+  }
+  zaznacz(null);
+  ustawPasek();
+  lec(pozycjaOczu(), obrotOczu(), FOV_OCZU, () => {
+    pov = true;
+    klawisze.clear();
+    ustawOtoczenie();
+    ustawFigurke();
+    ustawPasek();
+    patrz();
+  });
+}
+function wyjdz(dokad) {
+  if (!pov) return;
+  pov = false;
+  if (document.pointerLockElement) document.exitPointerLock();
+  ustawOtoczenie();
+  ustawFigurke();
+  ustawPasek();
+  const poz = dokad || new THREE.Vector3(6.5, 14.5, 15).multiplyScalar(zoomEkranu()), cel = new THREE.Vector3(0, 0, dokad ? 0 : 0.3);
+  const m = new THREE.Matrix4().lookAt(poz, cel, kamera.up);
+  lec(poz, new THREE.Quaternion().setFromRotationMatrix(m), FOV, () => {
+    sterowanie.target.copy(cel);
+    sterowanie.enabled = true;
+    sterowanie.update();
+  });
+}
+$('pov-wyjdz').addEventListener('click', () => wyjdz());
+
+/* ---------- Rozglądanie się i chodzenie ---------- */
+function patrz() {
+  kamera.position.copy(pozycjaOczu());
+  kamera.quaternion.copy(obrotOczu());
+  doRysowania = true;
+  rysujMapke();
+}
+function obroc(dx, dy) {
+  const k = 0.0032 * kamera.fov / FOV_OCZU;
+  kukielka.yaw -= dx * k;
+  kukielka.pitch = ogr(kukielka.pitch - dy * k, -1.45, 1.45);
+  patrz();
+}
+let ciagniecie = null;
+plotnoSceny.addEventListener('pointerdown', e => {
+  if (!pov || lot || !e.isPrimary) return;
+  if (document.activeElement) document.activeElement.blur();
+  ciagniecie = [e.clientX, e.clientY];
+  if (!document.pointerLockElement) plotnoSceny.setPointerCapture(e.pointerId);
+});
+plotnoSceny.addEventListener('pointermove', e => {
+  if (!pov || lot) return;
+  if (document.pointerLockElement === plotnoSceny) obroc(e.movementX, e.movementY);
+  else if (ciagniecie && e.isPrimary) { obroc(e.clientX - ciagniecie[0], e.clientY - ciagniecie[1]); ciagniecie = [e.clientX, e.clientY]; }
+});
+['pointerup', 'pointercancel'].forEach(t => plotnoSceny.addEventListener(t, () => { ciagniecie = null; }));
+plotnoSceny.addEventListener('wheel', e => {
+  if (!pov || lot) return;
+  e.preventDefault();
+  kamera.fov = ogr(kamera.fov + Math.sign(e.deltaY) * 3, 30, 80);
+  kamera.updateProjectionMatrix();
+  doRysowania = true;
+}, { passive: false });
+$('pov-mysz').addEventListener('click', () => {
+  $('pov-mysz').blur();
+  const nie = () => komunikat('Przeglądarka nie oddała kursora. Rozglądaj się, przeciągając myszką.', true);
+  try { const p = plotnoSceny.requestPointerLock(); if (p && p.catch) p.catch(nie); } catch (e) { nie(); }
+});
+document.addEventListener('pointerlockchange', () => {
+  if (pov) $('pasek-tekst').textContent = document.pointerLockElement ? 'Esc oddaje kursor' : gdzieStoi();
+});
+
+const klawisze = new Set();
+const KIERUNKI = { KeyW: [1, 0], ArrowUp: [1, 0], KeyS: [-1, 0], ArrowDown: [-1, 0], KeyA: [0, -1], ArrowLeft: [0, -1], KeyD: [0, 1], ArrowRight: [0, 1] };
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (stawianie) anulujStawianie(); else if (pov && !document.pointerLockElement) wyjdz(); return; }
+  if (e.key === 'Shift') klawisze.add('Shift');
+  if (!pov || e.ctrlKey || e.metaKey || e.altKey || !KIERUNKI[e.code] || /^(INPUT|SELECT)$/.test(e.target.tagName)) return;
+  e.preventDefault();
+  klawisze.add(e.code);
+});
+window.addEventListener('keyup', e => { klawisze.delete(e.code); if (e.key === 'Shift') klawisze.delete('Shift'); });
+window.addEventListener('blur', () => klawisze.clear());
+
+function idz(dt) {
+  let przod = 0, bok = 0;
+  klawisze.forEach(k => { if (KIERUNKI[k]) { przod += KIERUNKI[k][0]; bok += KIERUNKI[k][1]; } });
+  przod = Math.sign(przod); bok = Math.sign(bok);
+  if (!przod && !bok) return;
+  const krok = (klawisze.has('Shift') ? 3 : 1.5) * dt / Math.hypot(przod, bok), s = Math.sin(kukielka.yaw), c = Math.cos(kukielka.yaw);
+  const dx = (-s * przod + c * bok) * krok, dy = (c * przod + s * bok) * krok, sc = przeszkody();
+  // Gdy na wprost jest przeszkoda, kukiełka ślizga się wzdłuż niej.
+  const { x, y } = kukielka;
+  const cel = [[x + dx, y + dy], [x + dx, y], [x, y + dy]].find(p => wolne(...p, sc));
+  if (!cel) {
+    if (!wolne(x, y, sc)) { const p = najblizszeWolne(x, y); if (p) { [kukielka.x, kukielka.y] = p; patrz(); } }
+    return;
+  }
+  [kukielka.x, kukielka.y] = cel;
+  if (!document.pointerLockElement) $('pasek-tekst').textContent = gdzieStoi();
+  patrz();
+}
+
+/* ---------- Przełączanie kondygnacji ---------- */
+function pokazPoziom() {
+  const K = KONDYGNACJE[aktywny];
+  $('tytul').textContent = K.tytul;
+  $('podtytul').textContent = `${m2(stan.L + 2 * stan.oc)} × ${m2(stan.B + 2 * stan.oc)} m${stan.oc ? ' z ociepleniem' : ''}, wysokość ${m2(stan.H)} m`;
+  document.querySelectorAll('#domek button').forEach(b => b.setAttribute('aria-pressed', b.dataset.poziom === aktywny));
+}
+function przelaczPoziom(k) {
+  if (k === aktywny) return;
+  if (lot) dokonczLot();
+  zatwierdz();
+  const stad = kukielka;
+  kukielki[aktywny] = kukielka;
+  aktywny = k;
+  stan = stany[k];
+  kukielka = kukielki[k];
+  if (pov) {
+    // W widoku z oczu zostajemy w tym samym punkcie rzutu, tylko piętro wyżej lub niżej.
+    const p = najblizszeWolne(stad.x, stad.y, 3);
+    if (p) kukielka = { ...stad, x: p[0], y: p[1] };
+  }
+  zaznaczony = null;
+  klawisze.clear();
+  budujWszystko();
+  ustawOtoczenie();
+  budujKukielke();
+  pokazPoziom();
+  wypelnijListe();
+  zaznacz(null);
+  if (pov) { ustawPasek(); patrz(); }
+  if (!bezRuchu()) plotnoSceny.animate([{ opacity: 0.1 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+  try { localStorage.setItem(KLUCZ_POZIOMU, k); } catch (e) { /* zapis niedostępny */ }
+}
+document.querySelectorAll('#domek button').forEach(b => b.addEventListener('click', () => przelaczPoziom(b.dataset.poziom)));
+
+/* ---------- Mapka: gdzie stoję i dokąd patrzę; klik przenosi kukiełkę ---------- */
+function rysujMapke() {
+  const c = $('mapka'), sz = waskiEkran() ? 150 : 228, o = stan.oc, sk = sz / (stan.L + 2 * o), wys = Math.round((stan.B + 2 * o) * sk), dpr = Math.min(window.devicePixelRatio, 2);
+  if (c.width !== Math.round(sz * dpr)) { c.width = Math.round(sz * dpr); c.height = Math.round(wys * dpr); c.style.width = sz + 'px'; c.style.height = wys + 'px'; }
+  const g = c.getContext('2d');
+  g.setTransform(dpr * sk, 0, 0, -dpr * sk, dpr * sk * o, dpr * (wys - sk * o));   // metry, północ w górę
+  if (o) { g.fillStyle = '#c9bda9'; g.fillRect(-o, -o, stan.L + 2 * o, stan.B + 2 * o); }
+  g.fillStyle = '#fbfbfa'; g.fillRect(0, 0, stan.L, stan.B);
+  if (stan.schody) { g.fillStyle = '#d5d9d6'; g.fillRect(KLATKA.x[0], KLATKA.y[0], KLATKA.x[1] - KLATKA.x[0], KLATKA.y[1] - KLATKA.y[0]); }
+  if (widok.meble) stan.meble.forEach(m => {
+    g.save(); g.translate(m.x, m.y); g.rotate(m.obrot * Math.PI / 180);
+    g.fillStyle = '#dbe7e1'; g.fillRect(-m.w / 2, -m.d / 2, m.w, m.d); g.restore();
+  });
+  g.fillStyle = '#4b524f';
+  murki().forEach(m => { g.fillRect(m.x[0], m.y[0], m.x[1] - m.x[0], m.y[1] - m.y[0]); });
+  g.fillStyle = '#9fc6d3';
+  stan.otwory.filter(o => o.rodzaj === 'okno').forEach(o => {
+    const os = stan.sciany.find(s => s.id === o.sciana).os, t = stan.g * 0.6;
+    g.fillRect(o.cx - (os === 'x' ? o.w : t) / 2, o.cy - (os === 'x' ? t : o.w) / 2, os === 'x' ? o.w : t, os === 'x' ? t : o.w);
+  });
+  const pol = Math.atan(Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)) * kamera.aspect), a = kukielka.yaw + Math.PI / 2;
+  g.fillStyle = 'rgba(15,107,82,.22)';
+  g.beginPath(); g.moveTo(kukielka.x, kukielka.y); g.arc(kukielka.x, kukielka.y, 2.2, a - pol, a + pol); g.fill();
+  g.fillStyle = '#0f6b52';
+  g.beginPath(); g.arc(kukielka.x, kukielka.y, 0.2, 0, Math.PI * 2); g.fill();
+}
+$('mapka').addEventListener('click', e => {
+  if (!pov || lot) return;
+  const r = $('mapka').getBoundingClientRect();
+  const p = najblizszeWolne((e.clientX - r.left) / r.width * (stan.L + 2 * stan.oc) - stan.oc, (r.bottom - e.clientY) / r.height * (stan.B + 2 * stan.oc) - stan.oc);
+  if (!p) return;
+  [kukielka.x, kukielka.y] = p;
+  $('pasek-tekst').textContent = gdzieStoi();
+  patrz();
+});
+
+/* =====================================================================
+   7. ZAPIS, EKSPORT, WCZYTYWANIE
+   ===================================================================== */
+// Komin lub zsyp przesunięty tylko na jednej kondygnacji (np. w dawnej aplikacji) przesuwamy też na drugiej.
+function wyrownajPiony(nowe) {
+  const ins = JSON.parse(ORYGINAL).instalacje;
+  nowe.parter.meble.filter(m => /kominy|zsyp/.test(m.zJson || '')).forEach(m => {
+    const zsyp = /zsyp/.test(m.zJson), q = nowe.pietro.meble.find(e => e.zJson === m.zJson && (zsyp || e.id === m.id));
+    const w = zsyp ? ins.zsyp_na_pranie : ins.kominy.find(k => k.id === m.id);
+    if (!q || !w) return;
+    const [skad, dokad] = rozne(m.x, w.srodek.x) || rozne(m.y, w.srodek.y) ? [m, q] : [q, m];
+    dokad.x = skad.x; dokad.y = skad.y;
+  });
+}
+function wczytajDokument(doc) {
+  const nowe = Object.fromEntries(POZIOMY.map(k => [k, stanZJson(doc, k)]));   // przy błędzie nic nie zostaje podmienione
+  wyrownajPiony(nowe);
+  zrodlo = doc;
+  stany = nowe;
+  const kl = nowe.parter.schody;
+  if (kl) KLATKA = { x: [kl.x[0], zaokr(kl.x[1] + 0.03)], y: [kl.yOd, kl.yKoniec] };
+  stan = stany[aktywny];
+  historia = [];
+  przedZmiana = null;
+  $('cofnij').disabled = true;
+  POZIOMY.forEach(k => { kukielki[k] = kukielkaZJson(doc.kondygnacje[k].kukielka); });
+  kukielka = kukielki[aktywny];
+  budujWszystko();
+  pokazOczy();
+  budujKukielke();
+  pokazPoziom();
+  wypelnijListe();
+  zaznacz(null);
+}
+
+// Przenosi jedną kondygnację z dokumentu "skad" razem z tym, co do niej należy w częściach wspólnych.
+function przeniesKondygnacje(baza, skad, k) {
+  const doc = JSON.parse(JSON.stringify(baza)), z = JSON.parse(JSON.stringify(skad)), wzor = JSON.parse(ORYGINAL);
+  doc.kondygnacje[k] = z.kondygnacje[k];
+  const i = z.instalacje || {}, inne = (a, b) => a && JSON.stringify(a) !== JSON.stringify(b);
+  if (inne(i.kominy, wzor.instalacje.kominy)) doc.instalacje.kominy = i.kominy;
+  if (inne(i.zsyp_na_pranie, wzor.instalacje.zsyp_na_pranie)) doc.instalacje.zsyp_na_pranie = i.zsyp_na_pranie;
+  if (k === 'parter') {
+    if (i.wentylacja) doc.instalacje.wentylacja = i.wentylacja;
+    if (z.schody && z.schody.glowne) doc.schody.glowne = z.schody.glowne;
+  } else {
+    if (i.piony_wod_kan) doc.instalacje.piony_wod_kan = i.piony_wod_kan;
+    if (z.schody && z.schody.na_poddasze) doc.schody.na_poddasze = z.schody.na_poddasze;
+  }
+  const nowaLegenda = z.dokument && z.dokument.legenda_statusow;
+  if (nowaLegenda && doc.dokument) doc.dokument.legenda_statusow = { ...doc.dokument.legenda_statusow, ...nowaLegenda };
+  return doc;
+}
+const wersja = doc => (doc.dokument && doc.dokument.wersja_edytora_3d) || 0;
+// Pierwsza wersja edytora parteru miała jeszcze okno w kotłowni.
+const parterZeStarej = doc => (wersja(doc) < 2 && !doc.kondygnacje.pietro.meble ? bezOknaKotlowni(doc) : doc);
+
+// Plik z dawnego edytora jednej kondygnacji podmienia tylko ją, reszta domu zostaje bez zmian.
+function dolacz(doc) {
+  POZIOMY.forEach(k => stanZJson(doc, k));   // sprawdzenie, czy to nasz plik
+  const edytowane = POZIOMY.filter(k => Array.isArray(doc.kondygnacje[k].meble));
+  if (wersja(doc) >= 3 || edytowane.length !== 1) return [doc, POZIOMY];
+  const k = edytowane[0];
+  return [przeniesKondygnacje(jsonZeStanu(), k === 'parter' ? parterZeStarej(doc) : doc, k), [k]];
+}
+// Zmiany zapisane w dwóch wcześniejszych aplikacjach
+function zeStarychAplikacji() {
+  let doc = oryginal();
+  const skad = [];
+  POZIOMY.forEach(k => {
+    try {
+      const t = localStorage.getItem(STARE_KLUCZE[k]);
+      if (!t) return;
+      const d = JSON.parse(t);
+      stanZJson(d, k);
+      doc = przeniesKondygnacje(doc, k === 'parter' ? parterZeStarej(d) : d, k);
+      skad.push(k);
+    } catch (e) { /* brak zapisu albo zapis uszkodzony */ }
+  });
+  return [doc, skad];
+}
+$('zapisz').addEventListener('click', () => {
+  zatwierdz();
+  try {
+    localStorage.setItem(KLUCZ, JSON.stringify(jsonZeStanu()));
+    if (odcisk) localStorage.setItem(KLUCZ_PLIKU, odcisk); else localStorage.removeItem(KLUCZ_PLIKU);
+    niezapisane = false;
+    komunikat('Zapisano w tej przeglądarce o ' + new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' }) + '.');
+  } catch (e) {
+    komunikat('Przeglądarka nie pozwoliła zapisać. Użyj eksportu do pliku JSON.', true);
+  }
+});
+$('eksport').addEventListener('click', () => {
+  zatwierdz();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(jsonZeStanu(), null, 2)], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = PLIKI_MODELU[0];   // ta sama nazwa, żeby plik można było od razu podstawić obok strony
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  komunikat('Pobrano plik „specyfikacja domu.json”. Podmień nim plik obok strony, żeby zmiany widział każdy.');
+});
+$('cofnij').addEventListener('click', cofnij);
+window.addEventListener('keydown', e => {
+  if (e.key === 'Delete' && !/^(INPUT|SELECT)$/.test(e.target.tagName)) {
+    const z = znajdz(zaznaczony);
+    if (z && z.rodzaj === 'otwor' && doUsuniecia(z.el)) usunOkno(z.el);
+  }
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && e.target.type !== 'number') { e.preventDefault(); cofnij(); }
+});
+// Pierwsze kliknięcie pyta, drugie przywraca.
+let resetCzas = 0;
+$('reset').addEventListener('click', () => {
+  const b = $('reset');
+  if (!resetCzas || b.dataset.poziom !== aktywny) {
+    clearTimeout(resetCzas);
+    b.textContent = KONDYGNACJE[aktywny].pelny;
+    b.dataset.poziom = aktywny;
+    resetCzas = setTimeout(() => { resetCzas = 0; b.textContent = 'Przywróć oryginał'; }, 4000);
+    return;
+  }
+  clearTimeout(resetCzas); resetCzas = 0; b.textContent = 'Przywróć oryginał';
+  // Tylko pokazywana kondygnacja, z możliwością cofnięcia
+  zatwierdz();
+  migawka();
+  const wzor = oryginal(), kolorSchodow = stan.schody && stan.schody.kolor;
+  zrodlo.kondygnacje[aktywny] = wzor.kondygnacje[aktywny];
+  stan = stany[aktywny] = stanZJson(wzor, aktywny);
+  if (stan.schody && kolorSchodow) stan.schody.kolor = kolorSchodow;
+  // Wspólne kominy i zsyp wracają na miejsce także na drugiej kondygnacji
+  stany[aktywny === 'parter' ? 'pietro' : 'parter'].meble.filter(m => /kominy|zsyp/.test(m.zJson || '')).forEach(m => {
+    const w = stan.meble.find(q => q.zJson === m.zJson && (q.id === m.id || /zsyp/.test(q.zJson)));
+    if (w) { m.x = w.x; m.y = w.y; }
+  });
+  zatwierdz();
+  budujWszystko();
+  wypelnijListe();
+  zaznacz(null);
+  if (pov) patrz();
+  komunikat('Przywrócono oryginał ' + KONDYGNACJE[aktywny].calosc + '. Zapisany stan zmieni się dopiero po kliknięciu „Zapisz”.');
+});
+$('wczytaj').addEventListener('click', () => $('plik').click());
+$('plik').addEventListener('change', async e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try {
+    const doc = JSON.parse(await f.text());
+    const [calosc, ktore] = dolacz(doc);
+    if (pov) wyjdz();
+    wczytajDokument(calosc);
+    if (ktore.length === 1) przelaczPoziom(ktore[0]);
+    niezapisane = true;
+    komunikat('Wczytano plik „' + f.name + '”' + (ktore.length === 1 ? ', tylko ' + KONDYGNACJE[ktore[0]].tytul.toLowerCase() + '. Reszta domu bez zmian.' : '.'));
+  } catch (err) {
+    komunikat('Nie udało się wczytać pliku. ' + (err instanceof SyntaxError ? 'To nie jest poprawny JSON.' : 'Nie pasuje do specyfikacji domu.'), true);
+  }
+});
+window.addEventListener('beforeunload', e => { if (niezapisane) e.preventDefault(); });
+
+/* =====================================================================
+   8. START
+   ===================================================================== */
+const czytaj = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const pisz = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* zapis niedostępny */ } };
+const skrot = t => { let a = 5381, b = 52711; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = (a * 33 ^ c) >>> 0; b = (b * 31 + c) >>> 0; } return t.length + '-' + a.toString(36) + b.toString(36); };
+
+// Zwraca { nazwa, tresc } albo { powod }. Dopisek ?t= omija kopię zapamiętaną przez przeglądarkę.
+async function pobierzModel() {
+  if (location.protocol === 'file:') return { powod: 'dysk' };
+  let powod = 'brak';
+  for (const nazwa of PLIKI_MODELU) {
+    try {
+      const r = await fetch(encodeURIComponent(nazwa) + '?t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+      if (r.ok) return { nazwa, tresc: (await r.text()).replace(/^\uFEFF/, '') };
+      if (r.status !== 404) powod = 'siec';
+    } catch (e) { powod = 'siec'; }
+  }
+  return { powod };
+}
+function opiszZrodlo(nazwa) {
+  let d = {};
+  try { d = JSON.parse(ORYGINAL).dokument || {}; } catch (e) { /* bez opisu */ }
+  $('zrodlo-opis').textContent = (nazwa ? 'Plik: ' + nazwa : 'Model wbudowany w stronę') + (d.wersja ? ', wersja ' + d.wersja : '') + (d.data ? ' z ' + d.data : '');
+}
+// Komunikat o błędzie w pliku ma być zrozumiały także dla osoby, która poprawia JSON ręcznie.
+const opisBledu = e => (e instanceof SyntaxError ? 'To nie jest poprawny JSON: ' + e.message : e instanceof TypeError ? 'Brakuje w nim części opisu domu.' : e.message);
+
+const zapamietanyPoziom = czytaj(KLUCZ_POZIOMU);
+if (KONDYGNACJE[zapamietanyPoziom]) aktywny = zapamietanyPoziom;
+window.edytorGotowy = true;   // biblioteka 3D już działa, czekamy tylko na plik modelu
+komunikat('Wczytuję model domu…');
+
+let startTekst = '', startBlad = false, wczytano = false;
+const model = await pobierzModel();
+if (model.tresc) {
+  try {
+    const doc = JSON.parse(model.tresc);
+    POZIOMY.forEach(k => stanZJson(doc, k));
+    ORYGINAL = model.tresc;
+    odcisk = skrot(model.tresc);
+    startTekst = 'Wczytano plik „' + model.nazwa + '”.';
+  } catch (e) {
+    startBlad = true;
+    startTekst = 'W pliku „' + model.nazwa + '” jest błąd, więc pokazuję model wbudowany. ' + opisBledu(e);
+  }
+} else if (model.powod !== 'dysk') {
+  startBlad = true;
+  startTekst = model.powod === 'brak' ? 'Obok strony nie ma pliku „' + PLIKI_MODELU[0] + '”, więc pokazuję model wbudowany.' : 'Nie udało się pobrać pliku modelu, więc pokazuję model wbudowany. Odśwież stronę.';
+} else startTekst = 'Strona otwarta z dysku: pokazuję model wbudowany. Plik JSON możesz wczytać przyciskiem powyżej.';
+opiszZrodlo(odcisk ? model.nazwa : null);
+
+// Zapis z przeglądarki wczytujemy tylko wtedy, gdy powstał na tym samym pliku. Nowy plik zawsze wygrywa,
+// a wcześniejszy zapis zostaje pod przyciskiem „Wczytaj mój wcześniejszy zapis”.
+const zapisany = czytaj(KLUCZ);
+if (zapisany && (!odcisk || czytaj(KLUCZ_PLIKU) === odcisk)) {
+  try {
+    wczytajDokument(JSON.parse(zapisany));
+    wczytano = true;
+    startTekst = (startBlad ? startTekst + ' ' : '') + 'Wczytano zmiany zapisane w tej przeglądarce.';
+  } catch (e) { startTekst = 'Zapisany stan był uszkodzony, więc pokazuję oryginał.'; }
+} else if (zapisany) {
+  pisz(KLUCZ_POPRZEDNI, zapisany);
+  pisz(KLUCZ, null);
+  startTekst = 'Wczytano nowy plik „' + model.nazwa + '”. Twój wcześniejszy zapis jest pod przyciskiem w części „Zmiany”.';
+}
+if (!wczytano) {
+  const [doc, skad] = czytaj(KLUCZ_POPRZEDNI) ? [null, []] : zeStarychAplikacji();
+  if (skad.length && odcisk) pisz(KLUCZ_POPRZEDNI, JSON.stringify(doc));
+  if (skad.length && !odcisk) {
+    wczytajDokument(doc);
+    niezapisane = true;
+    startTekst = 'Przejęto Twoje zmiany z ' + (skad.length === 2 ? 'aplikacji parteru i piętra' : 'aplikacji ' + KONDYGNACJE[skad[0]].calosc) + '. Zapisz, żeby je tu zachować.';
+  } else wczytajDokument(oryginal());
+}
+$('wczesniejsze').hidden = !czytaj(KLUCZ_POPRZEDNI);
+$('wczesniejsze').addEventListener('click', () => {
+  try {
+    const doc = JSON.parse(czytaj(KLUCZ_POPRZEDNI));
+    if (pov) wyjdz();
+    wczytajDokument(doc);
+    niezapisane = true;
+    komunikat('Wczytano wcześniejszy zapis z tej przeglądarki. Żeby wrócić do modelu z pliku, odśwież stronę bez zapisywania.');
+  } catch (e) { komunikat('Nie udało się wczytać wcześniejszego zapisu.', true); }
+});
+
+// Po powrocie na kartę sprawdzamy, czy plik nie został w międzyczasie podmieniony.
+let ostatnieSprawdzenie = Date.now();
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden || !odcisk || Date.now() - ostatnieSprawdzenie < 20000) return;
+  ostatnieSprawdzenie = Date.now();
+  const nowy = await pobierzModel();
+  if (!nowy.tresc || skrot(nowy.tresc) === odcisk) return;
+  if (niezapisane) komunikat('Plik modelu na stronie się zmienił. Odśwież stronę, żeby go wczytać. Niezapisane zmiany wtedy przepadną.');
+  else location.reload();
+});
+komunikat(startTekst, startBlad);
+ustawPanel(true);
+widokUkos(false);
+
+let poprzednio = 0;
+renderer.setAnimationLoop(teraz => {
+  const dt = Math.min(0.05, (teraz - poprzednio) / 1000);
+  poprzednio = teraz;
+  if (lot) krokLotu(teraz);
+  else if (pov) idz(dt);
+  else {
+    if (celKamery) {
+      const k = ogr((teraz - celKamery.t) / 600, 0, 1), e = 1 - (1 - k) ** 3;
+      kamera.position.lerpVectors(celKamery.p0, celKamery.poz, e);
+      sterowanie.target.lerpVectors(celKamery.c0, celKamery.cel, e);
+      doRysowania = true;
+      if (k === 1) celKamery = null;
+    }
+    sterowanie.update();
+  }
+  if (doRysowania) { doRysowania = false; renderer.render(scena, kamera); }
+});
+/* koniec */
+
+</script>
+</body>
+</html>
