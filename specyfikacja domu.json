@@ -2,12 +2,12 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "1.5",
-    "data": "2026-12-29",
+    "wersja": "1.6",
+    "data": "2026-12-30",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
-      "rzut parteru v22.png",
-      "rzut piętra v13.png",
+      "rzut parteru v25.png",
+      "rzut piętra v25.png",
       "poddasze z lukarną.png",
       "ustalenia inwestora"
     ],
@@ -480,7 +480,7 @@
         },
         {
           "id": "P-S4",
-          "rodzaj": "między biegami schodów",
+          "rodzaj": "balustrada między biegami schodów",
           "grubosc_z_rzutu": 0.1,
           "zakres": {
             "x": [
@@ -488,10 +488,17 @@
               4.87
             ],
             "y": [
-              5.35,
+              5.5,
               7.65
             ]
-          }
+          },
+          "typ": "balustrada",
+          "wysokosc": 1.0,
+          "status": {
+            "rodzaj": "ustalone_przez_inwestora",
+            "wysokosc": "zalozenie_do_potwierdzenia"
+          },
+          "uwaga": "Zastąpiła mur, na parterze i na piętrze. Schowek pod prawym biegiem trzeba od strony lewego biegu zamknąć lekką ścianką do spodu biegu."
         },
         {
           "id": "P-S5",
@@ -1413,7 +1420,7 @@
           "od_podlogi": false,
           "srodek": {
             "x": 0.225,
-            "y": 7.2
+            "y": 6.9
           },
           "zakres": {
             "x": [
@@ -1421,8 +1428,8 @@
               0.45
             ],
             "y": [
-              6.6,
-              7.8
+              6.3,
+              7.5
             ]
           },
           "z_dol": 4.05,
@@ -1432,7 +1439,7 @@
             "wysokosc": "zalozenie_do_potwierdzenia",
             "parapet": "zalozenie_do_potwierdzenia"
           },
-          "uwaga": "Pod oknem stoi wanna."
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta. Pod oknem stoi wanna."
         },
         {
           "id": "I-O5",
@@ -1446,7 +1453,7 @@
           "od_podlogi": false,
           "srodek": {
             "x": 0.225,
-            "y": 1.8
+            "y": 2.1
           },
           "zakres": {
             "x": [
@@ -1454,8 +1461,8 @@
               0.45
             ],
             "y": [
-              1.2,
-              2.4
+              1.5,
+              2.7
             ]
           },
           "z_dol": 4.05,
@@ -1464,7 +1471,8 @@
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
             "parapet": "zalozenie_do_potwierdzenia"
-          }
+          },
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
         {
           "id": "I-O6",
@@ -1478,7 +1486,7 @@
           "od_podlogi": false,
           "srodek": {
             "x": 11.775,
-            "y": 7.2
+            "y": 6.9
           },
           "zakres": {
             "x": [
@@ -1486,8 +1494,8 @@
               12.0
             ],
             "y": [
-              6.6,
-              7.8
+              6.3,
+              7.5
             ]
           },
           "z_dol": 4.05,
@@ -1496,7 +1504,8 @@
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
             "parapet": "zalozenie_do_potwierdzenia"
-          }
+          },
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
         {
           "id": "I-O7",
@@ -1510,7 +1519,7 @@
           "od_podlogi": false,
           "srodek": {
             "x": 11.775,
-            "y": 1.8
+            "y": 2.1
           },
           "zakres": {
             "x": [
@@ -1518,8 +1527,8 @@
               12.0
             ],
             "y": [
-              1.2,
-              2.4
+              1.5,
+              2.7
             ]
           },
           "z_dol": 4.05,
@@ -1528,7 +1537,8 @@
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
             "parapet": "zalozenie_do_potwierdzenia"
-          }
+          },
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
         {
           "id": "I-O8",
@@ -1564,10 +1574,10 @@
         },
         {
           "id": "I-O9",
-          "typ": "okno",
+          "typ": "okno stałe (FIX), nieotwierane",
           "sciana": "N",
           "pomieszczenie": "schody",
-          "szerokosc": 1.0,
+          "szerokosc": 1.5,
           "wysokosc": 1.5,
           "parapet_nad_podloga": 0.8,
           "nadproze_nad_podloga": 2.3,
@@ -1578,8 +1588,8 @@
           },
           "zakres": {
             "x": [
-              5.5,
-              6.5
+              5.25,
+              6.75
             ],
             "y": [
               8.55,
@@ -1589,8 +1599,8 @@
           "z_dol": 3.95,
           "z_gora": 5.45,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "zalozenie_do_potwierdzenia"
           }
         },
@@ -1979,6 +1989,7 @@
     "Czy 80 cm ścianki kolankowej liczyć od płyty (przyjęte), czy od gotowej podłogi poddasza.",
     "Okna lukarny z nadprożem na 2,00 m nie mieszczą się pod konstrukcją dachu, jeśli 80 cm liczyć od płyty.",
     "Rysunek poddasze z lukarną.png pokazuje jeszcze dach 30°, lukarnę 7° i ściankę 70 cm.",
+    "Podparcie biegów i spocznika bez muru między biegami dobiera konstruktor.",
     "Schody na poddasze są poglądowe: w miejscu o szerokości ok. 1,34 m nie zmieści się spirala z biegiem 0,80 m.",
     "Wysokości okien i drzwi ze statusem założenia.",
     "Okna piętra od podłogi (I-O1, I-O2, I-O3) wymagają zabezpieczenia przed wypadnięciem, np. balustrady.",
