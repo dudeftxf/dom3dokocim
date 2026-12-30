@@ -214,18 +214,18 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 
 <div id="blad" hidden><div><h2>Nie udało się uruchomić widoku 3D</h2><p id="blad-tekst"></p></div></div>
 
-<!-- Model zapasowy (specyfikacja 1.5). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
+<!-- Model zapasowy (specyfikacja 1.6). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
 <script type="application/json" id="dane-domu">
 {
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "1.5",
-    "data": "2026-12-29",
+    "wersja": "1.6",
+    "data": "2026-12-30",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
-      "rzut parteru v22.png",
-      "rzut piętra v13.png",
+      "rzut parteru v25.png",
+      "rzut piętra v25.png",
       "poddasze z lukarną.png",
       "ustalenia inwestora"
     ],
@@ -698,7 +698,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         },
         {
           "id": "P-S4",
-          "rodzaj": "między biegami schodów",
+          "rodzaj": "balustrada między biegami schodów",
           "grubosc_z_rzutu": 0.1,
           "zakres": {
             "x": [
@@ -706,10 +706,17 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               4.87
             ],
             "y": [
-              5.35,
+              5.5,
               7.65
             ]
-          }
+          },
+          "typ": "balustrada",
+          "wysokosc": 1.0,
+          "status": {
+            "rodzaj": "ustalone_przez_inwestora",
+            "wysokosc": "zalozenie_do_potwierdzenia"
+          },
+          "uwaga": "Zastąpiła mur, na parterze i na piętrze. Schowek pod prawym biegiem trzeba od strony lewego biegu zamknąć lekką ścianką do spodu biegu."
         },
         {
           "id": "P-S5",
@@ -1631,7 +1638,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "od_podlogi": false,
           "srodek": {
             "x": 0.225,
-            "y": 7.2
+            "y": 6.9
           },
           "zakres": {
             "x": [
@@ -1639,8 +1646,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               0.45
             ],
             "y": [
-              6.6,
-              7.8
+              6.3,
+              7.5
             ]
           },
           "z_dol": 4.05,
@@ -1650,7 +1657,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             "wysokosc": "zalozenie_do_potwierdzenia",
             "parapet": "zalozenie_do_potwierdzenia"
           },
-          "uwaga": "Pod oknem stoi wanna."
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta. Pod oknem stoi wanna."
         },
         {
           "id": "I-O5",
@@ -1664,7 +1671,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "od_podlogi": false,
           "srodek": {
             "x": 0.225,
-            "y": 1.8
+            "y": 2.1
           },
           "zakres": {
             "x": [
@@ -1672,8 +1679,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               0.45
             ],
             "y": [
-              1.2,
-              2.4
+              1.5,
+              2.7
             ]
           },
           "z_dol": 4.05,
@@ -1682,7 +1689,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
             "parapet": "zalozenie_do_potwierdzenia"
-          }
+          },
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
         {
           "id": "I-O6",
@@ -1696,7 +1704,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "od_podlogi": false,
           "srodek": {
             "x": 11.775,
-            "y": 7.2
+            "y": 6.9
           },
           "zakres": {
             "x": [
@@ -1704,8 +1712,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               12.0
             ],
             "y": [
-              6.6,
-              7.8
+              6.3,
+              7.5
             ]
           },
           "z_dol": 4.05,
@@ -1714,7 +1722,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
             "parapet": "zalozenie_do_potwierdzenia"
-          }
+          },
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
         {
           "id": "I-O7",
@@ -1728,7 +1737,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "od_podlogi": false,
           "srodek": {
             "x": 11.775,
-            "y": 1.8
+            "y": 2.1
           },
           "zakres": {
             "x": [
@@ -1736,8 +1745,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               12.0
             ],
             "y": [
-              1.2,
-              2.4
+              1.5,
+              2.7
             ]
           },
           "z_dol": 4.05,
@@ -1746,7 +1755,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
             "parapet": "zalozenie_do_potwierdzenia"
-          }
+          },
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
         {
           "id": "I-O8",
@@ -1782,10 +1792,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         },
         {
           "id": "I-O9",
-          "typ": "okno",
+          "typ": "okno stałe (FIX), nieotwierane",
           "sciana": "N",
           "pomieszczenie": "schody",
-          "szerokosc": 1.0,
+          "szerokosc": 1.5,
           "wysokosc": 1.5,
           "parapet_nad_podloga": 0.8,
           "nadproze_nad_podloga": 2.3,
@@ -1796,8 +1806,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           },
           "zakres": {
             "x": [
-              5.5,
-              6.5
+              5.25,
+              6.75
             ],
             "y": [
               8.55,
@@ -1807,8 +1817,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "z_dol": 3.95,
           "z_gora": 5.45,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "zalozenie_do_potwierdzenia"
           }
         },
@@ -2197,6 +2207,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
     "Czy 80 cm ścianki kolankowej liczyć od płyty (przyjęte), czy od gotowej podłogi poddasza.",
     "Okna lukarny z nadprożem na 2,00 m nie mieszczą się pod konstrukcją dachu, jeśli 80 cm liczyć od płyty.",
     "Rysunek poddasze z lukarną.png pokazuje jeszcze dach 30°, lukarnę 7° i ściankę 70 cm.",
+    "Podparcie biegów i spocznika bez muru między biegami dobiera konstruktor.",
     "Schody na poddasze są poglądowe: w miejscu o szerokości ok. 1,34 m nie zmieści się spirala z biegiem 0,80 m.",
     "Wysokości okien i drzwi ze statusem założenia.",
     "Okna piętra od podłogi (I-O1, I-O2, I-O3) wymagają zabezpieczenia przed wypadnięciem, np. balustrady.",
@@ -2531,7 +2542,11 @@ function stanZJson(doc, kond) {
     s.schody = { id: 'schody', x: ps.zakres.x, yOd: ps.zakres.y[0], yPodest: dz.zakres.y[1], yKoniec: ps.zakres.y[1], dzielaca: dz.zakres.x,
       stopien: sg.glebokosc_stopnia, n: sg.liczba_wysokosci,
       naPodest: Array.isArray(sg.podzial_biegow) ? sg.podzial_biegow[0] : Math.ceil(sg.liczba_wysokosci / 2), hs: sg.wysokosc_calkowita / sg.liczba_wysokosci,
+      balustrada: /balustrad/.test(tekst(dz.typ) + tekst(dz.rodzaj)) ? (Number.isFinite(dz.wysokosc) ? dz.wysokosc : 1) : 0,
       kolor: kolorLub(sg.kolor, KOLORY.schody) };
+    // Balustrada zamiast muru: z samej ściany zostaje lekka ścianka do spodu górnego biegu, bo zamyka schowek.
+    const sb = s.schody.balustrada && s.sciany.find(w => w.id === dz.id);
+    if (sb) Object.assign(sb, { nazwa: 'Ścianka pod górnym biegiem', rodzaj: 'lekka, sięga tylko do spodu biegu', podBiegiem: true });
   }
 
   // Meble
@@ -2544,6 +2559,9 @@ function stanZJson(doc, kond) {
   } else {
     K.meble.forEach(([id, typ, nazwa, pom, x, y, w, d, h, spod, obrot, kolor]) =>
       s.meble.push({ id, typ, nazwa, pom, x, y, w, d, h, spod, obrot, kolor, zJson: null }));
+    // Toaletka i pufa stoją na osi wschodniego okna sypialni, więc idą za nim.
+    const okno = s.otwory.find(o => o.id === 'I-O7');
+    if (okno) s.meble.filter(m => m.id === 'MI-toaletka' || m.id === 'MI-pufa').forEach(m => { m.y = zaokr(m.y + ogr(okno.cy - 1.8, -0.7, 1)); });
     // Kominy, piony, zsyp i spirala mają współrzędne w JSON.
     const ins = doc.instalacje || {};
     const gdzie = (x, y) => { const r = s.pomieszczenia.find(q => x > q.x[0] && x < q.x[1] && y > q.y[0] && y < q.y[1]); return r ? r.nazwa : K.hol; };
@@ -2566,6 +2584,7 @@ function stanZJson(doc, kond) {
     if (sp && naPietrze) s.meble.push({ id: 'MI-spirala', typ: 'spirala', nazwa: 'Schody spiralne na poddasze (poglądowe)', pom: 'hol', x: sp.srodek.x, y: sp.srodek.y,
       w: sp.srednica, d: sp.srednica, h: H, spod: 0, obrot: 0, kolor: '#b98f62', zJson: 'schody.na_poddasze' });
   }
+  if (s.schody && s.schody.balustrada) s.meble = s.meble.filter(m => m.id !== 'MI-bal-m');   // jej miejsce zajmuje balustrada wzdłuż biegów
   s.meble.forEach(m => { m.h = Math.min(m.h, H); m.spod = zaokr(ogr(m.spod, 0, H - m.h)); });   // nic nie przebija sufitu po obniżeniu kondygnacji
   return s;
 }
@@ -2893,6 +2912,7 @@ function bokiLukarny(sc, rodzic) {
 }
 function budujSciane(sc) {
   if (zewn && !sc.strona) return;
+  if (sc.podBiegiem) { budujScianke(sc); return; }
   const poddasze = stan.kond === 'poddasze';
   if (poddasze && (sc.strona === 'W' || sc.strona === 'E')) { budujSzczyt(sc); return; }
   // Ściana zewnętrzna dostaje od zewnątrz ocieplenie; ściany N i S zamykają nim także naroża.
@@ -3372,6 +3392,51 @@ function budujPodloge() {
 }
 function budujPomieszczenie(r) { podmien(r.id, gPodlogi, plat(r.x, r.y, 0.004, podlogaMat(r.kolor, r.wzor))); }
 
+// Zarys ścianki pod górnym biegiem w płaszczyźnie (y, wysokość od podłogi parteru)
+function zarysScianki(s, y0) {
+  const p = [[y0, 0], [s.yPodest, 0]];
+  for (let i = s.naPodest + 1; i < s.n; i++) {
+    const a = s.yPodest - (i - s.naPodest) * s.stopien, b = a + s.stopien, h = i * s.hs - 0.32;
+    if (b > y0 + 0.001) p.push([b, h], [Math.max(a, y0), h]);
+  }
+  const yk = s.yPodest - (s.n - 1 - s.naPodest) * s.stopien;
+  if (yk > y0 + 0.001) p.push([yk, stany.parter.H], [y0, stany.parter.H]);
+  return p;
+}
+function bryleScianki(s, y0, kolor, op = {}) {
+  const x = (s.dzielaca[0] + s.dzielaca[1]) / 2;
+  return brylaZGrup([wytnij(zarysScianki(s, y0), [], x - 0.03, x + 0.03)], [mat(kolor, op)]);
+}
+function budujScianke(sc) {
+  const m = bryleScianki(stan.schody, sc.y[0], sc.kolor, opcjeSciany());
+  m.add(krawedzie(m.geometry, () => true));
+  podmien(sc.id, gSciany, m);
+}
+// Balustrada między biegami: przy dolnym biegu od podłogi do spocznika, przy górnym od spocznika do podłogi piętra
+function balustradySchodow(g, s) {
+  const drewno = mat('#8a5a38'), czarny = mat('#26282a', { roughness: 0.35 }), hb = s.balustrada, k = s.naPodest, gl = s.stopien, hs = s.hs;
+  const slupek = (x, y, dol, gora, t = 0.018) => pudelko(g, t, gora - dol, t, x, dol, -y, t > 0.03 ? drewno : czarny);
+  const porecz = (x, [ya, za], [yb, zb]) => {
+    const p = pudelko(g, 0.05, 0.05, Math.hypot(yb - ya, zb - za) + 0.03, x, 0, 0, drewno);
+    p.position.set(x, (za + zb) / 2 - 0.025, -(ya + yb) / 2);
+    p.rotation.x = Math.atan2(zb - za, yb - ya);
+  };
+  const xl = s.dzielaca[0] - 0.035, xp = s.dzielaca[1] + 0.035;
+  // Nosek stopnia i leży na wysokości i * hs; poręcz biegnie o hb wyżej.
+  const yl = i => s.yPodest - (k - i) * gl, yp = i => s.yPodest - (i - k - 1) * gl;
+  porecz(xl, [yl(1), hs + hb], [s.yPodest, k * hs + hb]);
+  porecz(xp, [s.yPodest, (k + 1) * hs + hb], [yp(s.n), s.n * hs + hb]);
+  for (let i = 1; i < k; i++) [0.25, 0.75].forEach(q => slupek(xl, yl(i) + q * gl, i * hs, (i + q) * hs + hb - 0.03));
+  for (let i = k + 1; i < s.n; i++) [0.25, 0.75].forEach(q => slupek(xp, yp(i) - q * gl, i * hs, (i + q) * hs + hb - 0.03));
+  slupek(xl, yl(1) + 0.03, 0, hs + hb + 0.03, 0.06);
+  slupek(xl, s.yPodest + 0.03, k * hs, (k + 1) * hs + hb + 0.03, 0.06);
+  slupek(xp, s.yPodest + 0.03, k * hs, (k + 1) * hs + hb + 0.03, 0.06);
+  pudelko(g, xp - xl, 0.05, 0.05, (xl + xp) / 2, (k + 1) * hs + hb - 0.05, -(s.yPodest + 0.03), drewno);
+  // Na górze poręcz dochodzi do balustrady nad dolnym biegiem.
+  slupek(xp, yp(s.n) - 0.02, s.n * hs - strop(), s.n * hs + hb + 0.03, 0.06);
+  if (xp - s.dzielaca[0] > 0.02) pudelko(g, xp - s.dzielaca[0], 0.05, 0.05, (xp + s.dzielaca[0]) / 2, s.n * hs + hb - 0.05, -(yp(s.n) - 0.02), drewno);
+}
+
 function budujSchody() {
   const s = stan.schody;
   if (!s) return;
@@ -3386,6 +3451,7 @@ function budujSchody() {
   for (let i = 1; i < naPodest; i++) stopien(lewy, s.yPodest - (naPodest - i) * gl, s.yPodest - (naPodest - i - 1) * gl, i * hs, 0.32);
   stopien([s.x[0], s.x[1]], s.yPodest, s.yKoniec, naPodest * hs, 0.2);
   for (let i = naPodest + 1; i < s.n; i++) stopien(prawy, s.yPodest - (i - naPodest) * gl, s.yPodest - (i - naPodest - 1) * gl, i * hs, 0.32);
+  if (s.balustrada) balustradySchodow(g, s);
   if (aktywny === 'parter') { podmien('schody', gInne, g); return; }
   g.position.y = -stan.poziom;   // schody zaczynają się na parterze
   // Obudowa klatki na parterze, widoczna tylko od środka
@@ -3394,8 +3460,10 @@ function budujSchody() {
   sz.position.set((s.x[0] + KLATKA.x[1]) / 2, hd / 2, -(y0 + s.yKoniec) / 2);
   sz.receiveShadow = true;
   g.add(sz);
-  // Ścianka między biegami, od podłogi parteru do podłogi piętra
-  pudelko(g, s.dzielaca[1] - s.dzielaca[0], stan.poziom - 0.002, s.yPodest - KLATKA.y[0], (s.dzielaca[0] + s.dzielaca[1]) / 2, 0, -(s.yPodest + KLATKA.y[0]) / 2, mat('#ebe5da'));
+  // Między biegami: ścianka do spodu górnego biegu albo, w starszych plikach, mur do podłogi piętra
+  const mur = stany.parter.sciany.find(w => w.podBiegiem);
+  if (s.balustrada) g.add(bryleScianki(s, mur ? mur.y[0] : KLATKA.y[0], mur ? mur.kolor : '#ebe5da'));
+  else pudelko(g, s.dzielaca[1] - s.dzielaca[0], stan.poziom - 0.002, s.yPodest - KLATKA.y[0], (s.dzielaca[0] + s.dzielaca[1]) / 2, 0, -(s.yPodest + KLATKA.y[0]) / 2, mat('#ebe5da'));
   podmien('schody', gInne, g);
 }
 
@@ -3720,7 +3788,8 @@ function zatwierdz() {
 function cofnij() {
   zatwierdz();
   if (!historia.length) return;
-  const [gdzie, bylo] = historia.pop();
+  const [gdzie, bylo, dokument] = historia.pop();
+  if (dokument) zrodlo = dokument;
   stany = JSON.parse(bylo);
   if (zewn) ustawAktywny(gdzie); else if (gdzie !== aktywny) przelaczPoziom(gdzie);   // pokazujemy to piętro, którego dotyczyła zmiana
   stan = stany[aktywny];
@@ -3801,7 +3870,7 @@ function pokazWlasciwosci() {
 
   if (z.rodzaj === 'sciana') {
     const [a, b] = wzdluz(e);
-    naglowek(e.nazwa + (zewn ? ', ' + KONDYGNACJE[aktywny].tytul.toLowerCase() : ''), `${e.rodzaj}. Długość ${m2(b - a)} m, grubość ${m2(e.grubosc)} m${e.strona && stan.oc ? ' + ' + m2(stan.oc) + ' m ocieplenia' : ''}, wysokość ${stan.dach && 'WE'.includes(e.strona) ? 'do ' : ''}${m2(zaokr(stan.dach ? wysSciany(e) : stan.H, 2))} m.`);
+    naglowek(e.nazwa + (zewn ? ', ' + KONDYGNACJE[aktywny].tytul.toLowerCase() : ''), `${e.rodzaj}. Długość ${m2(b - a)} m, grubość ${m2(e.podBiegiem ? 0.06 : e.grubosc)} m${e.strona && stan.oc ? ' + ' + m2(stan.oc) + ' m ocieplenia' : ''}, ${e.podBiegiem ? 'wysokość do spodu biegu' : `wysokość ${stan.dach && 'WE'.includes(e.strona) ? 'do ' : ''}${m2(zaokr(stan.dach ? wysSciany(e) : stan.H, 2))} m`}.`);
     const maluj = () => { budujSciane(e); rysujObrys(); odswiez(); };
     if (e.strona) poleKoloru('Kolor elewacji', () => e.kolorZew, v => { e.kolorZew = v; maluj(); });
     if (!zewn) poleKoloru(e.strona ? 'Kolor od środka' : 'Kolor ściany', () => e.kolor, v => { e.kolor = v; maluj(); });
@@ -4613,7 +4682,8 @@ $('reset').addEventListener('click', () => {
   // Tylko to, co jest pokazane: jedna kondygnacja albo cały dom, z możliwością cofnięcia
   zatwierdz();
   migawka();
-  const wzor = oryginal();
+  const wzor = oryginal(), poprzedni = zrodlo, ile = historia.length;
+  zrodlo = JSON.parse(JSON.stringify(zrodlo));
   pokazane().forEach(k => {
     const kolorSchodow = !zewn && stany[k].schody && stany[k].schody.kolor;
     if (wzor.kondygnacje[k]) zrodlo.kondygnacje[k] = wzor.kondygnacje[k]; else delete zrodlo.kondygnacje[k];
@@ -4625,6 +4695,7 @@ $('reset').addEventListener('click', () => {
   });
   stan = stany[aktywny];
   zatwierdz();
+  if (historia.length > ile) historia[historia.length - 1].push(poprzedni);
   budujWszystko();
   wypelnijListe();
   zaznacz(null);
