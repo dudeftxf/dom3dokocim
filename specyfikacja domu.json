@@ -2,11 +2,11 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "1.9",
+    "wersja": "2.0",
     "data": "2027-01-01",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
-      "rzut parteru v28.png",
+      "rzut parteru v29.png",
       "rzut piętra v26.png",
       "poddasze z lukarną.png",
       "ustalenia inwestora"
@@ -127,13 +127,15 @@
       },
       "stanowiska": {
         "liczba": 2,
-        "ustawienie": "obok siebie, wjazd od północy, przodem do domu",
+        "ustawienie": "obok siebie, równolegle do ściany północnej",
+        "wjazd_od": "W",
         "szerokosc_zadaszenia": 7.2,
         "glebokosc_od_ocieplenia": 5.9,
         "powierzchnia_czesci_polnocnej_m2": 42.5,
         "status": {
           "liczba": "ustalone_przez_inwestora",
-          "pozostale": "zalozenie_do_potwierdzenia"
+          "pozostale": "zalozenie_do_potwierdzenia",
+          "wjazd_od": "ustalone_przez_inwestora"
         }
       }
     }
@@ -668,7 +670,8 @@
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
-          }
+          },
+          "kolor_ramy": "#754829"
         },
         {
           "id": "P-O2",
@@ -700,7 +703,8 @@
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
-          }
+          },
+          "kolor_ramy": "#754829"
         },
         {
           "id": "P-O3",
@@ -733,7 +737,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Oś pod oknem piętra (od 2027-01-01)."
+          "uwaga": "Oś pod oknem piętra (od 2027-01-01).",
+          "kolor_ramy": "#754829"
         },
         {
           "id": "P-O5",
@@ -766,7 +771,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Parapet jak dla okna północnego, bo pod oknem jest blat. Oś pod oknem piętra (od 2027-01-01)."
+          "uwaga": "Parapet jak dla okna północnego, bo pod oknem jest blat. Oś pod oknem piętra (od 2027-01-01).",
+          "kolor_ramy": "#754829"
         },
         {
           "id": "P-O6",
@@ -799,7 +805,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Od podłogi, potwierdzone 2026-12-29. Oś pod oknem piętra (od 2027-01-01)."
+          "uwaga": "Od podłogi, potwierdzone 2026-12-29. Oś pod oknem piętra (od 2027-01-01).",
+          "kolor_ramy": "#754829"
         },
         {
           "id": "P-O7",
@@ -831,7 +838,8 @@
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
-          }
+          },
+          "kolor_ramy": "#754829"
         }
       ],
       "przejscia": [
@@ -892,7 +900,8 @@
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
-          }
+          },
+          "kolor_ramy": "#754829"
         },
         {
           "id": "P-F2",
@@ -922,7 +931,8 @@
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
-          }
+          },
+          "kolor_ramy": "#754829"
         },
         {
           "id": "P-F3",
@@ -952,7 +962,8 @@
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "zalozenie_do_potwierdzenia",
             "parapet": "zalozenie_do_potwierdzenia"
-          }
+          },
+          "kolor_ramy": "#754829"
         }
       ],
       "drzwi": [
@@ -993,7 +1004,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "kierunek_otwierania": "ustalone_przez_inwestora"
           },
-          "uwaga": "Skrzydło ok. 0,95 m; otwiera się na zewnątrz, jak dotąd. Po bokach dwa stałe doświetla. Otwór do 2,40 m: drzwi tej wysokości albo niższe z naświetlem."
+          "uwaga": "Skrzydło ok. 0,95 m; otwiera się na zewnątrz, jak dotąd. Po bokach dwa stałe doświetla. Otwór do 2,40 m: drzwi tej wysokości albo niższe z naświetlem.",
+          "kolor_ramy": "#754829"
         },
         {
           "id": "P-D2",
@@ -1187,7 +1199,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "kierunek_otwierania": "bez_zmian_wg_rzutu"
           },
-          "uwaga": "Otwór do 2,40 m: drzwi tej wysokości albo niższe z naświetlem."
+          "uwaga": "Otwór do 2,40 m: drzwi tej wysokości albo niższe z naświetlem.",
+          "kolor_ramy": "#754829"
         }
       ]
     },
@@ -1404,7 +1417,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Przed oknem stoi biurko."
+          "uwaga": "Przed oknem stoi biurko.",
+          "kolor_ramy": "#754829"
         },
         {
           "id": "I-O2",
@@ -1437,7 +1451,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Otwór kończy się ok. 2 cm od ścianki działowej I-S8 przy sypialni; przed oknem stoi biurko."
+          "uwaga": "Otwór kończy się ok. 2 cm od ścianki działowej I-S8 przy sypialni; przed oknem stoi biurko.",
+          "kolor_ramy": "#754829"
         },
         {
           "id": "I-O3",
@@ -1469,7 +1484,8 @@
             "szerokosc_i_polozenie": "ustalone_przez_inwestora",
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
-          }
+          },
+          "kolor_ramy": "#754829"
         },
         {
           "id": "I-O4",
@@ -1502,7 +1518,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta. Pod oknem stoi wanna."
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta. Pod oknem stoi wanna.",
+          "kolor_ramy": "#754829"
         },
         {
           "id": "I-O5",
@@ -1535,7 +1552,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta.",
+          "kolor_ramy": "#754829"
         },
         {
           "id": "I-O6",
@@ -1568,7 +1586,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta.",
+          "kolor_ramy": "#754829"
         },
         {
           "id": "I-O7",
@@ -1601,7 +1620,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
+          "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta.",
+          "kolor_ramy": "#754829"
         },
         {
           "id": "I-O8",
@@ -1633,7 +1653,8 @@
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
-          }
+          },
+          "kolor_ramy": "#754829"
         },
         {
           "id": "I-O9",
@@ -1666,7 +1687,8 @@
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Od 2027-01-01 takie samo jak I-O8 i I-O10, zamiast stałego 1,5 x 1,5 m."
+          "uwaga": "Od 2027-01-01 takie samo jak I-O8 i I-O10, zamiast stałego 1,5 x 1,5 m.",
+          "kolor_ramy": "#754829"
         },
         {
           "id": "I-O10",
@@ -1698,7 +1720,8 @@
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
-          }
+          },
+          "kolor_ramy": "#754829"
         }
       ],
       "drzwi": [
@@ -1976,7 +1999,8 @@
           "status": {
             "szerokosc_i_wysokosc": "ustalone_przez_inwestora",
             "polozenie": "zmierzone_z_rzutu"
-          }
+          },
+          "kolor_ramy": "#754829"
         },
         {
           "id": "A-O2",
@@ -2003,7 +2027,8 @@
           "status": {
             "szerokosc_i_wysokosc": "ustalone_przez_inwestora",
             "polozenie": "zmierzone_z_rzutu"
-          }
+          },
+          "kolor_ramy": "#754829"
         },
         {
           "id": "A-O3",
@@ -2030,7 +2055,8 @@
           "status": {
             "szerokosc_i_wysokosc": "ustalone_przez_inwestora",
             "polozenie": "zmierzone_z_rzutu"
-          }
+          },
+          "kolor_ramy": "#754829"
         }
       ]
     }
@@ -2063,6 +2089,7 @@
     "Materiały i warstwy ścian, stropy, podciągi i nadproża dobiera konstruktor.",
     "Okna lukarny (parapet 0,60, nadproże 1,70 m) mieszczą się pod konstrukcją; sprawdzić po dobraniu ocieplenia dachu. Przy niskim parapecie potrzebne zabezpieczenie przed wypadnięciem.",
     "Wiata i daszek: kąty (wiata ok. 4,5°, daszek nad wejściem 25° jak dach domu), wysokości, słupy, pokrycie i mocowanie pasa nad wejściem dobiera konstruktor.",
-    "Wiata na 2 samochody: głębokość 5,9 m od elewacji i 4 słupy to założenie. Sprawdzić odległości od granic i formalności dla tej powierzchni."
+    "Wiata na 2 samochody: głębokość 5,9 m od elewacji i 4 słupy to założenie. Sprawdzić odległości od granic i formalności dla tej powierzchni.",
+    "Wjazd pod wiatę prosto z drogi wzdłuż zachodniej granicy: prawo do korzystania z tej drogi i zgoda na zjazd. Od wiaty do granicy jest ok. 3 m, więc skręt na działce jest za ciasny."
   ]
 }
