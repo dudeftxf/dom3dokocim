@@ -159,6 +159,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           <button class="przycisk" type="button" data-elewacja="-1,0">Zachód</button>
           <button class="przycisk" type="button" data-elewacja="1,0">Wschód</button>
         </div>
+        <button class="przycisk" type="button" id="w-detale" aria-pressed="true" style="width:100%;margin-top:8px">Kamień, balkony, kinkiety i zieleń</button>
       </div>
       <div id="s-dach" hidden>
         <h3 id="h-dach">Dach</h3>
@@ -220,12 +221,12 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "1.6",
-    "data": "2026-12-30",
+    "wersja": "1.7",
+    "data": "2027-01-01",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
-      "rzut parteru v25.png",
-      "rzut piętra v25.png",
+      "rzut parteru v26.png",
+      "rzut piętra v26.png",
       "poddasze z lukarną.png",
       "ustalenia inwestora"
     ],
@@ -292,6 +293,50 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           9.0
         ],
         "wysuniecie_przed_ocieplenie": 1.0
+      },
+      "spadek": {
+        "kierunek": "od ścian domu na zewnątrz: daszek nad wejściem opada na zachód, wiata na północ",
+        "naroze": {
+          "typ": "połacie łączą się ukośną krawędzią (grzbiet, 45° w rzucie)",
+          "od": {
+            "x": -1.2,
+            "y": 12.1
+          },
+          "do": {
+            "x": 1.7,
+            "y": 9.2
+          }
+        },
+        "kat_stopnie": 10,
+        "spod_przy_okapie_nad_podloga_parteru": 2.42,
+        "spod_przy_scianie_zachodniej": 2.6,
+        "spod_przy_scianie_polnocnej": 2.93,
+        "grubosc": 0.2,
+        "slupy": {
+          "przekroj": [
+            0.16,
+            0.16
+          ],
+          "srodki": [
+            {
+              "x": -1.05,
+              "y": 11.95
+            },
+            {
+              "x": 2.4,
+              "y": 11.95
+            },
+            {
+              "x": 5.85,
+              "y": 11.95
+            }
+          ]
+        },
+        "rynny": "na obu okapach, także przed wejściem",
+        "status": {
+          "kierunek": "ustalone_przez_inwestora",
+          "pozostale": "zalozenie_do_potwierdzenia"
+        }
       }
     }
   },
@@ -864,14 +909,14 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "typ": "okno",
           "sciana": "W",
           "pomieszczenie": "wiatrołap",
-          "szerokosc": 1.2,
-          "wysokosc": 1.3,
+          "szerokosc": 0.9,
+          "wysokosc": 1.5,
           "parapet_nad_podloga": 0.9,
-          "nadproze_nad_podloga": 2.2,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": false,
           "srodek": {
             "x": 0.225,
-            "y": 7.2
+            "y": 6.9
           },
           "zakres": {
             "x": [
@@ -879,17 +924,18 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               0.45
             ],
             "y": [
-              6.6,
-              7.8
+              6.45,
+              7.35
             ]
           },
           "z_dol": 0.9,
-          "z_gora": 2.2,
+          "z_gora": 2.4,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
-          }
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Oś pod oknem piętra (od 2027-01-01)."
         },
         {
           "id": "P-O5",
@@ -897,13 +943,13 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "E",
           "pomieszczenie": "kuchnia",
           "szerokosc": 1.2,
-          "wysokosc": 1.05,
+          "wysokosc": 1.25,
           "parapet_nad_podloga": 1.15,
-          "nadproze_nad_podloga": 2.2,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": false,
           "srodek": {
             "x": 11.775,
-            "y": 7.2
+            "y": 6.9
           },
           "zakres": {
             "x": [
@@ -911,18 +957,18 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               12.0
             ],
             "y": [
-              6.6,
-              7.8
+              6.3,
+              7.5
             ]
           },
           "z_dol": 1.15,
-          "z_gora": 2.2,
+          "z_gora": 2.4,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Parapet i wysokość przyjęte jak dla okna północnego, bo pod oknem jest blat."
+          "uwaga": "Parapet jak dla okna północnego, bo pod oknem jest blat. Oś pod oknem piętra (od 2027-01-01)."
         },
         {
           "id": "P-O6",
@@ -936,7 +982,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "od_podlogi": true,
           "srodek": {
             "x": 11.775,
-            "y": 1.8
+            "y": 2.1
           },
           "zakres": {
             "x": [
@@ -944,18 +990,18 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               12.0
             ],
             "y": [
-              1.05,
-              2.55
+              1.35,
+              2.85
             ]
           },
           "z_dol": 0.0,
           "z_gora": 2.4,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Od podłogi, potwierdzone 2026-12-29."
+          "uwaga": "Od podłogi, potwierdzone 2026-12-29. Oś pod oknem piętra (od 2027-01-01)."
         },
         {
           "id": "P-O7",
@@ -963,9 +1009,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "N",
           "pomieszczenie": "kuchnia",
           "szerokosc": 2.0,
-          "wysokosc": 1.05,
+          "wysokosc": 1.25,
           "parapet_nad_podloga": 1.15,
-          "nadproze_nad_podloga": 2.2,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": false,
           "srodek": {
             "x": 10.0,
@@ -982,11 +1028,11 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "z_dol": 1.15,
-          "z_gora": 2.2,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "opis_na_rzucie",
-            "parapet": "opis_na_rzucie"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           }
         }
       ],
@@ -1026,7 +1072,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "W",
           "pomieszczenie": "wiatrołap, na północ od drzwi wejściowych",
           "szerokosc": 0.35,
-          "wysokosc": 2.15,
+          "wysokosc": 2.4,
           "parapet_nad_podloga": 0,
           "srodek": {
             "x": 0.22,
@@ -1043,11 +1089,11 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.15,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           }
         },
         {
@@ -1056,7 +1102,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "W",
           "pomieszczenie": "wiatrołap, na południe od drzwi wejściowych",
           "szerokosc": 0.35,
-          "wysokosc": 2.15,
+          "wysokosc": 2.4,
           "parapet_nad_podloga": 0,
           "srodek": {
             "x": 0.22,
@@ -1073,11 +1119,11 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.15,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           }
         },
         {
@@ -1119,7 +1165,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "do": "wiatrołap",
           "biegnie_w_osi": "y",
           "szerokosc_otworu_w_murze": 1.04,
-          "wysokosc_otworu": 2.15,
+          "wysokosc_otworu": 2.4,
           "srodek": {
             "x": 0.225,
             "y": 5.225
@@ -1135,7 +1181,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.15,
+          "z_gora": 2.4,
           "zawiasy": {
             "strona": "S",
             "x": 0.0,
@@ -1146,10 +1192,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "zmienione_2026_12_29": true,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "wysokosc": "ustalone_przez_inwestora",
             "kierunek_otwierania": "ustalone_przez_inwestora"
           },
-          "uwaga": "Skrzydło ok. 0,95 m; otwiera się na zewnątrz, jak dotąd. Po bokach dwa stałe doświetla."
+          "uwaga": "Skrzydło ok. 0,95 m; otwiera się na zewnątrz, jak dotąd. Po bokach dwa stałe doświetla. Otwór do 2,40 m: drzwi tej wysokości albo niższe z naświetlem."
         },
         {
           "id": "P-D2",
@@ -1313,7 +1359,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "do": "ogród (południe)",
           "biegnie_w_osi": "x",
           "szerokosc_otworu_w_murze": 0.91,
-          "wysokosc_otworu": 2.15,
+          "wysokosc_otworu": 2.4,
           "srodek": {
             "x": 2.0,
             "y": 0.225
@@ -1329,7 +1375,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.15,
+          "z_gora": 2.4,
           "zawiasy": {
             "strona": "W",
             "x": 1.55,
@@ -1340,9 +1386,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "zmienione_2026_12_29": false,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "wysokosc": "ustalone_przez_inwestora",
             "kierunek_otwierania": "bez_zmian_wg_rzutu"
-          }
+          },
+          "uwaga": "Otwór do 2,40 m: drzwi tej wysokości albo niższe z naświetlem."
         }
       ]
     },
@@ -1533,10 +1580,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "typ": "okno",
           "sciana": "S",
           "pomieszczenie": "gabinet",
-          "szerokosc": 1.5,
-          "wysokosc": 2.3,
+          "szerokosc": 1.4,
+          "wysokosc": 2.35,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.3,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": true,
           "srodek": {
             "x": 2.0,
@@ -1544,8 +1591,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           },
           "zakres": {
             "x": [
-              1.25,
-              2.75
+              1.3,
+              2.7
             ],
             "y": [
               0.0,
@@ -1553,10 +1600,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "z_dol": 3.15,
-          "z_gora": 5.45,
+          "z_gora": 5.5,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Przed oknem stoi biurko."
@@ -1566,10 +1613,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "typ": "okno",
           "sciana": "S",
           "pomieszczenie": "pokój 2",
-          "szerokosc": 1.5,
-          "wysokosc": 2.3,
+          "szerokosc": 1.4,
+          "wysokosc": 2.35,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.3,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": true,
           "srodek": {
             "x": 6.0,
@@ -1577,8 +1624,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           },
           "zakres": {
             "x": [
-              5.25,
-              6.75
+              5.3,
+              6.7
             ],
             "y": [
               0.0,
@@ -1586,23 +1633,23 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "z_dol": 3.15,
-          "z_gora": 5.45,
+          "z_gora": 5.5,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Otwór zachodzi ok. 3 cm na ściankę działową przy sypialni; przed oknem stoi biurko."
+          "uwaga": "Otwór kończy się ok. 2 cm od ścianki działowej I-S8 przy sypialni; przed oknem stoi biurko."
         },
         {
           "id": "I-O3",
           "typ": "okno",
           "sciana": "S",
           "pomieszczenie": "sypialnia główna",
-          "szerokosc": 1.5,
-          "wysokosc": 2.3,
+          "szerokosc": 1.4,
+          "wysokosc": 2.35,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.3,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": true,
           "srodek": {
             "x": 10.0,
@@ -1610,8 +1657,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           },
           "zakres": {
             "x": [
-              9.25,
-              10.75
+              9.3,
+              10.7
             ],
             "y": [
               0.0,
@@ -1619,10 +1666,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "z_dol": 3.15,
-          "z_gora": 5.45,
+          "z_gora": 5.5,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           }
         },
@@ -1632,9 +1679,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "W",
           "pomieszczenie": "łazienka",
           "szerokosc": 1.2,
-          "wysokosc": 1.4,
-          "parapet_nad_podloga": 0.9,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 0.225,
@@ -1650,12 +1697,12 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               7.5
             ]
           },
-          "z_dol": 4.05,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta. Pod oknem stoi wanna."
         },
@@ -1665,9 +1712,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "W",
           "pomieszczenie": "gabinet",
           "szerokosc": 1.2,
-          "wysokosc": 1.4,
-          "parapet_nad_podloga": 0.9,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 0.225,
@@ -1683,12 +1730,12 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               2.7
             ]
           },
-          "z_dol": 4.05,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
@@ -1698,9 +1745,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "E",
           "pomieszczenie": "pokój 1",
           "szerokosc": 1.2,
-          "wysokosc": 1.4,
-          "parapet_nad_podloga": 0.9,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 11.775,
@@ -1716,12 +1763,12 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               7.5
             ]
           },
-          "z_dol": 4.05,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
@@ -1731,9 +1778,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "E",
           "pomieszczenie": "sypialnia główna",
           "szerokosc": 1.2,
-          "wysokosc": 1.4,
-          "parapet_nad_podloga": 0.9,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 11.775,
@@ -1749,12 +1796,12 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               2.7
             ]
           },
-          "z_dol": 4.05,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
@@ -1764,9 +1811,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "N",
           "pomieszczenie": "łazienka",
           "szerokosc": 1.2,
-          "wysokosc": 1.2,
-          "parapet_nad_podloga": 1.1,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 2.0,
@@ -1782,23 +1829,23 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               9.0
             ]
           },
-          "z_dol": 4.25,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           }
         },
         {
           "id": "I-O9",
-          "typ": "okno stałe (FIX), nieotwierane",
+          "typ": "okno",
           "sciana": "N",
           "pomieszczenie": "schody",
-          "szerokosc": 1.5,
+          "szerokosc": 1.2,
           "wysokosc": 1.5,
-          "parapet_nad_podloga": 0.8,
-          "nadproze_nad_podloga": 2.3,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 6.0,
@@ -1806,21 +1853,22 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           },
           "zakres": {
             "x": [
-              5.25,
-              6.75
+              5.4,
+              6.6
             ],
             "y": [
               8.55,
               9.0
             ]
           },
-          "z_dol": 3.95,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "ustalone_przez_inwestora",
             "wysokosc": "ustalone_przez_inwestora",
-            "parapet": "zalozenie_do_potwierdzenia"
-          }
+            "parapet": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Od 2027-01-01 takie samo jak I-O8 i I-O10, zamiast stałego 1,5 x 1,5 m."
         },
         {
           "id": "I-O10",
@@ -1828,9 +1876,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "sciana": "N",
           "pomieszczenie": "pokój 1",
           "szerokosc": 1.2,
-          "wysokosc": 1.2,
-          "parapet_nad_podloga": 1.1,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 10.0,
@@ -1846,12 +1894,12 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               9.0
             ]
           },
-          "z_dol": 4.25,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           }
         }
       ],
@@ -2110,9 +2158,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "typ": "okno lukarny",
           "sciana": "S (lukarna)",
           "szerokosc": 1.4,
-          "wysokosc": 1.3,
-          "parapet_nad_podloga": 0.7,
-          "nadproze_nad_podloga": 2.0,
+          "wysokosc": 1.1,
+          "parapet_nad_podloga": 0.6,
+          "nadproze_nad_podloga": 1.7,
           "srodek": {
             "x": 4.0,
             "y": 0.225
@@ -2128,7 +2176,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "status": {
-            "szerokosc_i_wysokosc": "opis_na_rzucie",
+            "szerokosc_i_wysokosc": "ustalone_przez_inwestora",
             "polozenie": "zmierzone_z_rzutu"
           }
         },
@@ -2137,9 +2185,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "typ": "okno lukarny",
           "sciana": "S (lukarna)",
           "szerokosc": 1.4,
-          "wysokosc": 1.3,
-          "parapet_nad_podloga": 0.7,
-          "nadproze_nad_podloga": 2.0,
+          "wysokosc": 1.1,
+          "parapet_nad_podloga": 0.6,
+          "nadproze_nad_podloga": 1.7,
           "srodek": {
             "x": 6.0,
             "y": 0.225
@@ -2155,7 +2203,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "status": {
-            "szerokosc_i_wysokosc": "opis_na_rzucie",
+            "szerokosc_i_wysokosc": "ustalone_przez_inwestora",
             "polozenie": "zmierzone_z_rzutu"
           }
         },
@@ -2164,9 +2212,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "typ": "okno lukarny",
           "sciana": "S (lukarna)",
           "szerokosc": 1.4,
-          "wysokosc": 1.3,
-          "parapet_nad_podloga": 0.7,
-          "nadproze_nad_podloga": 2.0,
+          "wysokosc": 1.1,
+          "parapet_nad_podloga": 0.6,
+          "nadproze_nad_podloga": 1.7,
           "srodek": {
             "x": 8.0,
             "y": 0.225
@@ -2182,7 +2230,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             ]
           },
           "status": {
-            "szerokosc_i_wysokosc": "opis_na_rzucie",
+            "szerokosc_i_wysokosc": "ustalone_przez_inwestora",
             "polozenie": "zmierzone_z_rzutu"
           }
         }
@@ -2205,17 +2253,18 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
   },
   "do_potwierdzenia": [
     "Czy 80 cm ścianki kolankowej liczyć od płyty (przyjęte), czy od gotowej podłogi poddasza.",
-    "Okna lukarny z nadprożem na 2,00 m nie mieszczą się pod konstrukcją dachu, jeśli 80 cm liczyć od płyty.",
     "Rysunek poddasze z lukarną.png pokazuje jeszcze dach 30°, lukarnę 7° i ściankę 70 cm.",
     "Podparcie biegów i spocznika bez muru między biegami dobiera konstruktor.",
     "Schody na poddasze są poglądowe: w miejscu o szerokości ok. 1,34 m nie zmieści się spirala z biegiem 0,80 m.",
-    "Wysokości okien i drzwi ze statusem założenia.",
+    "Wysokości drzwi wewnętrznych ze statusem założenia.",
     "Okna piętra od podłogi (I-O1, I-O2, I-O3) wymagają zabezpieczenia przed wypadnięciem, np. balustrady.",
-    "I-O2 trzeba odsunąć od ścianki I-S8 albo przesunąć ściankę.",
+    "I-O2 kończy się 2 cm od ścianki I-S8; warto przesunąć ściankę ok. 10 cm na wschód, żeby zmieścić ościeże.",
     "Szerokości otworów w murze przeliczyć na konkretne ościeżnice.",
     "Czy ściana 45 cm z rzutu ma być samym murem (razem z ociepleniem 65 cm), czy ma już zawierać 20 cm ocieplenia.",
     "Wentylację i oświetlenie kotłowni z piecem gazowym po usunięciu okna.",
-    "Materiały i warstwy ścian, stropy, podciągi i nadproża dobiera konstruktor."
+    "Materiały i warstwy ścian, stropy, podciągi i nadproża dobiera konstruktor.",
+    "Okna lukarny (parapet 0,60, nadproże 1,70 m) mieszczą się pod konstrukcją; sprawdzić po dobraniu ocieplenia dachu. Przy niskim parapecie potrzebne zabezpieczenie przed wypadnięciem.",
+    "Wiata i daszek: kąt 10°, wysokości, słupy, pokrycie i mocowanie pasa nad wejściem dobiera konstruktor."
   ]
 }
 </script>
@@ -2253,7 +2302,7 @@ const KLUCZ = 'dom-okocim-3d';
 const KLUCZ_POZIOMU = 'dom-okocim-3d-poziom';
 // Zapisy dwóch wcześniejszych, osobnych aplikacji. Tylko je czytamy, nigdy nie zmieniamy.
 const STARE_KLUCZE = { parter: 'dom-okocim-parter-3d', pietro: 'dom-okocim-pietro-3d' };
-const WERSJA_EDYTORA = 3;
+const WERSJA_EDYTORA = 4;
 // Model leży w pliku obok strony. Druga nazwa jest na wypadek, gdyby spacja zmieniła się przy pobieraniu w podkreślenie.
 const PLIKI_MODELU = ['specyfikacja domu.json', 'specyfikacja_domu.json'];
 const KLUCZ_PLIKU = 'dom-okocim-3d-plik';               // z której wersji pliku pochodzi zapis w przeglądarce
@@ -2271,10 +2320,13 @@ function bezOknaKotlowni(doc) {
 const oryginal = () => JSON.parse(ORYGINAL);   // dokładnie to, co jest w pliku
 
 const KOLORY = {
-  elewacja: '#cdb193', scianaZew: '#f0ebe1', scianaWew: '#ebe5da',
-  rama: '#7a5236', drzwiZew: '#8a5a38', drzwiWew: '#c8a57a',
-  dach: '#9a5a43', podloga: '#c9a67c', plytki: '#cfcac0', schody: '#b98f62'
+  elewacja: '#e6d3b3', scianaZew: '#f0ebe1', scianaWew: '#ebe5da',
+  rama: '#35261d', drzwiZew: '#8a5630', drzwiWew: '#c8a57a',
+  dach: '#54392b', blacha: '#4a3327', podloga: '#c9a67c', plytki: '#cfcac0', schody: '#b98f62'
 };
+// Domyślne kolory sprzed wersji 4. W starszych zapisach ustępują nowym; kolory wybrane ręcznie zostają.
+const DAWNE_KOLORY = { elewacja: '#cdb193', rama: '#7a5236', drzwiZew: '#8a5a38', dach: '#9a5a43' };
+const bezDawnych = (doc, v, rola) => (wersja(doc) && wersja(doc) < 4 && typeof v === 'string' && v.toLowerCase() === DAWNE_KOLORY[rola] ? null : v);
 
 // Mebli nie ma w oryginalnym JSON. Położenie i obrys: rzut parteru v20 i rzut piętra v12 (160 px = 1 m).
 // Wysokości i kolory są przyjęte. obrot 0 = front na południe, 90 = na wschód, 180 = na północ, 270 = na zachód.
@@ -2400,7 +2452,7 @@ function dachZJson(doc, p, B) {
   const d = doc.dach || {}, l = d.lukarna, num = (v, w) => (Number.isFinite(v) ? v : w);
   const y = /y\s*=\s*(\d+(?:[.,]\d+)?)/.exec(tekst(d.kalenica));
   const kat = num(d.kat_stopnie, 25);
-  return { id: 'dach', kolor: kolorLub(d.kolor, KOLORY.dach), kat, kal: y ? parseFloat(y[1].replace(',', '.')) : B / 2,
+  return { id: 'dach', kolor: kolorLub(bezDawnych(doc, d.kolor, 'dach'), KOLORY.dach), kat, kal: y ? parseFloat(y[1].replace(',', '.')) : B / 2,
     katL: l ? num(l.kat_stopnie, 5) : 0, x: l && Array.isArray(l.x) ? para(l.x, 'lukarna') : null,
     kol: num(p.scianka_kolankowa_nad_wylewka, num(p.scianka_kolankowa, 0.8) - 0.35) };
 }
@@ -2425,6 +2477,7 @@ function stanZJson(doc, kond) {
   const oc = Number(doc.sciany.zewnetrzne.ocieplenie) || 0;   // warstwa na zewnątrz obrysu L × B
   const s = { kond, L, B, g, oc, H, poziom, sciany: [], otwory: [], usuniete: [], meble: [], pomieszczenia: [], podloga: {}, schody: null };
   if (dach) s.dach = dach;
+  if (naParterze) s.zad = zadaszenieZJson(doc, B, oc);
 
   // Ściany zewnętrzne: północna i południowa na całą długość, boczne pomiędzy nimi.
   const zapisaneZew = Array.isArray(p.sciany_zewnetrzne) ? p.sciany_zewnetrzne : [];
@@ -2434,7 +2487,7 @@ function stanZJson(doc, kond) {
       const z = zapisaneZew.find(e => e.id === K.zew + strona) || {};
       s.sciany.push({ id: K.zew + strona, nazwa: 'Ściana ' + nazwa, rodzaj: 'zewnętrzna', strona,
         os: strona === 'S' || strona === 'N' ? 'x' : 'y', x, y, dol: 0, grubosc: g,
-        kolor: kolorLub(z.kolor_wewnatrz, KOLORY.scianaZew), kolorZew: kolorLub(z.kolor_elewacji, KOLORY.elewacja) });
+        kolor: kolorLub(z.kolor_wewnatrz, KOLORY.scianaZew), kolorZew: kolorLub(bezDawnych(doc, z.kolor_elewacji, 'elewacja'), KOLORY.elewacja) });
     });
 
   p.sciany_wewnetrzne.forEach(w => {
@@ -2478,13 +2531,13 @@ function stanZJson(doc, kond) {
       otw.zawias = o.zawiasy.strona; otw.kierunek = o.otwiera_sie_w_kierunku;
       const zew = /zewn|wejściowe/.test(typ);
       otw.kat = Number.isFinite(o.kat_otwarcia_stopnie) ? o.kat_otwarcia_stopnie : zew ? 0 : 90;
-      otw.kolorSkrzydla = kolorLub(o.kolor_skrzydla, zew ? KOLORY.drzwiZew : KOLORY.drzwiWew);
-      otw.kolorRamy = kolorLub(o.kolor_ramy, zew || otw.styl === 'szklane' ? KOLORY.rama : KOLORY.drzwiWew);
+      otw.kolorSkrzydla = kolorLub(zew ? bezDawnych(doc, o.kolor_skrzydla, 'drzwiZew') : o.kolor_skrzydla, zew ? KOLORY.drzwiZew : KOLORY.drzwiWew);
+      otw.kolorRamy = kolorLub(bezDawnych(doc, o.kolor_ramy, 'rama'), zew || otw.styl === 'szklane' ? KOLORY.rama : KOLORY.drzwiWew);
     } else if (rodzaj === 'przejscie') {
       otw.opis = tekst(o.z) + ' → ' + tekst(o.do);
     } else {
       otw.opis = tekst(o.pomieszczenie, naPoddaszu ? 'poddasze' : '');
-      otw.kolorRamy = kolorLub(o.kolor_ramy, KOLORY.rama);
+      otw.kolorRamy = kolorLub(bezDawnych(doc, o.kolor_ramy, 'rama'), KOLORY.rama);
     }
     const sc = s.sciany.find(z => cx >= z.x[0] && cx <= z.x[1] && cy >= z.y[0] && cy <= z.y[1]);
     if (!sc && !naParterze) throw new Error('Otwór poza ścianą: ' + o.id);
@@ -2508,9 +2561,16 @@ function stanZJson(doc, kond) {
   s.otwory.forEach(o => {
     const sc = s.sciany.find(z => z.id === o.sciana);
     const t = grub(sc);
-    const r = o.zapisanaRama;
+    const r = o.zapisanaRama && { ...o.zapisanaRama };
     delete o.zapisanaRama;
     o.d = o.rodzaj === 'przejscie' ? t : sc.strona ? (o.styl === 'hs' ? 0.16 : 0.1) : o.rodzaj === 'drzwi' ? zaokr(t + 0.02) : Math.min(0.1, t);
+    // Okna i drzwi zewnętrzne stoją w licu muru, tuż za ociepleniem. Osadzenie ustawione ręcznie zostaje.
+    if (sc.strona && s.oc) {
+      const k = o.d / 2, q = { S: ['cy', k], W: ['cx', k], N: ['cy', B - k], E: ['cx', L - k] }[sc.strona], srodekMuru = sc.os === 'x' ? (sc.y[0] + sc.y[1]) / 2 : (sc.x[0] + sc.x[1]) / 2;
+      const b = r && r.srodek && r.srodek[q[0][1]];
+      if (wersja(doc) && wersja(doc) < 4 && Math.abs(b - srodekMuru) < 0.006) delete r.srodek;   // dawne położenie domyślne
+      o[q[0]] = zaokr(q[1]);
+    }
     if (r) {
       if (Number.isFinite(r.glebokosc)) o.d = r.glebokosc;
       if (r.srodek && Number.isFinite(r.srodek.x) && Number.isFinite(r.srodek.y)) {
@@ -2613,6 +2673,7 @@ function jsonZeStanu() {
   const doc = JSON.parse(JSON.stringify(zrodlo));
   // Od góry w dół: wspólne kominy i zsyp zapisuje na końcu parter.
   const zmiany = ['poddasze', 'pietro', 'parter'].map(k => zapiszKondygnacje(doc, k, stany[k]));
+  if (stany.parter.zad && doc.bryla.zadaszenie) doc.bryla.zadaszenie.kolor = stany.parter.zad.kolor;
   if (doc.dokument) {
     doc.dokument.wersja_edytora_3d = WERSJA_EDYTORA;
     doc.dokument.zapis_z_edytora_3d = new Date().toISOString();
@@ -2792,14 +2853,14 @@ scena.add(dom);
 const gSciany = new THREE.Group(), gOtwory = new THREE.Group(), gMeble = new THREE.Group(),
   gPodlogi = new THREE.Group(), gNazwy = new THREE.Group(), gInne = new THREE.Group(),
   gTeren = new THREE.Group(), gSufit = new THREE.Group(), gKukielka = new THREE.Group(),
-  gDach = new THREE.Group(), gRdzen = new THREE.Group();
-dom.add(gDach, gRdzen, gTeren, gSufit, gKukielka, gSciany, gOtwory, gMeble, gPodlogi, gNazwy, gInne);
+  gDach = new THREE.Group(), gRdzen = new THREE.Group(), gDetale = new THREE.Group();
+dom.add(gDetale, gDach, gRdzen, gTeren, gSufit, gKukielka, gSciany, gOtwory, gMeble, gPodlogi, gNazwy, gInne);
 gNazwy.visible = false;
 
 const obrysMat = new THREE.LineBasicMaterial({ color: '#0f8f6b', depthTest: false, transparent: true });
 let obrys = null;
 const obiekty = new Map();  // id elementu -> obiekt w scenie
-const widok = { sciany: true, meble: true, przezroczyste: false, nazwy: false, dach: { poddasze: 'pol', calosc: 'pelny' } };
+const widok = { sciany: true, meble: true, przezroczyste: false, nazwy: false, detale: true, dach: { poddasze: 'pol', calosc: 'pelny' } };
 const trybDachu = () => (pov ? 'pelny' : widok.dach[zewn ? 'calosc' : 'poddasze']);
 let doRysowania = true;
 let pov = false, stawianie = false, lot = null;      // tryb widoku z oczu, stawianie kukiełki, przelot kamery
@@ -2815,7 +2876,8 @@ function usun(ob) {
   ob.removeFromParent();
   ob.traverse(o => {
     if (o.geometry) o.geometry.dispose();
-    if (o.material) [].concat(o.material).forEach(m => { if (m.userData.wlasnaTekstura) m.map.dispose(); m.dispose(); });
+    if (o.isInstancedMesh) o.dispose();
+    if (o.material) [].concat(o.material).forEach(m => { if (m.userData.wlasnaTekstura || m.blending === THREE.AdditiveBlending) m.map.dispose(); m.dispose(); });
   });
 }
 function podmien(id, grupa, nowy) {
@@ -2911,6 +2973,7 @@ function bokiLukarny(sc, rodzic) {
   });
 }
 function budujSciane(sc) {
+  detaleDoZmiany = true;
   if (zewn && !sc.strona) return;
   if (sc.podBiegiem) { budujScianke(sc); return; }
   const poddasze = stan.kond === 'poddasze';
@@ -2978,6 +3041,7 @@ function budujSciane(sc) {
 
 /* ---------- Okna, doświetla, drzwi, przejścia ---------- */
 function budujOtwor(o) {
+  detaleDoZmiany = true;
   const sc = stan.sciany.find(z => z.id === o.sciana);
   if (zewn && !sc.strona) return;
   const g = new THREE.Group();
@@ -3010,6 +3074,10 @@ function budujOtwor(o) {
       pudelko(os, lw - 2 * p, lh - 2 * p, 0.012, cx, p, z, mat('#fff', SZKLO), false);
     } else {
       pudelko(os, lw, lh, gr, cx, 0, z, skrz);
+      if (sc.strona) {      // drzwi zewnętrzne z pionowych desek
+        const fuga = mat(ciemniej(o.kolorSkrzydla, 0.45)), n = Math.max(3, Math.round(lw / 0.13));
+        for (let i = 1; i < n; i++) pudelko(os, 0.008, lh - 0.02, gr + 0.004, cx - lw / 2 + lw * i / n, 0.01, z, fuga, false);
+      }
     }
     const hk = Math.min(1.02, lh * 0.55);
     [-1, 1].forEach(q => pudelko(os, 0.12, 0.022, 0.03, s * (lw - 0.12), hk, z + q * (gr / 2 + 0.03), metal));
@@ -3331,6 +3399,26 @@ function plotno(wzor) {
       [0, 512].forEach(o => x.fillRect(j * 128 + (i % 2) * 64 - o, i * 128, 3, 128));
       if (j === 3) { x.fillStyle = 'rgba(40,20,10,.38)'; x.fillRect(0, i * 128 + 120, 512, 8); }
     }
+  } else if (wzor === 'blacha') {              // rąbki co 60 cm
+    [0, 256].forEach(o => { x.fillStyle = '#c9c9c9'; x.fillRect(o, 0, 256, 512); x.fillStyle = '#fff'; x.fillRect(o, 0, 12, 512); x.fillStyle = '#4a4a4a'; x.fillRect(o + 12, 0, 12, 512); });
+  } else if (wzor === 'kamien') {              // kafel tekstury = 2 x 2 m, warstwy kamienia o różnej wysokości
+    x.fillStyle = '#9a8767'; x.fillRect(0, 0, 512, 512);
+    const barwy = ['#c8b492', '#d6c6a8', '#b8a180', '#c9bca2', '#ad9676', '#ddd1b9'], rzedy = [34, 46, 30, 42, 38, 50, 32, 44, 36, 48, 30, 40, 42];
+    let y = 0;
+    rzedy.forEach(h => {
+      let px = Math.floor(los() * 90);
+      const koniec = px + 512;
+      while (px < koniec) {
+        let w = 44 + Math.floor(los() * 88);
+        if (koniec - px - w < 36) w = koniec - px;
+        x.fillStyle = barwy[Math.floor(los() * barwy.length)];
+        [0, 512].forEach(o => x.fillRect(px - o + 1.5, y + 1.5, w - 3, h - 3));
+        for (let i = 0; i < 9; i++) { x.fillStyle = los() < 0.5 ? 'rgba(90,70,40,.1)' : 'rgba(255,248,230,.14)'; const a = los() * (w - 24), b = los() * (h - 10); [0, 512].forEach(o => x.fillRect(px - o + 3 + a, y + 3 + b, 18, 4)); }
+        x.fillStyle = 'rgba(60,42,20,.28)'; [0, 512].forEach(o => x.fillRect(px - o + 1.5, y + h - 4, w - 3, 2.5));
+        px += w;
+      }
+      y += h;
+    });
   } else {                                     // kafel tekstury = 1,2 x 1,2 m, płytki 60 cm
     x.fillStyle = 'rgba(80,75,65,.42)';
     [0, 256].forEach(o => { x.fillRect(o, 0, 3, 512); x.fillRect(0, o, 512, 3); });
@@ -3340,7 +3428,7 @@ function plotno(wzor) {
 function podlogaMat(kolor, wzor) {
   const t = new THREE.CanvasTexture(plotno(wzor));
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(wzor === 'deski' ? 1 / 2.4 : 1 / 1.2, 1 / 1.2);
+  if (wzor === 'kamien') t.repeat.set(0.5, 0.5); else t.repeat.set(wzor === 'deski' ? 1 / 2.4 : 1 / 1.2, 1 / 1.2);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
   const m = mat(kolor, { map: t });
@@ -3493,8 +3581,9 @@ function budujOtoczenie() {
   for (let y = y0; y <= y1; y++) if (y >= 0 && y <= stan.B) { linia(x0, y, 0, y); linia(stan.L, y, x1, y); } else linia(x0, y, x1, y);
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
-  g.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: '#c6ccc9' })));
-  [['N', stan.L / 2, stan.B + 1.4], ['S', stan.L / 2, -1.4], ['W', -1.4, stan.B / 2], ['E', stan.L + 1.4, stan.B / 2]].forEach(([l, x, y]) => {
+  g.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial(zewn ? { color: '#c6ccc9', transparent: true, opacity: 0.3 } : { color: '#c6ccc9' })));
+  const od = zewn ? 5 : 1.4;
+  [['N', stan.L / 2, stan.B + od], ['S', stan.L / 2, -od], ['W', -od, stan.B / 2], ['E', stan.L + od, stan.B / 2]].forEach(([l, x, y]) => {
     const n = napis(l, 0.5, l === 'N' ? '#0f6b52' : '#6c7772', 'rgba(0,0,0,0)');
     n.material.depthTest = true;
     n.position.set(x, 0.15, -y);
@@ -3517,7 +3606,20 @@ function budujTeren() {
   cien.position.y = 0.006;
   cien.receiveShadow = true;
   gTeren.add(new THREE.Mesh(geo, terenMat), cien);
+  if (zewn) {
+    const t = new THREE.Mesh(new THREE.CircleGeometry(20, 64).rotateX(-Math.PI / 2), trawnikMat);
+    t.position.set(stan.L / 2, 0.003, -stan.B / 2); t.renderOrder = -1;
+    gTeren.add(t);
+  }
 }
+const trawnikMat = (() => {      // trawa blednie ku krawędzi
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const x = c.getContext('2d'), g = x.createRadialGradient(256, 256, 130, 256, 256, 256);
+  g.addColorStop(0, 'rgba(150,168,118,1)'); g.addColorStop(1, 'rgba(150,168,118,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false });
+})();
 const cienMat = new THREE.ShadowMaterial({ opacity: 0.16, depthWrite: false });
 
 // Sufit i bryła sąsiedniej kondygnacji istnieją tylko w widoku z oczu.
@@ -3564,38 +3666,41 @@ function bryly(dol, hd) {
 /* ---------- Dach ---------- */
 // Płyta połaci: od y0 do y1 i od x0 do x1, spod(y) to wysokość spodu
 function plytaDachu(x0, x1, y0, y1, spod, gr, materialy) {
-  const wierzch = [], uv = [], reszta = [], dl = Math.hypot(y1 - y0, spod(y1) - spod(y0));
+  const wierzch = [], uv = [], spodem = [], reszta = [], dl = Math.hypot(y1 - y0, spod(y1) - spod(y0));
   const P = (x, y, g) => [x, spod(y) + (g ? gr : 0), -y];
   const q = (k, a, b, c, d) => k.push(...a, ...b, ...c, ...a, ...c, ...d);
   q(wierzch, P(x0, y0, 1), P(x1, y0, 1), P(x1, y1, 1), P(x0, y1, 1));
   [[x0, 0], [x1, 0], [x1, dl], [x0, 0], [x1, dl], [x0, dl]].forEach(v => uv.push(...v));
-  q(reszta, P(x0, y1), P(x1, y1), P(x1, y0), P(x0, y0));
+  q(spodem, P(x0, y1), P(x1, y1), P(x1, y0), P(x0, y0));
+  [[x0, dl], [x1, dl], [x1, 0], [x0, dl], [x1, 0], [x0, 0]].forEach(v => uv.push(...v));
   q(reszta, P(x0, y0), P(x1, y0), P(x1, y0, 1), P(x0, y0, 1));
   q(reszta, P(x1, y1), P(x0, y1), P(x0, y1, 1), P(x1, y1, 1));
   q(reszta, P(x1, y0), P(x1, y1), P(x1, y1, 1), P(x1, y0, 1));
   q(reszta, P(x0, y1), P(x0, y0), P(x0, y0, 1), P(x0, y1, 1));
-  const m = brylaZGrup([wierzch, reszta], materialy);
+  const m = brylaZGrup([wierzch, spodem, reszta], materialy);
+  m.userData.polac = true;
   m.geometry.setAttribute('uv', new THREE.Float32BufferAttribute([...uv, ...new Array(reszta.length / 3 * 2).fill(0)], 2));
   return m;
 }
 function budujDach() {
+  budujZadaszenie();
   usun(obiekty.get('dach'));
   obiekty.delete('dach');
   const tryb = trybDachu();
   if (!(zewn || aktywny === 'poddasze') || tryb === 'brak') return;
   const s = stany.poddasze, d = s.dach, g = new THREE.Group(), gr = grubDachu(s), pol = tryb === 'pol', o = s.oc + OKAP;
   const op = pol ? { transparent: true, opacity: 0.3, depthWrite: false } : {};
-  const plyty = (x0, x1, y0, y1, spod) => {
-    const pokrycie = podlogaMat(d.kolor, 'dach'), drewno = mat(pol ? d.kolor : '#a67a4f', op);
-    Object.assign(pokrycie, op);
-    g.add(plytaDachu(x0, x1, y0, y1, spod, gr, [pokrycie, drewno]));
+  const plyty = (x0, x1, y0, y1, spod, blacha) => {
+    const pokrycie = podlogaMat(blacha ? '#' + ciemniej(d.kolor, 0.88).getHexString() : d.kolor, blacha ? 'blacha' : 'dach'), drewno = podlogaMat(pol ? d.kolor : PODBITKA, 'deski');
+    Object.assign(pokrycie, op); Object.assign(drewno, op);
+    g.add(plytaDachu(x0, x1, y0, y1, spod, gr, [pokrycie, drewno, mat(pol ? d.kolor : BRAZ, op)]));
   };
   const pp = y => podPolacia(y, s), pl = y => podLukarna(y, s);
   plyty(-o, s.L + o, d.kal, s.B + o, pp);
   if (d.x) {
     plyty(-o, d.x[0], -o, d.kal, pp);
     plyty(d.x[1], s.L + o, -o, d.kal, pp);
-    plyty(d.x[0] - 0.25, d.x[1] + 0.25, -o, d.kal, pl);
+    plyty(d.x[0] - 0.25, d.x[1] + 0.25, -o, d.kal, pl, true);
   } else plyty(-o, s.L + o, -o, d.kal, pp);
   // Wykończone skosy od środka
   if (!zewn && !pol) {
@@ -3610,14 +3715,303 @@ function budujDach() {
     m.castShadow = false;
     g.add(m);
   }
+  // Gąsior, rynny i rury spustowe
+  if (!pol && (zewn || pov)) {
+    const braz = mat(BRAZ), gasior = mat(d.kolor), zr = pp(-o) + gr * 0.55, yS = -o - 0.07, yN = s.B + o + 0.07, zero = stany.parter.poziom - s.poziom, z = stany.parter.zad;
+    rura(g, [-o, pp(d.kal) + gr, -d.kal], [s.L + o, pp(d.kal) + gr, -d.kal], 0.09, gasior);
+    (d.x ? [[-o, d.x[0] - 0.25], [d.x[1] + 0.25, s.L + o]] : [[-o, s.L + o]]).forEach(([a, b]) => rura(g, [a, zr, -yS], [b, zr, -yS], 0.07, braz));
+    if (d.x) rura(g, [d.x[0] - 0.25, pl(-o) + gr * 0.55, -yS], [d.x[1] + 0.25, pl(-o) + gr * 0.55, -yS], 0.07, braz);
+    rura(g, [-o, zr, -yN], [s.L + o, zr, -yN], 0.07, braz);
+    const ziemia = zero - KONDYGNACJE.parter.plyta;
+    [[-0.06, 0], [s.L + 0.06, 0], [-0.06, 1], [s.L + 0.06, 1]].forEach(([x, n]) => {
+      const a = n ? yN : yS, b = n ? s.B + s.oc + 0.1 : -s.oc - 0.1, nadDaszkiem = z && n && x > z.x[0] && x < z.x[1];
+      rura(g, [x, zr, -a], [x, zr - 0.5, -b], 0.045, braz);
+      rura(g, [x, zr - 0.48, -b], [x, nadDaszkiem ? zero + spodZadaszenia(z, x, b) + z.gr : ziemia, -b], 0.045, braz);
+    });
+  }
   // Kominy ponad dachem. Z zewnątrz przez półprzezroczysty dach widać też ich część na poddaszu.
   s.meble.filter(m => m.typ === 'komin').forEach(m => {
-    const dol = zewn && pol ? 0 : podDachem(m.x, m.y, s), gora = pp(d.kal) + gr + 0.6, c = mat(m.kolor);
-    pudelko(g, m.w, gora - dol, m.d, m.x, dol, -m.y, c);
-    pudelko(g, m.w + 0.1, 0.07, m.d + 0.1, m.x, gora, -m.y, mat(ciemniej(m.kolor, 0.7)));
+    const dol = zewn && pol ? 0 : podDachem(m.x, m.y, s), gora = pp(d.kal) + gr + 0.6, c = m.kolor === '#b77a5a' ? podlogaMat('#ffffff', 'kamien') : mat(m.kolor);
+    const trzon = pudelko(g, m.w, gora - dol, m.d, m.x, dol, -m.y, c);
+    if (c.map) { const u = trzon.geometry.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * (i < 8 ? m.d : m.w), u.getY(i) * (gora - dol)); }
+    pudelko(g, m.w + 0.1, 0.07, m.d + 0.1, m.x, gora, -m.y, mat(m.kolor === '#b77a5a' ? BRAZ : ciemniej(m.kolor, 0.7)));
   });
   g.position.y = zewn ? s.poziom - stany.parter.poziom : 0;
   podmien('dach', gDach, g);
+}
+
+/* ---------- Szczegóły elewacji ----------
+   Kamień, parapety, balkony francuskie z kwiatami, kinkiety, zieleń oraz dach nad wejściem i wiatą.
+   Położenia są przyjęte z wizualizacji z 2027-01-01. Plik może je zmienić sekcją "elewacja".
+   Strony: u to x (S, N) albo y (W, E), wysokości od podłogi parteru. */
+const ELEWACJA = {
+  kamien: [
+    { sciana: 'W', od: -0.2, do: 1.05 },
+    { sciana: 'W', od: 6.1, do: 9.2, gora: 2.6 },
+    { sciana: 'S', od: -0.2, do: 3.55, gora: 2.78 }],
+  kinkiety: [['W', 3.9, 4.75], ['W', 5.1, 4.75], ['W', 8.1, 1.85], ['W', 0.45, 1.9], ['E', 4.5, 4.75], ['E', 4.5, 1.85], ['S', 0.75, 1.85], ['S', 3.15, 1.85], ['S', 8, 1.85]]
+    .map(([sciana, polozenie, wysokosc]) => ({ sciana, polozenie, wysokosc })),
+  balkony: { wysokosc: 1.1, wysuniecie: 0.16, kwiaty: true },
+  nawierzchnie: [
+    { x: [-3.6, -0.2], y: [3.2, 9.2] }, { x: [-3.6, 6.6], y: [9.2, 12.6] }, { x: [3.9, 12.2], y: [-4.2, -0.2] }, { x: [-0.2, 3.9], y: [-1.9, -0.2] },
+    { x: [-1.5, -0.2], y: [4.1, 6.35], gora: -0.01 }, { x: [1.2, 2.8], y: [-1.1, -0.2], gora: -0.01 }],
+  donice: [[-0.6, 3.85], [-0.55, 8.75], [1, -0.75], [3, -0.75]],
+  hortensje: [[-0.75, 7.0, 0.8], [-0.7, 7.75, 0.7], [-0.9, 1.9, 0.9], [-1.0, 0.9, 1.05], [-0.9, -1.0, 0.8], [12.7, -1.0, 0.95], [12.8, 4.1, 0.8], [12.8, 5.2, 0.85]],
+  trawy: [[-0.8, 3.0, 0.95], [-0.9, 0.1, 1.05], [-0.6, 2.4, 0.7], [-0.6, 13.0, 0.7], [0.8, 13.0, 0.7], [3.8, 13.0, 0.7], [5.2, 13.0, 0.7], [3.75, -2.3, 0.9], [13.0, -0.3, 1], [12.9, -1.9, 0.8], [12.8, 3.3, 0.9], [12.8, 6.1, 0.9]]
+};
+const elewacja = () => ({ ...ELEWACJA, ...(zrodlo && zrodlo.elewacja) });
+const BRAZ = '#3b2a20', PODBITKA = '#a8713f', ZELAZO = '#2a211c';
+
+function zadaszenieZJson(doc, B, oc) {
+  const z = doc.bryla.zadaszenie;
+  if (!z || !z.czesc_polnocna || !z.pas_zachodni) return null;
+  const p = z.spadek || {}, num = (v, w) => (Number.isFinite(v) ? v : w), s = p.slupy || {};
+  const x = para(z.czesc_polnocna.x, 'zadaszenie'), y = [para(z.pas_zachodni.y, 'zadaszenie')[0], para(z.czesc_polnocna.y, 'zadaszenie')[1]];
+  const slupy = Array.isArray(s.srodki) ? s.srodki.filter(q => q && Number.isFinite(q.x) && Number.isFinite(q.y)).map(q => [q.x, q.y])
+    : [x[0] + 0.15, (x[0] + x[1]) / 2, x[1] - 0.15].map(v => [v, y[1] - 0.15]);
+  return { id: 'zadaszenie', kolor: kolorLub(z.kolor, KOLORY.blacha), x, y, scianaN: B + oc, scianaW: -oc, kat: num(p.kat_stopnie, 10), okap: num(p.spod_przy_okapie_nad_podloga_parteru, 2.42),
+    gr: num(p.grubosc, 0.2), slup: Array.isArray(s.przekroj) ? para(s.przekroj, 'słup') : [0.16, 0.16], slupy };
+}
+// Wysokości parteru względem tego, co jest teraz pokazane na zerze
+const baza = () => (zewn ? 0 : stany.parter.poziom - stan.poziom);
+
+// Płyta nad dowolnym wielokątem [x, y]; spod(x, y) to jej spód. pas(x, y) daje współrzędne rąbków blachy.
+function plytaWielokat(pkt, spod, gr, materialy, pas) {
+  const V = pkt.map(q => new THREE.Vector2(...q));
+  if (THREE.ShapeUtils.isClockWise(V)) V.reverse();
+  const k = [[], [], []], uv = [[], [], []], P = (v, g) => [v.x, spod(v.x, v.y) + g, -v.y];
+  THREE.ShapeUtils.triangulateShape(V, []).forEach(([a, b, c]) => {
+    [a, b, c].forEach(i => { k[0].push(...P(V[i], gr)); uv[0].push(...pas(V[i].x, V[i].y)); });
+    [c, b, a].forEach(i => { k[1].push(...P(V[i], 0)); uv[1].push(...pas(V[i].x, V[i].y).reverse()); });
+  });
+  V.forEach((a, i) => {
+    const b = V[(i + 1) % V.length];
+    k[2].push(...P(a, 0), ...P(b, 0), ...P(b, gr), ...P(a, 0), ...P(b, gr), ...P(a, gr));
+    for (let j = 0; j < 12; j++) uv[2].push(0);
+  });
+  const m = brylaZGrup(k, materialy);
+  m.geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv.flat(), 2));
+  m.userData.polac = true;
+  return m;
+}
+// Rura między dwoma punktami sceny
+function rura(rodzic, a, b, r, material) {
+  const p = new THREE.Vector3(...a), q = new THREE.Vector3(...b), d = q.clone().sub(p);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 12), material);
+  m.position.copy(p).addScaledVector(d, 0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  m.castShadow = m.receiveShadow = true;
+  rodzic.add(m);
+  return m;
+}
+const spodZadaszenia = (z, x, y) => z.okap + Math.min(x - z.x[0], z.y[1] - y) * tg(z.kat);
+function budujZadaszenie() {
+  usun(obiekty.get('zadaszenie'));
+  obiekty.delete('zadaszenie');
+  const z = stany.parter.zad, tryb = trybDachu();
+  if (!z || !(zewn || pov) || tryb === 'brak') return;
+  const pol = tryb === 'pol', op = pol ? { transparent: true, opacity: 0.3, depthWrite: false } : {};
+  const g = new THREE.Group(), t = tg(z.kat), [x0, x1] = z.x, [y0, y1] = z.y, ziemia = -KONDYGNACJE.parter.plyta - 0.01;
+  const mats = () => { const a = podlogaMat(z.kolor, 'blacha'), b = podlogaMat(pol ? z.kolor : PODBITKA, 'deski'), c = mat(BRAZ, op); Object.assign(a, op, { roughness: 0.5 }); Object.assign(b, op); return [a, b, c]; };
+  // Połacie spotykają się na grzbiecie pod kątem 45° w rzucie
+  const k = Math.min(y1 - z.scianaN, x1 - x0), naroze = [x0 + k, y1 - k];
+  g.add(plytaWielokat([[x0, y0], [z.scianaW, y0], [z.scianaW, z.scianaN], naroze, [x0, y1]], x => z.okap + (x - x0) * t, z.gr, mats(), (x, y) => [y, x]));
+  g.add(plytaWielokat([[x0, y1], naroze, [x1, z.scianaN], [x1, y1]], (x, y) => z.okap + (y1 - y) * t, z.gr, mats(), (x, y) => [x, y]));
+  const braz = mat(BRAZ), blacha = mat(z.kolor, { roughness: 0.5 }), h = z.okap + z.gr;
+  if (!pol) {
+    rura(g, [x0, h + 0.005, -y1], [naroze[0], h + k * t + 0.005, -naroze[1]], 0.03, blacha);
+    const r = z.okap + 0.1;
+    rura(g, [x0, r, -(y1 + 0.06)], [x1, r, -(y1 + 0.06)], 0.055, braz);
+    rura(g, [x0 - 0.06, r, -y0], [x0 - 0.06, r, -(y1 + 0.06)], 0.055, braz);
+    rura(g, [x1 - 0.1, r, -(y1 + 0.06)], [x1 - 0.1, ziemia, -(y1 + 0.06)], 0.035, braz);
+    const lampa = mat('#ffe2b0', { emissive: '#ffc98a', emissiveIntensity: 0.9 });
+    [[-0.7, 5.2], [-0.7, 7.4], [0.6, 10], [2.6, 10], [4.6, 10], [0.6, 11.3], [2.6, 11.3], [4.6, 11.3]].filter(([x, y]) => x > x0 + 0.1 && x < x1 - 0.1 && y > y0 + 0.1 && y < y1 - 0.1)
+      .forEach(([x, y]) => walec(g, 0.05, 0.05, 0.03, x, spodZadaszenia(z, x, y) - 0.015, -y, lampa, 16).castShadow = false);
+  }
+  z.slupy.forEach(([x, y]) => pudelko(g, z.slup[0], spodZadaszenia(z, x, y) - ziemia + 0.02, z.slup[1], x, ziemia, -y, braz));
+  if (z.slupy.length > 1) {      // belka na słupach
+    const xs = z.slupy.map(q => q[0]), y = z.slupy[0][1];
+    if (z.slupy.every(q => Math.abs(q[1] - y) < 0.01)) pudelko(g, Math.max(...xs) - Math.min(...xs), 0.18, 0.1, (Math.max(...xs) + Math.min(...xs)) / 2, spodZadaszenia(z, x0 + 0.15, y) - 0.16, -y, braz);
+  }
+  g.position.y = baza();
+  podmien('zadaszenie', gDach, g);
+}
+
+// Grupa w układzie elewacji: lokalne x biegnie w prawo, gdy patrzy się na ścianę z zewnątrz, z na zewnątrz od jej lica
+const ZNAK = { S: 1, E: 1, N: -1, W: -1 };
+function ukladElewacji(strona) {
+  const g = new THREE.Group(), { L, B, oc } = stan;
+  g.rotation.y = { S: 0, E: Math.PI / 2, N: Math.PI, W: -Math.PI / 2 }[strona];
+  g.position.set(strona === 'E' ? L + oc : strona === 'W' ? -oc : 0, baza(), strona === 'S' ? oc : strona === 'N' ? -(B + oc) : 0);
+  gDetale.add(g);
+  return g;
+}
+function otworyZew(k) {
+  const s = stany[k], dy = s.poziom - stany.parter.poziom;
+  return s.otwory.flatMap(o => {
+    const sc = s.sciany.find(w => w.id === o.sciana);
+    if (!sc.strona) return [];
+    const c = sc.os === 'x' ? o.cx : o.cy, lico = sc.strona === 'S' ? o.cy + s.oc : sc.strona === 'W' ? o.cx + s.oc : sc.strona === 'N' ? s.B + s.oc - o.cy : s.L + s.oc - o.cx;
+    return [{ o, k, strona: sc.strona, c, a: c - o.w / 2, b: c + o.w / 2, dol: dy + o.spod, gora: dy + o.spod + o.h, glebia: lico - o.d / 2 }];
+  });
+}
+function losowe(ziarno) { return () => (ziarno = (ziarno * 16807) % 2147483647) / 2147483647; }
+// Chmura listków w kuli o promieniu 1
+function geoLisci(n, rozmiar, pol) {
+  const r = losowe(91 + n), p = [], k = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
+  const kier = v => { do v.set(r() * 2 - 1, r() * 2 - 1, r() * 2 - 1); while (v.length() > 1 || v.length() < 0.1); return v.normalize(); };
+  for (let i = 0; i < n; i++) {
+    kier(k).multiplyScalar(0.72 + 0.28 * r());
+    if (pol) k.y = Math.abs(k.y);
+    kier(a); kier(b).cross(a).normalize(); a.multiplyScalar(rozmiar * (0.6 + 0.7 * r())); b.multiplyScalar(rozmiar * 0.5);
+    const q = [[-1, 0], [0, 1], [1, 0], [0, -1]].map(([s, t]) => [k.x + a.x * s + b.x * t, k.y + a.y * s + b.y * t, k.z + a.z * s + b.z * t]);
+    p.push(...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  // Normalne od środka kuli dają miękkie cieniowanie zamiast migotania pojedynczych listków
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(p, 3));
+  g.normalizeNormals();
+  return g;
+}
+function geoTrawy() {
+  const r = losowe(5), p = [];
+  for (let i = 0; i < 110; i++) {
+    const t = r() * 6.28, l = 0.15 + 0.4 * r(), h = 0.8 + 0.5 * r(), x = (r() - 0.5) * 0.16, z = (r() - 0.5) * 0.16;
+    const q = f => [x + l * f * f * Math.cos(t), h * (f - 0.25 * f * f), z + l * f * f * Math.sin(t)], w = [0.008 * Math.sin(t), 0, -0.008 * Math.cos(t)];
+    for (let j = 0; j < 4; j++) { const a = q(j / 4), b = q((j + 1) / 4), e = v => v.map((c, n) => c + w[n]); p.push(...a, ...e(a), ...e(b), ...a, ...e(b), ...b); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  g.computeVertexNormals();
+  return g;
+}
+function geoKwiatu() {
+  const g = new THREE.IcosahedronGeometry(0.1, 3), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const k = 1 + 0.07 * Math.sin(p.getX(i) * 190) * Math.sin(p.getY(i) * 190 + 1) * Math.sin(p.getZ(i) * 190 + 2); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); }
+  return g;
+}
+// miejsca: [x, y, z, skala, obrót]
+function powiel(geo, material, miejsca) {
+  if (!miejsca.length) { geo.dispose(); material.dispose(); return; }
+  const m = new THREE.InstancedMesh(geo, material, miejsca.length), o = new THREE.Object3D();
+  miejsca.forEach(([x, y, z, s, r = 0], i) => { o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = r; o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
+  m.castShadow = m.receiveShadow = true;
+  gDetale.add(m);
+}
+
+let detaleDoZmiany = false;     // ustawiają to ściany i otwory; przebudowa raz na klatkę
+function budujDetale() {
+  detaleDoZmiany = false;
+  [...gDetale.children].forEach(usun);
+  const calosc = zewn || pov;
+  gDetale.visible = zewn ? widok.detale : pov || widok.sciany;
+  if (!gDetale.visible) return;
+  const E = elewacja(), y0 = baza(), sc = {}, lista = v => (Array.isArray(v) ? v : []);
+  const uk = s => (sc[s] = sc[s] || ukladElewacji(s)), tak = o => o && ZNAK[o.sciana];
+  const otw = (calosc ? POZIOMY : [aktywny]).flatMap(otworyZew);
+  const zelazo = mat(ZELAZO, { roughness: 0.5 }), braz = mat(BRAZ, { roughness: 0.6 });
+  const kwiaty = [], liscie = [], krzewy = [], r = losowe(17);
+
+  // Balkony francuskie przy oknach do podłogi powyżej parteru
+  const bal = { ...ELEWACJA.balkony, ...E.balkony };
+  otw.filter(q => q.k !== 'parter' && q.o.rodzaj !== 'drzwi' && q.o.spod < 0.3).forEach(q => {
+    const g = uk(q.strona), zn = ZNAK[q.strona], w = q.b - q.a + 0.24, x = zn * q.c, h = bal.wysokosc, d = bal.wysuniecie, n = Math.round(w / 0.11);
+    [0.02, h - 0.02].forEach(v => pudelko(g, w, 0.04, 0.04, x, q.dol + v, d, zelazo));
+    const prety = new THREE.InstancedMesh(new THREE.BoxGeometry(0.016, h, 0.016), zelazo, n + 1), m = new THREE.Matrix4();
+    for (let i = 0; i <= n; i++) prety.setMatrixAt(i, m.makeTranslation(x - w / 2 + w * i / n, q.dol + 0.02 + h / 2, d));
+    prety.castShadow = true;
+    g.add(prety);
+    [-1, 1].forEach(s => [0.02, h - 0.02].forEach(v => pudelko(g, 0.04, 0.04, d, x + s * (w / 2 - 0.02), q.dol + v, d / 2, zelazo)));
+    if (!bal.kwiaty) return;
+    const ws = w - 0.3, gora = q.dol + h - 0.1;
+    pudelko(g, ws, 0.19, 0.17, x, gora - 0.19, d + 0.11, zelazo);
+    g.updateMatrixWorld();
+    const w3 = (a, b, c) => { const v = new THREE.Vector3(a, b, c).applyMatrix4(g.matrix); return [v.x, v.y, v.z]; };
+    const ile = Math.round(ws / 0.24);
+    for (let i = 0; i <= ile; i++) liscie.push([...w3(x - ws / 2 + 0.08 + (ws - 0.16) * i / ile, gora + 0.02, d + 0.11), 0.17, r() * 6]);
+    for (let i = 0; i < ile * 3; i++) kwiaty.push([...w3(x - ws / 2 + 0.06 + (ws - 0.12) * (i + 0.5 * r()) / (ile * 3), gora + 0.02 + 0.16 * r(), d + 0.04 + 0.2 * r()), 0.7 + 0.35 * r(), r() * 6]);
+  });
+
+  if (calosc) {
+    // Parapety
+    otw.filter(q => q.o.rodzaj !== 'drzwi' && q.o.spod > 0.05).forEach(q => {
+      const g = uk(q.strona), x = ZNAK[q.strona] * q.c;
+      pudelko(g, q.o.w - 0.004, 0.025, q.glebia + 0.05, x, q.dol, 0.05 - (q.glebia + 0.05) / 2, braz);
+      pudelko(g, q.o.w + 0.08, 0.035, 0.05, x, q.dol - 0.012, 0.027, braz);
+    });
+    // Kamień: pas na ścianie z otworami na okna i drzwi, od góry ucięty dachem
+    const pd = stany.poddasze, dach = y => pd.poziom - stany.parter.poziom + podPolacia(y, pd), ziemia = -KONDYGNACJE.parter.plyta;
+    lista(E.kamien).filter(tak).forEach(k => {
+      const zn = ZNAK[k.sciana], bok = 'WE'.includes(k.sciana), poza = stan.oc + 0.001;
+      let a = k.od, b = k.do;
+      if (!(a < b)) return;
+      if (!bok) { if (a <= -stan.oc + 0.01) a -= 0.035; if (b >= stan.L + stan.oc - 0.01) b += 0.035; }   // domyka narożnik
+      const szczyt = u => Math.min(Number.isFinite(k.gora) ? k.gora : 99, bok ? dach(u) : dach(-stan.oc));
+      const us = [a, b];
+      if (bok && a < pd.dach.kal && b > pd.dach.kal) us.splice(1, 0, pd.dach.kal);
+      const ks = new THREE.Shape([[a, ziemia], [b, ziemia], ...us.reverse().map(u => [u, szczyt(u)])].map(([u, v]) => new THREE.Vector2(zn * u, v)));
+      // Otwór, który sięga krawędzi pasa, zostaje przycięty tuż przed nią
+      const e = 0.002;
+      otw.filter(q => q.strona === k.sciana && q.b > a + e && q.a < b - e && q.dol < Math.min(szczyt(a), szczyt(b))).forEach(q => {
+        const u0 = Math.max(q.a, a + e), u1 = Math.min(q.b, b - e), v0 = Math.max(q.dol, ziemia + e), v1 = Math.min(q.gora, Math.min(szczyt(u0), szczyt(u1)) - e);
+        if (u1 > u0 && v1 > v0) ks.holes.push(new THREE.Path([[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([u, v]) => new THREE.Vector2(zn * u, v))));
+      });
+      const m = new THREE.Mesh(new THREE.ExtrudeGeometry(ks, { depth: 0.04, bevelEnabled: false }), podlogaMat('#ffffff', 'kamien'));
+      m.position.z = -0.005;
+      m.castShadow = m.receiveShadow = true;
+      uk(k.sciana).add(m);
+    });
+    // Kinkiety świecą w górę i w dół; pomijamy te, które wypadłyby na oknie
+    const lampa = mat('#ffe2b0', { emissive: '#ffc98a', emissiveIntensity: 1 });
+    lista(E.kinkiety).filter(k => tak(k) && !otw.some(q => q.strona === k.sciana && k.polozenie > q.a - 0.06 && k.polozenie < q.b + 0.06 && k.wysokosc > q.dol - 0.15 && k.wysokosc < q.gora + 0.15)).forEach(k => {
+      const g = uk(k.sciana), x = ZNAK[k.sciana] * k.polozenie;
+      pudelko(g, 0.06, 0.12, 0.07, x, k.wysokosc - 0.06, 0.035, zelazo);
+      pudelko(g, 0.1, 0.26, 0.1, x, k.wysokosc - 0.13, 0.11, zelazo);
+      [0.13, -0.136].forEach(v => pudelko(g, 0.075, 0.006, 0.075, x, k.wysokosc + v, 0.11, lampa, false));
+      [1, -1].forEach(s => {
+        const p = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.75), new THREE.MeshBasicMaterial({ map: poswiata(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+        p.position.set(x, k.wysokosc + s * 0.5, 0.045);
+        if (s < 0) p.rotation.z = Math.PI;
+        g.add(p);
+      });
+    });
+    // Nawierzchnie, donice i rośliny stoją na gruncie
+    const gr = y0 - KONDYGNACJE.parter.plyta - 0.01;
+    lista(E.nawierzchnie).forEach(n => {
+      const gora = Number.isFinite(n.gora) ? n.gora + y0 : gr + 0.035, [a, b] = n.x, [c, d] = n.y;
+      pudelko(gDetale, b - a, gora - gr, d - c, (a + b) / 2, gr, -(c + d) / 2, mat('#a89d8b'), false);
+      const p = plat(n.x, n.y, gora + 0.002, podlogaMat('#bdb2a0', 'plytki'));
+      gDetale.add(p);
+    });
+    const donica = mat('#9a9286'), pien = mat('#8a7357');
+    lista(E.donice).forEach(([x, y]) => {
+      walec(gDetale, 0.24, 0.17, 0.55, x, gr, -y, donica);
+      walec(gDetale, 0.02, 0.02, 0.2, x, gr + 0.53, -y, pien, 8);
+      liscie.push([x, gr + 0.95, -y, 0.33, r() * 6]);
+    });
+    lista(E.hortensje).forEach(([x, y, s = 1]) => {
+      krzewy.push([x, gr, -y, 0.55 * s, r() * 6]);
+      for (let i = 0; i < 14; i++) { const t = r() * 6.28, e = 0.15 + 1.2 * r(); kwiaty.push([x + 0.54 * s * Math.cos(t) * Math.cos(e), gr + 0.52 * s * Math.sin(e) + 0.03, -y + 0.54 * s * Math.sin(t) * Math.cos(e), (0.8 + 0.4 * r()) * s, r() * 6]); }
+    });
+    powiel(geoTrawy(), mat('#c9a06a', { side: THREE.DoubleSide }), lista(E.trawy).map(([x, y, s = 1]) => [x, gr, -y, s, r() * 6]));
+  }
+  const lisc = () => mat('#4c6633', { side: THREE.DoubleSide });
+  powiel(geoLisci(420, 0.13), lisc(), liscie);
+  powiel(geoLisci(700, 0.1, true), lisc(), krzewy);
+  powiel(geoKwiatu(), mat('#f4eedd'), kwiaty);
+}
+// Stożek ciepłego światła na ścianie
+function poswiata() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const x = c.getContext('2d'), g = x.createRadialGradient(64, 128, 2, 64, 128, 110);
+  g.addColorStop(0, 'rgba(255,190,110,.75)'); g.addColorStop(0.5, 'rgba(255,180,100,.22)'); g.addColorStop(1, 'rgba(255,170,90,0)');
+  x.fillStyle = g;
+  x.beginPath(); x.moveTo(58, 128); x.lineTo(70, 128); x.lineTo(118, 0); x.lineTo(10, 0); x.closePath(); x.filter = 'blur(4px)'; x.fill();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 }
 
 // Widok z zewnątrz: za szybami jest pełna, ciemna bryła, więc wnętrza nie widać.
@@ -3635,6 +4029,7 @@ function pokazGrupy() {
   gSciany.visible = gOtwory.visible = zewn || widok.sciany;
   gMeble.visible = widok.meble;
   gNazwy.visible = widok.nazwy && !pov && !zewn;
+  detaleDoZmiany = true;
 }
 function budujWszystko() {
   obiekty.forEach(usun);
@@ -3673,7 +4068,7 @@ function budujWszystko() {
    ===================================================================== */
 let zaznaczony = null;
 
-const poziomId = id => (id === 'dach' ? 'poddasze' : POZIOMY.find(k => stany[k].sciany.some(e => e.strona && e.id === id) ||
+const poziomId = id => (id === 'dach' ? 'poddasze' : id === 'zadaszenie' ? 'parter' : POZIOMY.find(k => stany[k].sciany.some(e => e.strona && e.id === id) ||
   stany[k].otwory.some(o => o.id === id && stany[k].sciany.find(e => e.id === o.sciana).strona)));
 function znajdz(id) {
   if (!id) return null;
@@ -3681,6 +4076,7 @@ function znajdz(id) {
   if (!k) return null;
   const stan = stany[k];
   if (id === 'dach') return k === 'poddasze' ? { rodzaj: 'dach', el: stan.dach } : null;
+  if (id === 'zadaszenie') return zewn && stan.zad ? { rodzaj: 'zadaszenie', el: stan.zad } : null;
   if (id === 'podloga') return { rodzaj: 'podloga', el: stan.podloga };
   if (id === 'schody') return stan.schody ? { rodzaj: 'schody', el: stan.schody } : null;
   for (const [rodzaj, lista] of [['sciana', stan.sciany], ['otwor', stan.otwory], ['mebel', stan.meble], ['pomieszczenie', stan.pomieszczenia]]) {
@@ -3696,8 +4092,8 @@ function rysujObrys() {
   if (!ob) return;
   let geo, rodzic = ob, srodek = 0;
   if (z.rodzaj === 'sciana') geo = new THREE.EdgesGeometry(ob.geometry, 20);
-  else if (z.rodzaj === 'dach') {      // krawędzie wszystkich połaci
-    const p = ob.children.filter(m => m.geometry.groups.length === 2 && Array.isArray(m.material)).flatMap(m => { const e = new THREE.EdgesGeometry(m.geometry, 20), q = Array.from(e.attributes.position.array); e.dispose(); return q; });
+  else if (z.rodzaj === 'dach' || z.rodzaj === 'zadaszenie') {      // krawędzie wszystkich połaci
+    const p = ob.children.filter(m => m.userData.polac).flatMap(m => { const e = new THREE.EdgesGeometry(m.geometry, 20), q = Array.from(e.attributes.position.array); e.dispose(); return q; });
     geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
   } else if (ob.userData.bryla) {
@@ -3742,8 +4138,8 @@ function idPodKursorem(ev) {
     return o && o.userData.id;
   });
   if (zewn) {     // liczy się tylko to, co naprawdę widać; przez półprzezroczysty dach można kliknąć dalej
-    const id = trafienia.find(i => !(pol && i === 'dach'));
-    return znajdz(id) ? id : pol && trafienia.includes('dach') ? 'dach' : null;
+    const dachy = ['dach', 'zadaszenie'], id = trafienia.find(i => !(pol && dachy.includes(i)));
+    return znajdz(id) ? id : (pol && trafienia.find(i => dachy.includes(i))) || null;
   }
   trafienia = trafienia.filter(id => znajdz(id));
   if (pol && trafienia.some(i => i !== 'dach')) trafienia = trafienia.filter(i => i !== 'dach');
@@ -3887,6 +4283,11 @@ function pokazWlasciwosci() {
     naglowek('Dach', `Dwuspadowy, nachylenie ${e.kat}°.${e.x ? ` Lukarna ${m2(zaokr(e.x[1] - e.x[0]))} m, ${e.katL}°.` : ''} Pod konstrukcją ${m2(zaokr(podPolacia(e.kal, s), 2))} m w kalenicy${e.x ? ` i ${m2(zaokr(podLukarna(s.g, s), 2))} m przy oknach lukarny` : ''}.`);
     poleKoloru('Kolor dachu', () => e.kolor, v => { e.kolor = v; budujDach(); rysujObrys(); odswiez(); });
     wl.append(el('p', 'notka', 'Kąty i wysokości pochodzą ze specyfikacji. Grubość dachu (34 cm) i okap (45 cm) to moje założenia.'));
+    wl.lastChild.style.marginTop = '12px';
+  } else if (z.rodzaj === 'zadaszenie') {
+    naglowek('Dach nad wiatą i wejściem', `Opada od ścian na zewnątrz, ${e.kat}°. Spód na ${m2(e.okap)} m przy okapie, ${m2(zaokr(spodZadaszenia(e, e.scianaW, e.y[0] + 1), 2))} m przy ścianie z wejściem i ${m2(zaokr(spodZadaszenia(e, e.x[1], e.scianaN), 2))} m przy ścianie północnej.`);
+    poleKoloru('Kolor blachy', () => e.kolor, v => { e.kolor = v; budujZadaszenie(); rysujObrys(); odswiez(); });
+    wl.append(el('p', 'notka', 'Kierunek spadku wybrany przez Ciebie. Kąt, wysokości i słupy to moje założenia.'));
     wl.lastChild.style.marginTop = '12px';
   } else if (z.rodzaj === 'schody') {
     naglowek('Schody na piętro', `${e.n} stopni po ${m2(e.hs)} m, głębokość stopnia ${m2(e.stopien)} m.`);
@@ -4060,7 +4461,7 @@ function wypelnijListe() {
       const zew = stany[k].otwory.filter(o => stany[k].sciany.find(s => s.id === o.sciana).strona);
       grupa(KONDYGNACJE[k].tytul + ': okna i drzwi', zew.map(o => [o.id, `${o.id} ${o.typ} (${o.opis})`]));
     });
-    grupa('Elewacje i dach', [...POZIOMY.flatMap(k => stany[k].sciany.filter(s => s.strona).map(s => [s.id, KONDYGNACJE[k].tytul + ': ' + s.nazwa.toLowerCase()])), ['dach', 'Dach']]);
+    grupa('Elewacje i dach', [...POZIOMY.flatMap(k => stany[k].sciany.filter(s => s.strona).map(s => [s.id, KONDYGNACJE[k].tytul + ': ' + s.nazwa.toLowerCase()])), ['dach', 'Dach'], ...(stany.parter.zad ? [['zadaszenie', 'Dach nad wiatą i wejściem']] : [])]);
     return;
   }
   const otw = r => stan.otwory.filter(o => r.includes(o.rodzaj)).map(o => [o.id, `${o.id} ${o.typ} (${o.opis})`]);
@@ -4085,6 +4486,7 @@ przelacznik('w-sciany', 'sciany', pokazGrupy);
 przelacznik('w-meble', 'meble', pokazGrupy);
 przelacznik('w-przezroczyste', 'przezroczyste', () => stan.sciany.forEach(budujSciane));
 przelacznik('w-nazwy', 'nazwy', pokazGrupy);
+przelacznik('w-detale', 'detale', pokazGrupy);
 function ustawDach(t) {
   widok.dach[zewn ? 'calosc' : 'poddasze'] = t;
   budujRdzen(); budujDach(); rysujObrys(); pokazSterowanie(); odswiez();
@@ -4826,6 +5228,7 @@ let poprzednio = 0;
 renderer.setAnimationLoop(teraz => {
   const dt = Math.min(0.05, (teraz - poprzednio) / 1000);
   poprzednio = teraz;
+  if (detaleDoZmiany) { budujDetale(); odswiez(); }
   if (lot) krokLotu(teraz);
   else if (pov) idz(dt);
   else {
