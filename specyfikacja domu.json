@@ -2,11 +2,11 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "1.7",
+    "wersja": "1.8",
     "data": "2027-01-01",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
-      "rzut parteru v26.png",
+      "rzut parteru v27.png",
       "rzut piętra v26.png",
       "poddasze z lukarną.png",
       "ustalenia inwestora"
@@ -61,7 +61,7 @@
         ],
         "y": [
           9.0,
-          12.1
+          15.1
         ]
       },
       "pas_zachodni": {
@@ -81,17 +81,17 @@
           "typ": "połacie łączą się ukośną krawędzią (grzbiet, 45° w rzucie)",
           "od": {
             "x": -1.2,
-            "y": 12.1
+            "y": 15.1
           },
           "do": {
-            "x": 1.7,
+            "x": 4.7,
             "y": 9.2
           }
         },
         "kat_stopnie": 10,
         "spod_przy_okapie_nad_podloga_parteru": 2.42,
         "spod_przy_scianie_zachodniej": 2.6,
-        "spod_przy_scianie_polnocnej": 2.93,
+        "spod_przy_scianie_polnocnej": 3.46,
         "grubosc": 0.2,
         "slupy": {
           "przekroj": [
@@ -101,21 +101,36 @@
           "srodki": [
             {
               "x": -1.05,
-              "y": 11.95
+              "y": 14.95
             },
             {
               "x": 2.4,
-              "y": 11.95
+              "y": 14.95
             },
             {
               "x": 5.85,
-              "y": 11.95
+              "y": 14.95
+            },
+            {
+              "x": -1.05,
+              "y": 12.1
             }
           ]
         },
         "rynny": "na obu okapach, także przed wejściem",
         "status": {
           "kierunek": "ustalone_przez_inwestora",
+          "pozostale": "zalozenie_do_potwierdzenia"
+        }
+      },
+      "stanowiska": {
+        "liczba": 2,
+        "ustawienie": "obok siebie, wjazd od północy, przodem do domu",
+        "szerokosc_zadaszenia": 7.2,
+        "glebokosc_od_ocieplenia": 5.9,
+        "powierzchnia_czesci_polnocnej_m2": 42.5,
+        "status": {
+          "liczba": "ustalone_przez_inwestora",
           "pozostale": "zalozenie_do_potwierdzenia"
         }
       }
@@ -2045,6 +2060,7 @@
     "Wentylację i oświetlenie kotłowni z piecem gazowym po usunięciu okna.",
     "Materiały i warstwy ścian, stropy, podciągi i nadproża dobiera konstruktor.",
     "Okna lukarny (parapet 0,60, nadproże 1,70 m) mieszczą się pod konstrukcją; sprawdzić po dobraniu ocieplenia dachu. Przy niskim parapecie potrzebne zabezpieczenie przed wypadnięciem.",
-    "Wiata i daszek: kąt 10°, wysokości, słupy, pokrycie i mocowanie pasa nad wejściem dobiera konstruktor."
+    "Wiata i daszek: kąt 10°, wysokości, słupy, pokrycie i mocowanie pasa nad wejściem dobiera konstruktor.",
+    "Wiata na 2 samochody: głębokość 5,9 m od elewacji i 4 słupy to założenie; połać północna dochodzi do elewacji ok. 30 cm pod parapetami okien piętra. Sprawdzić odległości od granic i formalności dla tej powierzchni."
   ]
 }
