@@ -2,12 +2,12 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "1.6",
-    "data": "2026-12-30",
+    "wersja": "1.7",
+    "data": "2027-01-01",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
-      "rzut parteru v25.png",
-      "rzut piętra v25.png",
+      "rzut parteru v26.png",
+      "rzut piętra v26.png",
       "poddasze z lukarną.png",
       "ustalenia inwestora"
     ],
@@ -74,6 +74,50 @@
           9.0
         ],
         "wysuniecie_przed_ocieplenie": 1.0
+      },
+      "spadek": {
+        "kierunek": "od ścian domu na zewnątrz: daszek nad wejściem opada na zachód, wiata na północ",
+        "naroze": {
+          "typ": "połacie łączą się ukośną krawędzią (grzbiet, 45° w rzucie)",
+          "od": {
+            "x": -1.2,
+            "y": 12.1
+          },
+          "do": {
+            "x": 1.7,
+            "y": 9.2
+          }
+        },
+        "kat_stopnie": 10,
+        "spod_przy_okapie_nad_podloga_parteru": 2.42,
+        "spod_przy_scianie_zachodniej": 2.6,
+        "spod_przy_scianie_polnocnej": 2.93,
+        "grubosc": 0.2,
+        "slupy": {
+          "przekroj": [
+            0.16,
+            0.16
+          ],
+          "srodki": [
+            {
+              "x": -1.05,
+              "y": 11.95
+            },
+            {
+              "x": 2.4,
+              "y": 11.95
+            },
+            {
+              "x": 5.85,
+              "y": 11.95
+            }
+          ]
+        },
+        "rynny": "na obu okapach, także przed wejściem",
+        "status": {
+          "kierunek": "ustalone_przez_inwestora",
+          "pozostale": "zalozenie_do_potwierdzenia"
+        }
       }
     }
   },
@@ -646,14 +690,14 @@
           "typ": "okno",
           "sciana": "W",
           "pomieszczenie": "wiatrołap",
-          "szerokosc": 1.2,
-          "wysokosc": 1.3,
+          "szerokosc": 0.9,
+          "wysokosc": 1.5,
           "parapet_nad_podloga": 0.9,
-          "nadproze_nad_podloga": 2.2,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": false,
           "srodek": {
             "x": 0.225,
-            "y": 7.2
+            "y": 6.9
           },
           "zakres": {
             "x": [
@@ -661,17 +705,18 @@
               0.45
             ],
             "y": [
-              6.6,
-              7.8
+              6.45,
+              7.35
             ]
           },
           "z_dol": 0.9,
-          "z_gora": 2.2,
+          "z_gora": 2.4,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
-          }
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Oś pod oknem piętra (od 2027-01-01)."
         },
         {
           "id": "P-O5",
@@ -679,13 +724,13 @@
           "sciana": "E",
           "pomieszczenie": "kuchnia",
           "szerokosc": 1.2,
-          "wysokosc": 1.05,
+          "wysokosc": 1.25,
           "parapet_nad_podloga": 1.15,
-          "nadproze_nad_podloga": 2.2,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": false,
           "srodek": {
             "x": 11.775,
-            "y": 7.2
+            "y": 6.9
           },
           "zakres": {
             "x": [
@@ -693,18 +738,18 @@
               12.0
             ],
             "y": [
-              6.6,
-              7.8
+              6.3,
+              7.5
             ]
           },
           "z_dol": 1.15,
-          "z_gora": 2.2,
+          "z_gora": 2.4,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Parapet i wysokość przyjęte jak dla okna północnego, bo pod oknem jest blat."
+          "uwaga": "Parapet jak dla okna północnego, bo pod oknem jest blat. Oś pod oknem piętra (od 2027-01-01)."
         },
         {
           "id": "P-O6",
@@ -718,7 +763,7 @@
           "od_podlogi": true,
           "srodek": {
             "x": 11.775,
-            "y": 1.8
+            "y": 2.1
           },
           "zakres": {
             "x": [
@@ -726,18 +771,18 @@
               12.0
             ],
             "y": [
-              1.05,
-              2.55
+              1.35,
+              2.85
             ]
           },
           "z_dol": 0.0,
           "z_gora": 2.4,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
             "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Od podłogi, potwierdzone 2026-12-29."
+          "uwaga": "Od podłogi, potwierdzone 2026-12-29. Oś pod oknem piętra (od 2027-01-01)."
         },
         {
           "id": "P-O7",
@@ -745,9 +790,9 @@
           "sciana": "N",
           "pomieszczenie": "kuchnia",
           "szerokosc": 2.0,
-          "wysokosc": 1.05,
+          "wysokosc": 1.25,
           "parapet_nad_podloga": 1.15,
-          "nadproze_nad_podloga": 2.2,
+          "nadproze_nad_podloga": 2.4,
           "od_podlogi": false,
           "srodek": {
             "x": 10.0,
@@ -764,11 +809,11 @@
             ]
           },
           "z_dol": 1.15,
-          "z_gora": 2.2,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "opis_na_rzucie",
-            "parapet": "opis_na_rzucie"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           }
         }
       ],
@@ -808,7 +853,7 @@
           "sciana": "W",
           "pomieszczenie": "wiatrołap, na północ od drzwi wejściowych",
           "szerokosc": 0.35,
-          "wysokosc": 2.15,
+          "wysokosc": 2.4,
           "parapet_nad_podloga": 0,
           "srodek": {
             "x": 0.22,
@@ -825,11 +870,11 @@
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.15,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           }
         },
         {
@@ -838,7 +883,7 @@
           "sciana": "W",
           "pomieszczenie": "wiatrołap, na południe od drzwi wejściowych",
           "szerokosc": 0.35,
-          "wysokosc": 2.15,
+          "wysokosc": 2.4,
           "parapet_nad_podloga": 0,
           "srodek": {
             "x": 0.22,
@@ -855,11 +900,11 @@
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.15,
+          "z_gora": 2.4,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           }
         },
         {
@@ -901,7 +946,7 @@
           "do": "wiatrołap",
           "biegnie_w_osi": "y",
           "szerokosc_otworu_w_murze": 1.04,
-          "wysokosc_otworu": 2.15,
+          "wysokosc_otworu": 2.4,
           "srodek": {
             "x": 0.225,
             "y": 5.225
@@ -917,7 +962,7 @@
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.15,
+          "z_gora": 2.4,
           "zawiasy": {
             "strona": "S",
             "x": 0.0,
@@ -928,10 +973,10 @@
           "zmienione_2026_12_29": true,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "wysokosc": "ustalone_przez_inwestora",
             "kierunek_otwierania": "ustalone_przez_inwestora"
           },
-          "uwaga": "Skrzydło ok. 0,95 m; otwiera się na zewnątrz, jak dotąd. Po bokach dwa stałe doświetla."
+          "uwaga": "Skrzydło ok. 0,95 m; otwiera się na zewnątrz, jak dotąd. Po bokach dwa stałe doświetla. Otwór do 2,40 m: drzwi tej wysokości albo niższe z naświetlem."
         },
         {
           "id": "P-D2",
@@ -1095,7 +1140,7 @@
           "do": "ogród (południe)",
           "biegnie_w_osi": "x",
           "szerokosc_otworu_w_murze": 0.91,
-          "wysokosc_otworu": 2.15,
+          "wysokosc_otworu": 2.4,
           "srodek": {
             "x": 2.0,
             "y": 0.225
@@ -1111,7 +1156,7 @@
             ]
           },
           "z_dol": 0.0,
-          "z_gora": 2.15,
+          "z_gora": 2.4,
           "zawiasy": {
             "strona": "W",
             "x": 1.55,
@@ -1122,9 +1167,10 @@
           "zmienione_2026_12_29": false,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "wysokosc": "ustalone_przez_inwestora",
             "kierunek_otwierania": "bez_zmian_wg_rzutu"
-          }
+          },
+          "uwaga": "Otwór do 2,40 m: drzwi tej wysokości albo niższe z naświetlem."
         }
       ]
     },
@@ -1315,10 +1361,10 @@
           "typ": "okno",
           "sciana": "S",
           "pomieszczenie": "gabinet",
-          "szerokosc": 1.5,
-          "wysokosc": 2.3,
+          "szerokosc": 1.4,
+          "wysokosc": 2.35,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.3,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": true,
           "srodek": {
             "x": 2.0,
@@ -1326,8 +1372,8 @@
           },
           "zakres": {
             "x": [
-              1.25,
-              2.75
+              1.3,
+              2.7
             ],
             "y": [
               0.0,
@@ -1335,10 +1381,10 @@
             ]
           },
           "z_dol": 3.15,
-          "z_gora": 5.45,
+          "z_gora": 5.5,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Przed oknem stoi biurko."
@@ -1348,10 +1394,10 @@
           "typ": "okno",
           "sciana": "S",
           "pomieszczenie": "pokój 2",
-          "szerokosc": 1.5,
-          "wysokosc": 2.3,
+          "szerokosc": 1.4,
+          "wysokosc": 2.35,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.3,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": true,
           "srodek": {
             "x": 6.0,
@@ -1359,8 +1405,8 @@
           },
           "zakres": {
             "x": [
-              5.25,
-              6.75
+              5.3,
+              6.7
             ],
             "y": [
               0.0,
@@ -1368,23 +1414,23 @@
             ]
           },
           "z_dol": 3.15,
-          "z_gora": 5.45,
+          "z_gora": 5.5,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           },
-          "uwaga": "Otwór zachodzi ok. 3 cm na ściankę działową przy sypialni; przed oknem stoi biurko."
+          "uwaga": "Otwór kończy się ok. 2 cm od ścianki działowej I-S8 przy sypialni; przed oknem stoi biurko."
         },
         {
           "id": "I-O3",
           "typ": "okno",
           "sciana": "S",
           "pomieszczenie": "sypialnia główna",
-          "szerokosc": 1.5,
-          "wysokosc": 2.3,
+          "szerokosc": 1.4,
+          "wysokosc": 2.35,
           "parapet_nad_podloga": 0,
-          "nadproze_nad_podloga": 2.3,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": true,
           "srodek": {
             "x": 10.0,
@@ -1392,8 +1438,8 @@
           },
           "zakres": {
             "x": [
-              9.25,
-              10.75
+              9.3,
+              10.7
             ],
             "y": [
               0.0,
@@ -1401,10 +1447,10 @@
             ]
           },
           "z_dol": 3.15,
-          "z_gora": 5.45,
+          "z_gora": 5.5,
           "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
             "parapet": "ustalone_przez_inwestora"
           }
         },
@@ -1414,9 +1460,9 @@
           "sciana": "W",
           "pomieszczenie": "łazienka",
           "szerokosc": 1.2,
-          "wysokosc": 1.4,
-          "parapet_nad_podloga": 0.9,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 0.225,
@@ -1432,12 +1478,12 @@
               7.5
             ]
           },
-          "z_dol": 4.05,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta. Pod oknem stoi wanna."
         },
@@ -1447,9 +1493,9 @@
           "sciana": "W",
           "pomieszczenie": "gabinet",
           "szerokosc": 1.2,
-          "wysokosc": 1.4,
-          "parapet_nad_podloga": 0.9,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 0.225,
@@ -1465,12 +1511,12 @@
               2.7
             ]
           },
-          "z_dol": 4.05,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
@@ -1480,9 +1526,9 @@
           "sciana": "E",
           "pomieszczenie": "pokój 1",
           "szerokosc": 1.2,
-          "wysokosc": 1.4,
-          "parapet_nad_podloga": 0.9,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 11.775,
@@ -1498,12 +1544,12 @@
               7.5
             ]
           },
-          "z_dol": 4.05,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
@@ -1513,9 +1559,9 @@
           "sciana": "E",
           "pomieszczenie": "sypialnia główna",
           "szerokosc": 1.2,
-          "wysokosc": 1.4,
-          "parapet_nad_podloga": 0.9,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 11.775,
@@ -1531,12 +1577,12 @@
               2.7
             ]
           },
-          "z_dol": 4.05,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           },
           "uwaga": "Przesunięte o 30 cm w stronę osi budynku (y = 4,50); wielkość przesunięcia przyjęta."
         },
@@ -1546,9 +1592,9 @@
           "sciana": "N",
           "pomieszczenie": "łazienka",
           "szerokosc": 1.2,
-          "wysokosc": 1.2,
-          "parapet_nad_podloga": 1.1,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 2.0,
@@ -1564,23 +1610,23 @@
               9.0
             ]
           },
-          "z_dol": 4.25,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           }
         },
         {
           "id": "I-O9",
-          "typ": "okno stałe (FIX), nieotwierane",
+          "typ": "okno",
           "sciana": "N",
           "pomieszczenie": "schody",
-          "szerokosc": 1.5,
+          "szerokosc": 1.2,
           "wysokosc": 1.5,
-          "parapet_nad_podloga": 0.8,
-          "nadproze_nad_podloga": 2.3,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 6.0,
@@ -1588,21 +1634,22 @@
           },
           "zakres": {
             "x": [
-              5.25,
-              6.75
+              5.4,
+              6.6
             ],
             "y": [
               8.55,
               9.0
             ]
           },
-          "z_dol": 3.95,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "ustalone_przez_inwestora",
             "wysokosc": "ustalone_przez_inwestora",
-            "parapet": "zalozenie_do_potwierdzenia"
-          }
+            "parapet": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Od 2027-01-01 takie samo jak I-O8 i I-O10, zamiast stałego 1,5 x 1,5 m."
         },
         {
           "id": "I-O10",
@@ -1610,9 +1657,9 @@
           "sciana": "N",
           "pomieszczenie": "pokój 1",
           "szerokosc": 1.2,
-          "wysokosc": 1.2,
-          "parapet_nad_podloga": 1.1,
-          "nadproze_nad_podloga": 2.3,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
           "od_podlogi": false,
           "srodek": {
             "x": 10.0,
@@ -1628,12 +1675,12 @@
               9.0
             ]
           },
-          "z_dol": 4.25,
-          "z_gora": 5.45,
+          "z_dol": 4.0,
+          "z_gora": 5.5,
           "status": {
             "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "zalozenie_do_potwierdzenia",
-            "parapet": "zalozenie_do_potwierdzenia"
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
           }
         }
       ],
@@ -1892,9 +1939,9 @@
           "typ": "okno lukarny",
           "sciana": "S (lukarna)",
           "szerokosc": 1.4,
-          "wysokosc": 1.3,
-          "parapet_nad_podloga": 0.7,
-          "nadproze_nad_podloga": 2.0,
+          "wysokosc": 1.1,
+          "parapet_nad_podloga": 0.6,
+          "nadproze_nad_podloga": 1.7,
           "srodek": {
             "x": 4.0,
             "y": 0.225
@@ -1910,7 +1957,7 @@
             ]
           },
           "status": {
-            "szerokosc_i_wysokosc": "opis_na_rzucie",
+            "szerokosc_i_wysokosc": "ustalone_przez_inwestora",
             "polozenie": "zmierzone_z_rzutu"
           }
         },
@@ -1919,9 +1966,9 @@
           "typ": "okno lukarny",
           "sciana": "S (lukarna)",
           "szerokosc": 1.4,
-          "wysokosc": 1.3,
-          "parapet_nad_podloga": 0.7,
-          "nadproze_nad_podloga": 2.0,
+          "wysokosc": 1.1,
+          "parapet_nad_podloga": 0.6,
+          "nadproze_nad_podloga": 1.7,
           "srodek": {
             "x": 6.0,
             "y": 0.225
@@ -1937,7 +1984,7 @@
             ]
           },
           "status": {
-            "szerokosc_i_wysokosc": "opis_na_rzucie",
+            "szerokosc_i_wysokosc": "ustalone_przez_inwestora",
             "polozenie": "zmierzone_z_rzutu"
           }
         },
@@ -1946,9 +1993,9 @@
           "typ": "okno lukarny",
           "sciana": "S (lukarna)",
           "szerokosc": 1.4,
-          "wysokosc": 1.3,
-          "parapet_nad_podloga": 0.7,
-          "nadproze_nad_podloga": 2.0,
+          "wysokosc": 1.1,
+          "parapet_nad_podloga": 0.6,
+          "nadproze_nad_podloga": 1.7,
           "srodek": {
             "x": 8.0,
             "y": 0.225
@@ -1964,7 +2011,7 @@
             ]
           },
           "status": {
-            "szerokosc_i_wysokosc": "opis_na_rzucie",
+            "szerokosc_i_wysokosc": "ustalone_przez_inwestora",
             "polozenie": "zmierzone_z_rzutu"
           }
         }
@@ -1987,16 +2034,17 @@
   },
   "do_potwierdzenia": [
     "Czy 80 cm ścianki kolankowej liczyć od płyty (przyjęte), czy od gotowej podłogi poddasza.",
-    "Okna lukarny z nadprożem na 2,00 m nie mieszczą się pod konstrukcją dachu, jeśli 80 cm liczyć od płyty.",
     "Rysunek poddasze z lukarną.png pokazuje jeszcze dach 30°, lukarnę 7° i ściankę 70 cm.",
     "Podparcie biegów i spocznika bez muru między biegami dobiera konstruktor.",
     "Schody na poddasze są poglądowe: w miejscu o szerokości ok. 1,34 m nie zmieści się spirala z biegiem 0,80 m.",
-    "Wysokości okien i drzwi ze statusem założenia.",
+    "Wysokości drzwi wewnętrznych ze statusem założenia.",
     "Okna piętra od podłogi (I-O1, I-O2, I-O3) wymagają zabezpieczenia przed wypadnięciem, np. balustrady.",
-    "I-O2 trzeba odsunąć od ścianki I-S8 albo przesunąć ściankę.",
+    "I-O2 kończy się 2 cm od ścianki I-S8; warto przesunąć ściankę ok. 10 cm na wschód, żeby zmieścić ościeże.",
     "Szerokości otworów w murze przeliczyć na konkretne ościeżnice.",
     "Czy ściana 45 cm z rzutu ma być samym murem (razem z ociepleniem 65 cm), czy ma już zawierać 20 cm ocieplenia.",
     "Wentylację i oświetlenie kotłowni z piecem gazowym po usunięciu okna.",
-    "Materiały i warstwy ścian, stropy, podciągi i nadproża dobiera konstruktor."
+    "Materiały i warstwy ścian, stropy, podciągi i nadproża dobiera konstruktor.",
+    "Okna lukarny (parapet 0,60, nadproże 1,70 m) mieszczą się pod konstrukcją; sprawdzić po dobraniu ocieplenia dachu. Przy niskim parapecie potrzebne zabezpieczenie przed wypadnięciem.",
+    "Wiata i daszek: kąt 10°, wysokości, słupy, pokrycie i mocowanie pasa nad wejściem dobiera konstruktor."
   ]
 }
