@@ -221,11 +221,11 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "1.8",
+    "wersja": "1.9",
     "data": "2027-01-01",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
-      "rzut parteru v27.png",
+      "rzut parteru v28.png",
       "rzut piętra v26.png",
       "poddasze z lukarną.png",
       "ustalenia inwestora"
@@ -297,20 +297,22 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
       "spadek": {
         "kierunek": "od ścian domu na zewnątrz: daszek nad wejściem opada na zachód, wiata na północ",
         "naroze": {
-          "typ": "połacie łączą się ukośną krawędzią (grzbiet, 45° w rzucie)",
+          "typ": "połacie łączą się krawędzią (grzbiet) od narożnika zadaszenia do narożnika domu",
           "od": {
             "x": -1.2,
             "y": 15.1
           },
           "do": {
-            "x": 4.7,
+            "x": -0.2,
             "y": 9.2
-          }
+          },
+          "status": "ustalone_przez_inwestora"
         },
-        "kat_stopnie": 10,
+        "kat_stopnie_polaci_polnocnej": 4.52,
+        "kat_stopnie_polaci_zachodniej": 25,
         "spod_przy_okapie_nad_podloga_parteru": 2.42,
-        "spod_przy_scianie_zachodniej": 2.6,
-        "spod_przy_scianie_polnocnej": 3.46,
+        "spod_przy_scianie_zachodniej": 2.89,
+        "spod_przy_scianie_polnocnej": 2.89,
         "grubosc": 0.2,
         "slupy": {
           "przekroj": [
@@ -2279,8 +2281,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
     "Wentylację i oświetlenie kotłowni z piecem gazowym po usunięciu okna.",
     "Materiały i warstwy ścian, stropy, podciągi i nadproża dobiera konstruktor.",
     "Okna lukarny (parapet 0,60, nadproże 1,70 m) mieszczą się pod konstrukcją; sprawdzić po dobraniu ocieplenia dachu. Przy niskim parapecie potrzebne zabezpieczenie przed wypadnięciem.",
-    "Wiata i daszek: kąt 10°, wysokości, słupy, pokrycie i mocowanie pasa nad wejściem dobiera konstruktor.",
-    "Wiata na 2 samochody: głębokość 5,9 m od elewacji i 4 słupy to założenie; połać północna dochodzi do elewacji ok. 30 cm pod parapetami okien piętra. Sprawdzić odległości od granic i formalności dla tej powierzchni."
+    "Wiata i daszek: kąty (wiata ok. 4,5°, daszek nad wejściem 25° jak dach domu), wysokości, słupy, pokrycie i mocowanie pasa nad wejściem dobiera konstruktor.",
+    "Wiata na 2 samochody: głębokość 5,9 m od elewacji i 4 słupy to założenie. Sprawdzić odległości od granic i formalności dla tej powierzchni."
   ]
 }
 </script>
@@ -3763,7 +3765,7 @@ function budujDach() {
 const ELEWACJA = {
   kamien: [
     { sciana: 'W', od: -0.2, do: 1.05 },
-    { sciana: 'W', od: 6.1, do: 9.2, gora: 2.6 },
+    { sciana: 'W', od: 6.1, do: 9.2, gora: 'zadaszenie' },
     { sciana: 'S', od: -0.2, do: 3.55, gora: 2.78 }],
   kinkiety: [['W', 3.9, 4.75], ['W', 5.1, 4.75], ['W', 8.1, 1.85], ['W', 0.45, 1.9], ['E', 4.5, 4.75], ['E', 4.5, 1.85], ['S', 0.75, 1.85], ['S', 3.15, 1.85], ['S', 8, 1.85]]
     .map(([sciana, polozenie, wysokosc]) => ({ sciana, polozenie, wysokosc })),
@@ -3785,7 +3787,7 @@ function zadaszenieZJson(doc, B, oc) {
   const x = para(z.czesc_polnocna.x, 'zadaszenie'), y = [para(z.pas_zachodni.y, 'zadaszenie')[0], para(z.czesc_polnocna.y, 'zadaszenie')[1]];
   const slupy = Array.isArray(s.srodki) ? s.srodki.filter(q => q && Number.isFinite(q.x) && Number.isFinite(q.y)).map(q => [q.x, q.y])
     : [x[0] + 0.15, (x[0] + x[1]) / 2, x[1] - 0.15].map(v => [v, y[1] - 0.15]);
-  return { id: 'zadaszenie', kolor: kolorLub(z.kolor, KOLORY.blacha), x, y, scianaN: B + oc, scianaW: -oc, kat: num(p.kat_stopnie, 10), okap: num(p.spod_przy_okapie_nad_podloga_parteru, 2.42),
+  return { id: 'zadaszenie', kolor: kolorLub(z.kolor, KOLORY.blacha), x, y, scianaN: B + oc, scianaW: -oc, katN: num(p.kat_stopnie_polaci_polnocnej, num(p.kat_stopnie, 10)), katW: num(p.kat_stopnie_polaci_zachodniej, num(p.kat_stopnie, 10)), okap: num(p.spod_przy_okapie_nad_podloga_parteru, 2.42),
     gr: num(p.grubosc, 0.2), slup: Array.isArray(s.przekroj) ? para(s.przekroj, 'słup') : [0.16, 0.16], slupy };
 }
 // Wysokości parteru względem tego, co jest teraz pokazane na zerze
@@ -3820,22 +3822,23 @@ function rura(rodzic, a, b, r, material) {
   rodzic.add(m);
   return m;
 }
-const spodZadaszenia = (z, x, y) => z.okap + Math.min(x - z.x[0], z.y[1] - y) * tg(z.kat);
+const spodZadaszenia = (z, x, y) => z.okap + Math.min((x - z.x[0]) * tg(z.katW), (z.y[1] - y) * tg(z.katN));
 function budujZadaszenie() {
   usun(obiekty.get('zadaszenie'));
   obiekty.delete('zadaszenie');
   const naParterze = aktywny === 'parter' && !zewn && !pov, z = stany.parter.zad, tryb = naParterze ? 'pelny' : trybDachu();
   if (!z || !(zewn || pov || (naParterze && widok.detale && widok.sciany)) || tryb === 'brak') return;
   const pol = tryb === 'pol', op = pol ? { transparent: true, opacity: 0.3, depthWrite: false } : {};
-  const g = new THREE.Group(), t = tg(z.kat), [x0, x1] = z.x, [y0, y1] = z.y, ziemia = -KONDYGNACJE.parter.plyta - 0.01;
+  const g = new THREE.Group(), tW = tg(z.katW), tN = tg(z.katN), [x0, x1] = z.x, [y0, y1] = z.y, ziemia = -KONDYGNACJE.parter.plyta - 0.01;
   const mats = () => { const a = podlogaMat(z.kolor, 'blacha'), b = podlogaMat(pol ? z.kolor : PODBITKA, 'deski'), c = mat(BRAZ, op); Object.assign(a, op, { roughness: 0.5 }); Object.assign(b, op); return [a, b, c]; };
-  // Połacie spotykają się na grzbiecie pod kątem 45° w rzucie
-  const k = Math.min(y1 - z.scianaN, x1 - x0), naroze = [x0 + k, y1 - k];
-  g.add(plytaWielokat([[x0, y0], [z.scianaW, y0], [z.scianaW, z.scianaN], naroze, [x0, y1]], x => z.okap + (x - x0) * t, z.gr, mats(), (x, y) => [y, x]));
-  g.add(plytaWielokat([[x0, y1], naroze, [x1, z.scianaN], [x1, y1]], (x, y) => z.okap + (y1 - y) * t, z.gr, mats(), (x, y) => [x, y]));
+  // Połacie spotykają się na grzbiecie, który zaczyna się w zewnętrznym narożniku. Jego kierunek wynika z obu kątów.
+  const k = Math.min(y1 - z.scianaN, (x1 - x0) * tW / tN), naroze = [x0 + k * tN / tW, y1 - k], wNaroznik = Math.abs(naroze[0] - z.scianaW) < 0.02;
+  if (wNaroznik) naroze[0] = z.scianaW;
+  g.add(plytaWielokat([[x0, y0], [z.scianaW, y0], ...(wNaroznik ? [] : [[z.scianaW, z.scianaN]]), naroze, [x0, y1]], x => z.okap + (x - x0) * tW, z.gr, mats(), (x, y) => [y, x]));
+  g.add(plytaWielokat([[x0, y1], naroze, [x1, z.scianaN], [x1, y1]], (x, y) => z.okap + (y1 - y) * tN, z.gr, mats(), (x, y) => [x, y]));
   const braz = mat(BRAZ), blacha = mat(z.kolor, { roughness: 0.5 }), h = z.okap + z.gr;
   if (!pol) {
-    rura(g, [x0, h + 0.005, -y1], [naroze[0], h + k * t + 0.005, -naroze[1]], 0.03, blacha);
+    rura(g, [x0, h + 0.005, -y1], [naroze[0], h + k * tN + 0.005, -naroze[1]], 0.03, blacha);
     const r = z.okap + 0.1;
     rura(g, [x0, r, -(y1 + 0.06)], [x1, r, -(y1 + 0.06)], 0.055, braz);
     rura(g, [x0 - 0.06, r, -y0], [x0 - 0.06, r, -(y1 + 0.06)], 0.055, braz);
@@ -3964,13 +3967,14 @@ function budujDetale() {
     // Kamień: pas na ścianie z otworami na okna i drzwi, od góry ucięty dachem
     const pd = stany.poddasze, dach = y => pd.poziom - stany.parter.poziom + podPolacia(y, pd);
     // Na pojedynczej kondygnacji pokazujemy tylko jej pas elewacji
+    const zd = stany.parter.zad, gora = k => (Number.isFinite(k.gora) ? k.gora : k.gora !== 'zadaszenie' ? 99 : zd ? spodZadaszenia(zd, zd.scianaW, zd.y[0]) + 0.01 : 2.6);
     const dy = stan.poziom - stany.parter.poziom, ziemia = calosc || aktywny === 'parter' ? -KONDYGNACJE.parter.plyta : dy, szczytPietra = calosc || stan.dach ? 99 : dy + stan.H;
     (widok.przezroczyste && !calosc ? [] : lista(E.kamien)).filter(tak).forEach(k => {
       const zn = ZNAK[k.sciana], bok = 'WE'.includes(k.sciana), poza = stan.oc + 0.001;
       let a = k.od, b = k.do;
       if (!(a < b)) return;
       if (!bok) { if (a <= -stan.oc + 0.01) a -= 0.035; if (b >= stan.L + stan.oc - 0.01) b += 0.035; }   // domyka narożnik
-      const szczyt = u => Math.min(Number.isFinite(k.gora) ? k.gora : 99, szczytPietra, bok ? dach(u) : dach(-stan.oc));
+      const szczyt = u => Math.min(gora(k), szczytPietra, bok ? dach(u) : dach(-stan.oc));
       if (Math.min(szczyt(a), szczyt(b)) < ziemia + 0.05) return;
       const us = [a, b];
       if (bok && a < pd.dach.kal && b > pd.dach.kal) us.splice(1, 0, pd.dach.kal);
@@ -4339,9 +4343,9 @@ function pokazWlasciwosci() {
     wl.append(el('p', 'notka', 'Kąty i wysokości pochodzą ze specyfikacji. Grubość dachu (34 cm) i okap (45 cm) to moje założenia.'));
     wl.lastChild.style.marginTop = '12px';
   } else if (z.rodzaj === 'zadaszenie') {
-    naglowek('Dach nad wiatą i wejściem', `Opada od ścian na zewnątrz, ${e.kat}°. Spód na ${m2(e.okap)} m przy okapie, ${m2(zaokr(spodZadaszenia(e, e.scianaW, e.y[0] + 1), 2))} m przy ścianie z wejściem i ${m2(zaokr(spodZadaszenia(e, e.x[1], e.scianaN), 2))} m przy ścianie północnej. Część północna ma ${m2(zaokr(e.x[1] - e.x[0]))} × ${m2(zaokr(e.y[1] - e.scianaN))} m.`);
+    naglowek('Dach nad wiatą i wejściem', `Opada od ścian na zewnątrz: wiata ${m2(zaokr(e.katN, 1))}°, daszek nad wejściem ${m2(zaokr(e.katW, 1))}°. Spód na ${m2(e.okap)} m przy okapie, ${m2(zaokr(spodZadaszenia(e, e.scianaW, e.y[0] + 1), 2))} m przy ścianie z wejściem i ${m2(zaokr(spodZadaszenia(e, e.x[1], e.scianaN), 2))} m przy ścianie północnej. Część północna ma ${m2(zaokr(e.x[1] - e.x[0]))} × ${m2(zaokr(e.y[1] - e.scianaN))} m.`);
     poleKoloru('Kolor blachy', () => e.kolor, v => { e.kolor = v; budujZadaszenie(); rysujObrys(); odswiez(); });
-    wl.append(el('p', 'notka', 'Kierunek spadku wybrany przez Ciebie. Kąt, wysokości i słupy to moje założenia.'));
+    wl.append(el('p', 'notka', 'Kierunek spadku i przebieg grzbietu wybrane przez Ciebie. Kąty, wysokości i słupy to moje założenia.'));
     wl.lastChild.style.marginTop = '12px';
   } else if (z.rodzaj === 'schody') {
     naglowek('Schody na piętro', `${e.n} stopni po ${m2(e.hs)} m, głębokość stopnia ${m2(e.stopien)} m.`);

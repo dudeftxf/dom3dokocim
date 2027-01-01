@@ -2,11 +2,11 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "1.8",
+    "wersja": "1.9",
     "data": "2027-01-01",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
-      "rzut parteru v27.png",
+      "rzut parteru v28.png",
       "rzut piętra v26.png",
       "poddasze z lukarną.png",
       "ustalenia inwestora"
@@ -78,20 +78,22 @@
       "spadek": {
         "kierunek": "od ścian domu na zewnątrz: daszek nad wejściem opada na zachód, wiata na północ",
         "naroze": {
-          "typ": "połacie łączą się ukośną krawędzią (grzbiet, 45° w rzucie)",
+          "typ": "połacie łączą się krawędzią (grzbiet) od narożnika zadaszenia do narożnika domu",
           "od": {
             "x": -1.2,
             "y": 15.1
           },
           "do": {
-            "x": 4.7,
+            "x": -0.2,
             "y": 9.2
-          }
+          },
+          "status": "ustalone_przez_inwestora"
         },
-        "kat_stopnie": 10,
+        "kat_stopnie_polaci_polnocnej": 4.52,
+        "kat_stopnie_polaci_zachodniej": 25,
         "spod_przy_okapie_nad_podloga_parteru": 2.42,
-        "spod_przy_scianie_zachodniej": 2.6,
-        "spod_przy_scianie_polnocnej": 3.46,
+        "spod_przy_scianie_zachodniej": 2.89,
+        "spod_przy_scianie_polnocnej": 2.89,
         "grubosc": 0.2,
         "slupy": {
           "przekroj": [
@@ -2060,7 +2062,7 @@
     "Wentylację i oświetlenie kotłowni z piecem gazowym po usunięciu okna.",
     "Materiały i warstwy ścian, stropy, podciągi i nadproża dobiera konstruktor.",
     "Okna lukarny (parapet 0,60, nadproże 1,70 m) mieszczą się pod konstrukcją; sprawdzić po dobraniu ocieplenia dachu. Przy niskim parapecie potrzebne zabezpieczenie przed wypadnięciem.",
-    "Wiata i daszek: kąt 10°, wysokości, słupy, pokrycie i mocowanie pasa nad wejściem dobiera konstruktor.",
-    "Wiata na 2 samochody: głębokość 5,9 m od elewacji i 4 słupy to założenie; połać północna dochodzi do elewacji ok. 30 cm pod parapetami okien piętra. Sprawdzić odległości od granic i formalności dla tej powierzchni."
+    "Wiata i daszek: kąty (wiata ok. 4,5°, daszek nad wejściem 25° jak dach domu), wysokości, słupy, pokrycie i mocowanie pasa nad wejściem dobiera konstruktor.",
+    "Wiata na 2 samochody: głębokość 5,9 m od elewacji i 4 słupy to założenie. Sprawdzić odległości od granic i formalności dla tej powierzchni."
   ]
 }
