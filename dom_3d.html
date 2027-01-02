@@ -216,13 +216,13 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 
 <div id="blad" hidden><div><h2>Nie udało się uruchomić widoku 3D</h2><p id="blad-tekst"></p></div></div>
 
-<!-- Model zapasowy (specyfikacja 2.4). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
+<!-- Model zapasowy (specyfikacja 2.5). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
 <script type="application/json" id="dane-domu">
 {
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.4",
+    "wersja": "2.5",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -1468,18 +1468,18 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             "x": 6.65,
             "y": 3.3
           },
-          "kolor": "#742a2e"
+          "kolor": "#e6d3b6"
         },
         "fotele": {
-          "opis": "dwa fotele muszle przodem do kominka, między nimi stolik z lampą",
+          "opis": "dwa fotele do półleżenia, oparcie odchylone o ok. 38° i podparte łydki, przodem do kominka, między nimi stolik z lampą",
           "srodki": [
             {
-              "x": 8.95,
-              "y": 2.6
+              "x": 9.6,
+              "y": 2.68
             },
             {
-              "x": 8.95,
-              "y": 1.3
+              "x": 9.6,
+              "y": 1.36
             }
           ],
           "kolor": "#6f6d42"
@@ -1491,15 +1491,15 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             1.2
           ],
           "srodek": {
-            "x": 6.85,
+            "x": 7.1,
             "y": 1.65
           },
           "gniazdko": {
             "opis": "wysuwane, na środku ławy; przewód w podłodze przed wylewką",
-            "x": 7.39,
+            "x": 7.64,
             "y": 1.92
           },
-          "kolor": "#5d2029"
+          "kolor": "#e4d8c4"
         },
         "dywan": {
           "wymiar": [
@@ -1512,7 +1512,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           }
         },
         "pufy": {
-          "opis": "dwie, na wysokość siedziska sofy, do przysunięcia pod nogi",
+          "opis": "dwie, na wysokość siedziska sofy, do przysunięcia pod nogi; jedna stoi przed sofą od strony kominka",
           "wymiar": [
             0.62,
             0.42
@@ -1528,8 +1528,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         },
         "kolory_dodatkowe": {
           "sciany": "#f3e8d5",
-          "stolik": "#5d2029",
-          "dywan": "#e6d3b6",
+          "stolik": "#e4d8c4",
+          "dywan": "#742a2e",
           "zaslony": "#dccba6",
           "fotele": "#6f6d42"
         },
@@ -2571,15 +2571,15 @@ const MEBLE_PARTERU = [
   ['M-krzeslo-4', 'krzeslo', 'Krzesło 4', 'salon z jadalnią', 10.125, 5.05, 0.5, 0.37, 0.85, 0, 270, '#6d7a70'],
   ['M-krzeslo-5', 'krzeslo', 'Krzesło 5', 'salon z jadalnią', 9.46, 4.45, 0.47, 0.4, 0.85, 0, 180, '#6d7a70'],
   // Salon: układ „Jeden ruch” w kolorach Fali, wybrany przez inwestora 2027-01-02
-  ['M-dywan', 'dywan_prostokatny', 'Dywan 4,2 × 2,6 m', 'salon z jadalnią', 6.95, 1.95, 4.2, 2.6, 0.018, 0, 0, '#e6d3b6'],
-  ['M-sofa', 'sofa_prosta', 'Sofa tyłem do korytarza', 'salon z jadalnią', 6.65, 3.3, 3.136, 1.1, 0.78, 0, 0, '#742a2e'],
-  ['M-stolik', 'lawa_l', 'Ława w kształcie L z ukrytym gniazdkiem', 'salon z jadalnią', 6.85, 1.65, 2.25, 1.2, 0.38, 0, 0, '#5d2029'],
-  ['M-fotel', 'fotel_muszla', 'Fotel muszla 1', 'salon z jadalnią', 8.95, 2.6, 0.9, 0.88, 0.8, 0, 278, '#6f6d42'],
-  ['M-fotel-2', 'fotel_muszla', 'Fotel muszla 2', 'salon z jadalnią', 8.95, 1.3, 0.9, 0.88, 0.8, 0, 262, '#6f6d42'],
-  ['M-pufa-1', 'pufa', 'Pufa pod nogi 1', 'salon z jadalnią', 5.85, 1.05, 0.62, 0.42, 0.46, 0, 0, '#a3907c'],
+  ['M-dywan', 'dywan_prostokatny', 'Dywan 4,2 × 2,6 m', 'salon z jadalnią', 6.95, 1.95, 4.2, 2.6, 0.018, 0, 0, '#742a2e'],
+  ['M-sofa', 'sofa_prosta', 'Sofa tyłem do korytarza', 'salon z jadalnią', 6.65, 3.3, 3.136, 1.1, 0.78, 0, 0, '#e6d3b6'],
+  ['M-stolik', 'lawa_l', 'Ława w kształcie L z ukrytym gniazdkiem', 'salon z jadalnią', 7.1, 1.65, 2.25, 1.2, 0.38, 0, 0, '#e4d8c4'],
+  ['M-fotel', 'fotel_lezanka', 'Fotel do półleżenia 1', 'salon z jadalnią', 9.6, 2.68, 0.8, 1.5, 1.05, 0, 275, '#6f6d42'],
+  ['M-fotel-2', 'fotel_lezanka', 'Fotel do półleżenia 2', 'salon z jadalnią', 9.6, 1.36, 0.8, 1.5, 1.05, 0, 265, '#6f6d42'],
+  ['M-pufa-1', 'pufa', 'Pufa pod nogi 1', 'salon z jadalnią', 5.55, 2.2, 0.62, 0.42, 0.46, 0, 0, '#a3907c'],
   ['M-pufa-2', 'pufa', 'Pufa pod nogi 2', 'salon z jadalnią', 6.6, 1.05, 0.62, 0.42, 0.46, 0, 0, '#a3907c'],
-  ['M-stolik-2', 'stolik_noga', 'Stolik przy fotelu', 'salon z jadalnią', 9.4, 1.95, 0.44, 0.44, 0.48, 0, 0, '#e2d4bb'],
-  ['M-lampa-2', 'lampa_stolowa', 'Lampa przy fotelu', 'salon z jadalnią', 9.4, 1.95, 0.3, 0.3, 0.37, 0.48, 0, '#8a7458'],
+  ['M-stolik-2', 'stolik_noga', 'Stolik przy fotelu', 'salon z jadalnią', 9.8, 2.02, 0.44, 0.44, 0.48, 0, 0, '#e2d4bb'],
+  ['M-lampa-2', 'lampa_stolowa', 'Lampa przy fotelu', 'salon z jadalnią', 9.8, 2.02, 0.3, 0.3, 0.37, 0.48, 0, '#8a7458'],
   ['M-polki-ksiazki', 'biblioteka_ksiazki', 'Regał na książki, w środku kolumna i subwoofer', 'salon z jadalnią', 3.93, 1.04, 1.14, 0.36, 2.7, 0, 90, '#754829'],
   ['M-polki-zdjecia', 'biblioteka_ozdoby', 'Regał na zdjęcia i ozdoby, w środku wzmacniacz i kolumna', 'salon z jadalnią', 3.93, 3.46, 1.14, 0.36, 2.7, 0, 90, '#754829'],
   ['M-tv', 'tv_stelaz', 'Telewizor na stelażu z kółkami', 'salon z jadalnią', 11.2, 4.0, 1.45, 0.5, 1.5, 0, 270, '#3a332d'],
@@ -3540,7 +3540,7 @@ function naSciezce(P, s) {
   return [x, y, Math.sin(q), -Math.cos(q)];
 }
 const SOFY = {
-  sofa_prosta: opisSofy(sciezkaSofy(0, 0, [['l', 2.8]]), 3, [[0.42, '#dba292'], [0.88, '#eadcc4'], [-0.88, '#a3907c'], [-0.45, '#7c7748']]),
+  sofa_prosta: opisSofy(sciezkaSofy(0, 0, [['l', 2.8]]), 3, [[0.42, '#dba292'], [0.88, '#742a2e'], [-0.88, '#a3907c'], [-0.45, '#7c7748']]),
   sofa_krotka: opisSofy(sciezkaSofy(0, 0, [['l', 2.05]]), 2, [[0.42, '#dba292'], [0.86, '#eadcc4'], [-0.45, '#7c7748']]),
   sofa_luk: opisSofy(sciezkaSofy(5.35, 3.9, [['l', 0.85], ['p', 1.75, 90], ['l', 0.8]]), 4, [[0.5, '#dba292'], [0.95, '#eadcc4'], [3.5, '#a3907c'], [3.95, '#dba292']]),
   sofa_dluga: opisSofy(sciezkaSofy(5.2, 3.85, [['l', 2.1], ['p', 2.5, 68], ['l', 0.5]]), 5, [[0.45, '#dba292'], [0.9, '#eadcc4'], [3.05, '#7c7748'], [-1.0, '#a3907c'], [-0.5, '#dba292']])
@@ -3688,6 +3688,27 @@ const MEBLE = {
     walec(s, 0.5, 0.5, 0.05, 0, 0, 0, mat('#754829', { roughness: 0.6 }), 40).scale.set(0.5, 1, 0.33);
     miekka(s, 0.62, 0.36, 0.42, k.glowny, 0.7, 0.35).position.set(0, 0.22, 0); miekka(s, 0.6, 0.13, 0.4, k.glowny, 0.7, 0.45).position.set(0, 0.395, 0);
   },
+  fotel_lezanka(g, m, k) {
+    // Fotel do półleżenia: wałki ułożone wzdłuż linii ciała (głowa, plecy, siedzisko, łydki) na orzechowej skorupie i płozach. Przód w stronę +z.
+    const s = grupaSkali(g, m, 0.8, 1.05, 1.5), orz = mat('#754829', { roughness: 0.6 });
+    const V = (x, y, z) => new THREE.Vector3(x, y, z), linia = pk => new THREE.CatmullRomCurve3(pk, false, 'centripetal');
+    const L = linia([[-0.7, 0.96], [-0.53, 0.72], [-0.36, 0.48], [-0.2, 0.345], [0.02, 0.34], [0.24, 0.4], [0.44, 0.35], [0.68, 0.2]].map(([a, b]) => V(0, b, a)));
+    const pod = (t, e) => { const p = L.getPointAt(t), q = L.getTangentAt(t); return V(0, p.y - q.z * e, p.z + q.y * e); };
+    // skorupa ze sklejki pod wałkami
+    const gora = [], dol = []; for (let i = 0; i <= 60; i++) { gora.push(pod(i / 60, 0.035)); dol.unshift(pod(i / 60, 0.062)); }
+    const ob = new THREE.Shape(gora.concat(dol).map(p => new THREE.Vector2(p.z, p.y))), geo = new THREE.ExtrudeGeometry(ob, { depth: 0.58, bevelEnabled: false });
+    geo.rotateY(-Math.PI / 2); geo.translate(0.29, 0, 0); const sk = new THREE.Mesh(geo, orz); sk.castShadow = sk.receiveShadow = true; s.add(sk);
+    const n = 21; for (let i = 0; i < n; i++) { const p = L.getPointAt(i / (n - 1)), w = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.52, 8, 20), k.glowny); w.rotation.z = Math.PI / 2; w.position.copy(p); w.castShadow = w.receiveShadow = true; s.add(w); }
+    const pret = (pk, r) => { const t = new THREE.Mesh(new THREE.TubeGeometry(linia(pk), 48, r, 12), orz); t.castShadow = t.receiveShadow = true; s.add(t); [pk[0], pk[pk.length - 1]].forEach(p => kula(s, r, p.x, p.y, p.z, orz)); };
+    [-1, 1].forEach(q => {
+      const x = q * 0.345;
+      pret([V(x, 0.05, -0.62), V(x, 0.022, -0.35), V(x, 0.022, 0.25), V(x, 0.05, 0.5)], 0.021);                      // płoza
+      pret([V(x, 0.03, -0.38), V(x, 0.3, -0.42), V(x, 0.57, -0.42)], 0.018); pret([V(x, 0.03, 0.27), V(x, 0.3, 0.19), V(x, 0.52, 0.12)], 0.018);   // nogi
+      const a = miekka(s, 0.09, 0.05, 0.68, orz, 0.6, 0.45); a.position.set(x, 0.565, -0.16); a.rotation.x = 0.08;   // podłokietnik
+    });
+    [[0.17, 0.3], [0.315, -0.4]].forEach(([y, zz]) => { const b = walec(s, 0.017, 0.017, 0.69, 0, 0, 0, orz, 16); b.rotation.z = Math.PI / 2; b.position.set(0, y, zz); });
+    const p = miekka(s, 0.46, 0.13, 0.25, mat('#dba292', { roughness: 0.9 }), 0.5, 0.7); p.position.set(0, 0.89, -0.575); p.rotation.x = 0.95;     // zagłówek
+  },
   fotel_muszla(g, m, k) {
     // Fotel z oparciem z pionowych wałków, najwyższym z tyłu i opadającym ku przodowi jak muszla
     const s = grupaSkali(g, m, 0.9, 0.8, 0.88), orz = mat('#754829', { roughness: 0.6 }), R = 0.37, n = 17;
@@ -3729,7 +3750,7 @@ const MEBLE = {
   },
   lawa_l(g, m, k) {
     // Ława w kształcie litery L o miękkich krawędziach: ramiona wzdłuż dwóch sof, zaokrąglony łokieć w miejscu przejścia
-    const s = grupaSkali(g, m, 2.1, 0.38, 1.2), kam = marmur(m.kolor, '#c98f86'), noga = mat('#5b3623', { roughness: 0.7 }), ob = new THREE.Shape(), e = 0.015;
+    const jasny = new THREE.Color(m.kolor).getHSL({}).l > 0.4, s = grupaSkali(g, m, 2.1, 0.38, 1.2), kam = marmur(m.kolor, jasny ? '#a98f78' : '#c98f86'), noga = mat('#5b3623', { roughness: 0.7 }), ob = new THREE.Shape(), e = 0.015;
     ob.moveTo(-0.76, 0.6 - e); ob.lineTo(0.35, 0.6 - e); ob.bezierCurveTo(0.8, 0.6 - e, 1.05 - e, 0.35, 1.05 - e, -0.1); ob.lineTo(1.05 - e, -0.29);
     ob.absarc(0.74, -0.29, 0.31 - e, 0, -Math.PI, true); ob.lineTo(0.43 + e, -0.2); ob.quadraticCurveTo(0.43 + e, 0.02 + e, 0.2, 0.02 + e); ob.lineTo(-0.76, 0.02 + e);
     ob.absarc(-0.76, 0.31, 0.29 - e, -Math.PI / 2, -Math.PI * 1.5, true);

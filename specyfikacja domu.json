@@ -2,7 +2,7 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.4",
+    "wersja": "2.5",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -1248,18 +1248,18 @@
             "x": 6.65,
             "y": 3.3
           },
-          "kolor": "#742a2e"
+          "kolor": "#e6d3b6"
         },
         "fotele": {
-          "opis": "dwa fotele muszle przodem do kominka, między nimi stolik z lampą",
+          "opis": "dwa fotele do półleżenia, oparcie odchylone o ok. 38° i podparte łydki, przodem do kominka, między nimi stolik z lampą",
           "srodki": [
             {
-              "x": 8.95,
-              "y": 2.6
+              "x": 9.6,
+              "y": 2.68
             },
             {
-              "x": 8.95,
-              "y": 1.3
+              "x": 9.6,
+              "y": 1.36
             }
           ],
           "kolor": "#6f6d42"
@@ -1271,15 +1271,15 @@
             1.2
           ],
           "srodek": {
-            "x": 6.85,
+            "x": 7.1,
             "y": 1.65
           },
           "gniazdko": {
             "opis": "wysuwane, na środku ławy; przewód w podłodze przed wylewką",
-            "x": 7.39,
+            "x": 7.64,
             "y": 1.92
           },
-          "kolor": "#5d2029"
+          "kolor": "#e4d8c4"
         },
         "dywan": {
           "wymiar": [
@@ -1292,7 +1292,7 @@
           }
         },
         "pufy": {
-          "opis": "dwie, na wysokość siedziska sofy, do przysunięcia pod nogi",
+          "opis": "dwie, na wysokość siedziska sofy, do przysunięcia pod nogi; jedna stoi przed sofą od strony kominka",
           "wymiar": [
             0.62,
             0.42
@@ -1308,8 +1308,8 @@
         },
         "kolory_dodatkowe": {
           "sciany": "#f3e8d5",
-          "stolik": "#5d2029",
-          "dywan": "#e6d3b6",
+          "stolik": "#e4d8c4",
+          "dywan": "#742a2e",
           "zaslony": "#dccba6",
           "fotele": "#6f6d42"
         },
