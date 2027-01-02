@@ -2,7 +2,7 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.7",
+    "wersja": "2.8",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -771,40 +771,6 @@
           "kolor_ramy": "#754829"
         },
         {
-          "id": "P-O5",
-          "typ": "okno",
-          "sciana": "E",
-          "pomieszczenie": "kuchnia",
-          "szerokosc": 1.2,
-          "wysokosc": 1.25,
-          "parapet_nad_podloga": 1.15,
-          "nadproze_nad_podloga": 2.4,
-          "od_podlogi": false,
-          "srodek": {
-            "x": 11.775,
-            "y": 6.9
-          },
-          "zakres": {
-            "x": [
-              11.55,
-              12.0
-            ],
-            "y": [
-              6.3,
-              7.5
-            ]
-          },
-          "z_dol": 1.15,
-          "z_gora": 2.4,
-          "status": {
-            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
-            "wysokosc": "ustalone_przez_inwestora",
-            "parapet": "ustalone_przez_inwestora"
-          },
-          "uwaga": "Parapet jak dla okna północnego, bo pod oknem jest blat. Oś pod oknem piętra (od 2027-01-01).",
-          "kolor_ramy": "#754829"
-        },
-        {
           "id": "P-O6",
           "typ": "okno",
           "sciana": "E",
@@ -870,6 +836,43 @@
             "parapet": "ustalone_przez_inwestora"
           },
           "kolor_ramy": "#754829"
+        }
+      ],
+      "usuniete_okna": [
+        {
+          "id": "P-O5",
+          "typ": "okno",
+          "sciana": "E",
+          "pomieszczenie": "kuchnia",
+          "szerokosc": 1.2,
+          "wysokosc": 1.25,
+          "parapet_nad_podloga": 1.15,
+          "nadproze_nad_podloga": 2.4,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 11.775,
+            "y": 6.9
+          },
+          "zakres": {
+            "x": [
+              11.55,
+              12.0
+            ],
+            "y": [
+              6.3,
+              7.5
+            ]
+          },
+          "z_dol": 1.15,
+          "z_gora": 2.4,
+          "status": {
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Parapet jak dla okna północnego, bo pod oknem jest blat. Oś pod oknem piętra (od 2027-01-01).",
+          "kolor_ramy": "#754829",
+          "lista": "okna"
         }
       ],
       "przejscia": [
@@ -1255,7 +1258,8 @@
             "y": 5.9
           }
         },
-        "status": "ustalone_przez_inwestora, wymiary witryny to założenie"
+        "status": "ustalone_przez_inwestora, wymiary witryny to założenie",
+        "sciana_wschodnia": "bez okna (od 2027-01-02): szafki górne do sufitu, pod nimi podświetlona półka na wysokości 1,50 m"
       },
       "uklad_salonu": {
         "nazwa": "Długa sofa, dwa fotele i kominek na środku",
@@ -1761,39 +1765,6 @@
           "kolor_ramy": "#754829"
         },
         {
-          "id": "I-O8",
-          "typ": "okno",
-          "sciana": "N",
-          "pomieszczenie": "łazienka",
-          "szerokosc": 1.2,
-          "wysokosc": 1.5,
-          "parapet_nad_podloga": 0.85,
-          "nadproze_nad_podloga": 2.35,
-          "od_podlogi": false,
-          "srodek": {
-            "x": 2.0,
-            "y": 8.775
-          },
-          "zakres": {
-            "x": [
-              1.4,
-              2.6
-            ],
-            "y": [
-              8.55,
-              9.0
-            ]
-          },
-          "z_dol": 4.0,
-          "z_gora": 5.5,
-          "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "ustalone_przez_inwestora",
-            "parapet": "ustalone_przez_inwestora"
-          },
-          "kolor_ramy": "#754829"
-        },
-        {
           "id": "I-O9",
           "typ": "okno",
           "sciana": "N",
@@ -1859,6 +1830,42 @@
             "parapet": "ustalone_przez_inwestora"
           },
           "kolor_ramy": "#754829"
+        }
+      ],
+      "usuniete_okna": [
+        {
+          "id": "I-O8",
+          "typ": "okno",
+          "sciana": "N",
+          "pomieszczenie": "łazienka",
+          "szerokosc": 1.2,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 2.0,
+            "y": 8.775
+          },
+          "zakres": {
+            "x": [
+              1.4,
+              2.6
+            ],
+            "y": [
+              8.55,
+              9.0
+            ]
+          },
+          "z_dol": 4.0,
+          "z_gora": 5.5,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
+          },
+          "kolor_ramy": "#754829",
+          "lista": "okna"
         }
       ],
       "drzwi": [

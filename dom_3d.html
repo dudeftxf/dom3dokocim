@@ -231,13 +231,13 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 
 <div id="blad" hidden><div><h2>Nie udało się uruchomić widoku 3D</h2><p id="blad-tekst"></p></div></div>
 
-<!-- Model zapasowy (specyfikacja 2.7). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
+<!-- Model zapasowy (specyfikacja 2.8). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
 <script type="application/json" id="dane-domu">
 {
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.7",
+    "wersja": "2.8",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -1006,40 +1006,6 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "kolor_ramy": "#754829"
         },
         {
-          "id": "P-O5",
-          "typ": "okno",
-          "sciana": "E",
-          "pomieszczenie": "kuchnia",
-          "szerokosc": 1.2,
-          "wysokosc": 1.25,
-          "parapet_nad_podloga": 1.15,
-          "nadproze_nad_podloga": 2.4,
-          "od_podlogi": false,
-          "srodek": {
-            "x": 11.775,
-            "y": 6.9
-          },
-          "zakres": {
-            "x": [
-              11.55,
-              12.0
-            ],
-            "y": [
-              6.3,
-              7.5
-            ]
-          },
-          "z_dol": 1.15,
-          "z_gora": 2.4,
-          "status": {
-            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
-            "wysokosc": "ustalone_przez_inwestora",
-            "parapet": "ustalone_przez_inwestora"
-          },
-          "uwaga": "Parapet jak dla okna północnego, bo pod oknem jest blat. Oś pod oknem piętra (od 2027-01-01).",
-          "kolor_ramy": "#754829"
-        },
-        {
           "id": "P-O6",
           "typ": "okno",
           "sciana": "E",
@@ -1105,6 +1071,43 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             "parapet": "ustalone_przez_inwestora"
           },
           "kolor_ramy": "#754829"
+        }
+      ],
+      "usuniete_okna": [
+        {
+          "id": "P-O5",
+          "typ": "okno",
+          "sciana": "E",
+          "pomieszczenie": "kuchnia",
+          "szerokosc": 1.2,
+          "wysokosc": 1.25,
+          "parapet_nad_podloga": 1.15,
+          "nadproze_nad_podloga": 2.4,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 11.775,
+            "y": 6.9
+          },
+          "zakres": {
+            "x": [
+              11.55,
+              12.0
+            ],
+            "y": [
+              6.3,
+              7.5
+            ]
+          },
+          "z_dol": 1.15,
+          "z_gora": 2.4,
+          "status": {
+            "szerokosc_i_polozenie": "ustalone_przez_inwestora",
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
+          },
+          "uwaga": "Parapet jak dla okna północnego, bo pod oknem jest blat. Oś pod oknem piętra (od 2027-01-01).",
+          "kolor_ramy": "#754829",
+          "lista": "okna"
         }
       ],
       "przejscia": [
@@ -1490,7 +1493,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             "y": 5.9
           }
         },
-        "status": "ustalone_przez_inwestora, wymiary witryny to założenie"
+        "status": "ustalone_przez_inwestora, wymiary witryny to założenie",
+        "sciana_wschodnia": "bez okna (od 2027-01-02): szafki górne do sufitu, pod nimi podświetlona półka na wysokości 1,50 m"
       },
       "uklad_salonu": {
         "nazwa": "Długa sofa, dwa fotele i kominek na środku",
@@ -1996,39 +2000,6 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "kolor_ramy": "#754829"
         },
         {
-          "id": "I-O8",
-          "typ": "okno",
-          "sciana": "N",
-          "pomieszczenie": "łazienka",
-          "szerokosc": 1.2,
-          "wysokosc": 1.5,
-          "parapet_nad_podloga": 0.85,
-          "nadproze_nad_podloga": 2.35,
-          "od_podlogi": false,
-          "srodek": {
-            "x": 2.0,
-            "y": 8.775
-          },
-          "zakres": {
-            "x": [
-              1.4,
-              2.6
-            ],
-            "y": [
-              8.55,
-              9.0
-            ]
-          },
-          "z_dol": 4.0,
-          "z_gora": 5.5,
-          "status": {
-            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
-            "wysokosc": "ustalone_przez_inwestora",
-            "parapet": "ustalone_przez_inwestora"
-          },
-          "kolor_ramy": "#754829"
-        },
-        {
           "id": "I-O9",
           "typ": "okno",
           "sciana": "N",
@@ -2094,6 +2065,42 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
             "parapet": "ustalone_przez_inwestora"
           },
           "kolor_ramy": "#754829"
+        }
+      ],
+      "usuniete_okna": [
+        {
+          "id": "I-O8",
+          "typ": "okno",
+          "sciana": "N",
+          "pomieszczenie": "łazienka",
+          "szerokosc": 1.2,
+          "wysokosc": 1.5,
+          "parapet_nad_podloga": 0.85,
+          "nadproze_nad_podloga": 2.35,
+          "od_podlogi": false,
+          "srodek": {
+            "x": 2.0,
+            "y": 8.775
+          },
+          "zakres": {
+            "x": [
+              1.4,
+              2.6
+            ],
+            "y": [
+              8.55,
+              9.0
+            ]
+          },
+          "z_dol": 4.0,
+          "z_gora": 5.5,
+          "status": {
+            "szerokosc_i_polozenie": "zmierzone_z_rzutu",
+            "wysokosc": "ustalone_przez_inwestora",
+            "parapet": "ustalone_przez_inwestora"
+          },
+          "kolor_ramy": "#754829",
+          "lista": "okna"
         }
       ],
       "drzwi": [
@@ -2599,6 +2606,7 @@ const MEBLE_PARTERU = [
   ['M-piekarnik', 'piekarnik', 'Słupek z piekarnikiem', 'kuchnia', 7.655, 6.55, 0.9, 0.57, 2.2, 0, 90, '#754829'],
   ['M-witryna', 'witryna', 'Podświetlana witrynka', 'kuchnia', 7.655, 5.9, 0.4, 0.57, 2.2, 0, 90, '#754829'],
   ['M-blat-n', 'szafki', 'Szafki z blatem, północ', 'kuchnia', 9.745, 8.25, 3.61, 0.6, 1.0, 0, 0, '#e4d8bf'],
+  ['M-gorne-e', 'szafki_gorne', 'Szafki górne z podświetloną półką, wschód', 'kuchnia', 11.375, 7.275, 2.55, 0.35, 1.2, 1.5, 270, '#e4d8bf'],
   ['M-pawlacz-1', 'pawlacz', 'Pawlacz nad witrynką', 'kuchnia', 7.655, 5.9, 0.4, 0.57, 0.5, 2.2, 90, '#754829'],
   ['M-pawlacz-2', 'pawlacz', 'Pawlacz nad piekarnikiem', 'kuchnia', 7.655, 6.55, 0.9, 0.57, 0.5, 2.2, 90, '#754829'],
   ['M-pawlacz-3', 'pawlacz', 'Pawlacz nad lodówką', 'kuchnia', 7.655, 7.475, 0.95, 0.57, 0.5, 2.2, 90, '#754829'],
@@ -3649,6 +3657,22 @@ function blatKamienny(w, d) {
   return m;
 }
 const MEBLE = {
+  szafki_gorne(g, m, k) {
+    // Szafki wiszące do sufitu; na dole otwarta orzechowa półka na kubki, przyprawy i książki kucharskie, pod spodem światło na blat
+    const o = mat('#754829', { roughness: 0.55 }), wn = Math.min(0.36, m.h * 0.35), n = Math.max(1, Math.round(m.w / 0.5)), s = m.w / n, hf = m.h - wn;
+    pudelko(g, m.w, hf, m.d - 0.02, 0, wn, -0.01, k.ciemny);
+    for (let i = 0; i < n; i++) pudelko(g, s - 0.008, hf - 0.012, 0.02, -m.w / 2 + s * (i + 0.5), wn + 0.006, m.d / 2 - 0.01, k.glowny);
+    pudelko(g, m.w, 0.025, m.d, 0, 0, 0, o); pudelko(g, m.w, wn, 0.015, 0, 0, -m.d / 2 + 0.008, o);
+    for (let i = 0; i <= 3; i++) pudelko(g, 0.022, wn, m.d, -m.w / 2 + 0.011 + (m.w - 0.022) * i / 3, 0, 0, o);
+    const led = mat('#ffe2b0', { emissive: new THREE.Color('#ffd08a'), emissiveIntensity: 1.3 });
+    pudelko(g, m.w - 0.08, 0.008, 0.02, 0, wn - 0.009, -m.d / 2 + 0.05, led); pudelko(g, m.w - 0.08, 0.008, 0.02, 0, -0.008, m.d / 2 - 0.06, led);
+    const r = losowe(31), p = ['#eadcc4', '#742a2e', '#7c7748', '#dba292', '#a3907c'];
+    for (let c = 0; c < 3; c++) {
+      const x0 = -m.w / 2 + 0.07 + (m.w - 0.022) * c / 3, sz = m.w / 3 - 0.14;
+      if (c === 1) { let x = x0; while (x < x0 + sz * 0.75) { const gr = 0.022 + 0.022 * r(); pudelko(g, gr, 0.19 + 0.06 * r(), 0.17, x + gr / 2, 0.025, -0.03, mat(p[Math.floor(r() * p.length)])); x += gr + 0.002; } }
+      else for (let i = 0; i < 6; i++) { const h = c ? 0.13 : 0.09, q = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.034, h, 20), mat(c ? p[i % p.length] : '#eadcc4')); q.position.set(x0 + 0.04 + (sz - 0.08) * i / 5, 0.025 + h / 2, i % 2 ? 0.04 : -0.04); q.castShadow = true; g.add(q); }
+    }
+  },
   pawlacz(g, m, k) {
     // Szafka pod samym sufitem, równa z frontem zabudowy; otwierana na docisk
     const n = Math.max(1, Math.round(m.w / 0.5)), s = m.w / n;
