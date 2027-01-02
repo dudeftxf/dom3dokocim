@@ -2,8 +2,8 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.0",
-    "data": "2027-01-01",
+    "wersja": "2.1",
+    "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
       "rzut parteru v29.png",
@@ -448,7 +448,9 @@
           "wymiary_opisane_na_rzucie_cm": [
             418,
             320
-          ]
+          ],
+          "kolor_podlogi": "#b4804c",
+          "wzor_podlogi": "jodelka"
         },
         {
           "nazwa": "salon z jadalnią",
@@ -470,7 +472,9 @@
           "wymiary_opisane_na_rzucie_cm": [
             780,
             490
-          ]
+          ],
+          "kolor_podlogi": "#b4804c",
+          "wzor_podlogi": "jodelka"
         },
         {
           "nazwa": "kotłownia + pralnia",
@@ -495,6 +499,10 @@
           ]
         }
       ],
+      "podloga": {
+        "kolor": "#b4804c",
+        "wzor": "jodelka"
+      },
       "sciany_wewnetrzne": [
         {
           "id": "P-S1",
@@ -591,7 +599,8 @@
               5.35,
               5.5
             ]
-          }
+          },
+          "kolor": "#f3e8d5"
         },
         {
           "id": "P-S7",
@@ -606,7 +615,8 @@
               5.35,
               8.55
             ]
-          }
+          },
+          "kolor": "#f3e8d5"
         },
         {
           "id": "P-S8",
@@ -621,7 +631,9 @@
               3.9,
               4.05
             ]
-          }
+          },
+          "kolor": "#f3e8d5",
+          "kolor_drugiej_strony": "#ebe5da"
         },
         {
           "id": "P-S9",
@@ -636,7 +648,25 @@
               0.45,
               4.05
             ]
-          }
+          },
+          "kolor_drugiej_strony": "#55522f"
+        }
+      ],
+      "sciany_zewnetrzne": [
+        {
+          "id": "P-Z-S",
+          "strona": "S",
+          "kolor_wewnatrz": "#f3e8d5"
+        },
+        {
+          "id": "P-Z-N",
+          "strona": "N",
+          "kolor_wewnatrz": "#f3e8d5"
+        },
+        {
+          "id": "P-Z-E",
+          "strona": "E",
+          "kolor_wewnatrz": "#f3e8d5"
         }
       ],
       "okna": [
@@ -1202,7 +1232,37 @@
           "uwaga": "Otwór do 2,40 m: drzwi tej wysokości albo niższe z naświetlem.",
           "kolor_ramy": "#754829"
         }
-      ]
+      ],
+      "uklad_salonu": {
+        "nazwa": "Jeden ruch",
+        "kolory": "Fala",
+        "status": "ustalone_przez_inwestora",
+        "data": "2027-01-02",
+        "sofa": {
+          "opis": "proste ramię przechodzi w szeroki łuk; oparcie od północy i wschodu, otwarta na kominek i południowe okno",
+          "obrys": [
+            2.77,
+            2.72
+          ],
+          "odcinek_od_kominka": 0.85,
+          "promien_luku": 1.75,
+          "odcinek_od_okna": 0.8,
+          "kolor": "#742a2e"
+        },
+        "sciana_kominkowa": {
+          "kolor": "#55522f",
+          "opis": "kamienny portal z obrazem, obok szafka RTV i telewizor 65 cali"
+        },
+        "kolory_dodatkowe": {
+          "sciany": "#f3e8d5",
+          "fotel_przy_oknie": "#c98d3c",
+          "fotel_przy_tarasie": "#55522f",
+          "stolik": "#5d2029",
+          "dywan": "#e6d3b6",
+          "zaslony": "#dccba6"
+        },
+        "uwaga": "Położenie mebli jest w aplikacji 3D i trafia do pola „meble” po eksporcie. Wymiary mebli to założenia projektowe."
+      }
     },
     "pietro": {
       "poziom_podlogi": 3.15,

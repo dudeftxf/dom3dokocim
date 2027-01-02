@@ -215,14 +215,14 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 
 <div id="blad" hidden><div><h2>Nie udało się uruchomić widoku 3D</h2><p id="blad-tekst"></p></div></div>
 
-<!-- Model zapasowy (specyfikacja 1.6). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
+<!-- Model zapasowy (specyfikacja 2.1). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
 <script type="application/json" id="dane-domu">
 {
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.0",
-    "data": "2027-01-01",
+    "wersja": "2.1",
+    "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
       "rzut parteru v29.png",
@@ -667,7 +667,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "wymiary_opisane_na_rzucie_cm": [
             418,
             320
-          ]
+          ],
+          "kolor_podlogi": "#b4804c",
+          "wzor_podlogi": "jodelka"
         },
         {
           "nazwa": "salon z jadalnią",
@@ -689,7 +691,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "wymiary_opisane_na_rzucie_cm": [
             780,
             490
-          ]
+          ],
+          "kolor_podlogi": "#b4804c",
+          "wzor_podlogi": "jodelka"
         },
         {
           "nazwa": "kotłownia + pralnia",
@@ -714,6 +718,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           ]
         }
       ],
+      "podloga": {
+        "kolor": "#b4804c",
+        "wzor": "jodelka"
+      },
       "sciany_wewnetrzne": [
         {
           "id": "P-S1",
@@ -810,7 +818,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               5.35,
               5.5
             ]
-          }
+          },
+          "kolor": "#f3e8d5"
         },
         {
           "id": "P-S7",
@@ -825,7 +834,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               5.35,
               8.55
             ]
-          }
+          },
+          "kolor": "#f3e8d5"
         },
         {
           "id": "P-S8",
@@ -840,7 +850,9 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               3.9,
               4.05
             ]
-          }
+          },
+          "kolor": "#f3e8d5",
+          "kolor_drugiej_strony": "#ebe5da"
         },
         {
           "id": "P-S9",
@@ -855,7 +867,25 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               0.45,
               4.05
             ]
-          }
+          },
+          "kolor_drugiej_strony": "#55522f"
+        }
+      ],
+      "sciany_zewnetrzne": [
+        {
+          "id": "P-Z-S",
+          "strona": "S",
+          "kolor_wewnatrz": "#f3e8d5"
+        },
+        {
+          "id": "P-Z-N",
+          "strona": "N",
+          "kolor_wewnatrz": "#f3e8d5"
+        },
+        {
+          "id": "P-Z-E",
+          "strona": "E",
+          "kolor_wewnatrz": "#f3e8d5"
         }
       ],
       "okna": [
@@ -1421,7 +1451,37 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "uwaga": "Otwór do 2,40 m: drzwi tej wysokości albo niższe z naświetlem.",
           "kolor_ramy": "#754829"
         }
-      ]
+      ],
+      "uklad_salonu": {
+        "nazwa": "Jeden ruch",
+        "kolory": "Fala",
+        "status": "ustalone_przez_inwestora",
+        "data": "2027-01-02",
+        "sofa": {
+          "opis": "proste ramię przechodzi w szeroki łuk; oparcie od północy i wschodu, otwarta na kominek i południowe okno",
+          "obrys": [
+            2.77,
+            2.72
+          ],
+          "odcinek_od_kominka": 0.85,
+          "promien_luku": 1.75,
+          "odcinek_od_okna": 0.8,
+          "kolor": "#742a2e"
+        },
+        "sciana_kominkowa": {
+          "kolor": "#55522f",
+          "opis": "kamienny portal z obrazem, obok szafka RTV i telewizor 65 cali"
+        },
+        "kolory_dodatkowe": {
+          "sciany": "#f3e8d5",
+          "fotel_przy_oknie": "#c98d3c",
+          "fotel_przy_tarasie": "#55522f",
+          "stolik": "#5d2029",
+          "dywan": "#e6d3b6",
+          "zaslony": "#dccba6"
+        },
+        "uwaga": "Położenie mebli jest w aplikacji 3D i trafia do pola „meble” po eksporcie. Wymiary mebli to założenia projektowe."
+      }
     },
     "pietro": {
       "poziom_podlogi": 3.15,
@@ -2398,11 +2458,31 @@ const MEBLE_PARTERU = [
   ['M-krzeslo-3', 'krzeslo', 'Krzesło 3', 'salon z jadalnią', 10.125, 5.75, 0.5, 0.37, 0.85, 0, 270, '#6d7a70'],
   ['M-krzeslo-4', 'krzeslo', 'Krzesło 4', 'salon z jadalnią', 10.125, 5.05, 0.5, 0.37, 0.85, 0, 270, '#6d7a70'],
   ['M-krzeslo-5', 'krzeslo', 'Krzesło 5', 'salon z jadalnią', 9.46, 4.45, 0.47, 0.4, 0.85, 0, 180, '#6d7a70'],
-  ['M-sofa', 'sofa', 'Sofa narożna', 'salon z jadalnią', 6.855, 2.2, 2.8, 1.91, 0.8, 0, 270, '#b9ab95'],
-  ['M-stolik', 'stolik', 'Stolik kawowy', 'salon z jadalnią', 5.8, 2.45, 0.8, 0.8, 0.4, 0, 0, '#a67a4f'],
-  ['M-szafka-tv', 'szafki', 'Szafka RTV', 'salon z jadalnią', 3.95, 1.425, 1.55, 0.4, 0.45, 0, 90, '#b48a5e'],
-  ['M-tv', 'tv', 'Telewizor', 'salon z jadalnią', 3.79, 1.425, 1.4, 0.06, 0.8, 0.85, 90, '#1f2123'],
-  ['M-kominek', 'kominek', 'Kominek', 'salon z jadalnią', 4.025, 3.55, 1.0, 0.55, 1.2, 0, 90, '#c4a68a'],
+  // Salon: układ „Jeden ruch” w kolorach Fali, wybrany przez inwestora 2027-01-02
+  ['M-dywan', 'dywan', 'Dywan', 'salon z jadalnią', 6.2, 2.0, 3.44, 3.44, 0.018, 0, 0, '#e6d3b6'],
+  ['M-sofa', 'sofa_luk', 'Sofa „Jeden ruch”', 'salon z jadalnią', 6.566, 2.541, 2.768, 2.718, 0.78, 0, 0, '#742a2e'],
+  ['M-stolik', 'stolik_kamien', 'Stolik kawowy', 'salon z jadalnią', 5.95, 1.85, 1.02, 0.92, 0.33, 0, 0, '#5d2029'],
+  ['M-stolik-boczny', 'stolik_noga', 'Stolik przy sofie', 'salon z jadalnią', 5.3, 2.58, 0.38, 0.38, 0.5, 0, 0, '#e2d4bb'],
+  ['M-fotel', 'fotel_obrotowy', 'Fotel obrotowy przy oknie', 'salon z jadalnią', 5.0, 1.02, 0.82, 0.82, 0.7, 0, 138, '#c98d3c'],
+  ['M-fotel-2', 'fotel_obrotowy', 'Fotel obrotowy przy tarasie', 'salon z jadalnią', 10.45, 2.2, 0.82, 0.82, 0.7, 0, 300, '#55522f'],
+  ['M-stolik-2', 'stolik_noga', 'Stolik przy fotelu', 'salon z jadalnią', 11.0, 3.1, 0.44, 0.44, 0.48, 0, 0, '#e2d4bb'],
+  ['M-lampa-2', 'lampa_stolowa', 'Lampa przy fotelu', 'salon z jadalnią', 11.0, 3.1, 0.3, 0.3, 0.37, 0.48, 0, '#b08d57'],
+  ['M-szafka-tv', 'komoda', 'Szafka RTV', 'salon z jadalnią', 3.98, 1.58, 1.84, 0.4, 0.56, 0, 90, '#6b4226'],
+  ['M-tv', 'tv_rama', 'Telewizor 65 cali w ramie', 'salon z jadalnią', 3.79, 1.58, 1.48, 0.06, 0.84, 0.86, 90, '#b08d57'],
+  ['M-wazon', 'wazon', 'Wazon na szafce', 'salon z jadalnią', 3.98, 0.82, 0.18, 0.18, 0.62, 0.56, 0, '#8c2a33'],
+  ['M-lampa', 'lampa_stolowa', 'Lampa na szafce', 'salon z jadalnią', 3.98, 2.36, 0.3, 0.3, 0.37, 0.56, 0, '#b08d57'],
+  ['M-sztukateria', 'sztukateria', 'Listwy na ścianie z telewizorem', 'salon z jadalnią', 3.76, 1.58, 2.04, 0.02, 2.3, 0.2, 90, '#55522f'],
+  ['M-kominek', 'kominek_portal', 'Kominek z kamiennym portalem', 'salon z jadalnią', 4.185, 3.36, 1.28, 0.87, 2.7, 0, 90, '#55522f'],
+  ['M-obraz', 'obraz', 'Obraz nad kominkiem', 'salon z jadalnią', 4.187, 3.36, 0.84, 0.035, 1.02, 1.21, 90, '#b08d57'],
+  ['M-oliwka', 'drzewko', 'Oliwka w donicy', 'salon z jadalnią', 8.4, 0.76, 0.8, 0.8, 2.1, 0, 0, '#dccbb0'],
+  ['M-roslina', 'roslina', 'Roślina o dużych liściach', 'salon z jadalnią', 11.05, 1.0, 0.9, 0.9, 1.9, 0, 0, '#8c2a33'],
+  ['M-lampy', 'lampy_kule', 'Cztery szklane kule', 'salon z jadalnią', 6.38, 1.95, 0.81, 0.85, 0.84, 1.86, 0, '#b08d57'],
+  ['M-zaslona-1', 'zaslona', 'Zasłona 1', 'salon z jadalnią', 4.35, 0.56, 0.7, 0.08, 2.68, 0.01, 0, '#dccba6'],
+  ['M-zaslona-2', 'zaslona', 'Zasłona 2', 'salon z jadalnią', 7.475, 0.56, 0.55, 0.08, 2.68, 0.01, 0, '#dccba6'],
+  ['M-zaslona-3', 'zaslona', 'Zasłona 3', 'salon z jadalnią', 8.525, 0.56, 0.55, 0.08, 2.68, 0.01, 0, '#dccba6'],
+  ['M-zaslona-4', 'zaslona', 'Zasłona 4', 'salon z jadalnią', 11.315, 0.56, 0.33, 0.08, 2.68, 0.01, 0, '#dccba6'],
+  ['M-zaslona-5', 'zaslona', 'Zasłona 5', 'salon z jadalnią', 11.46, 1.22, 0.4, 0.08, 2.68, 0.01, 90, '#dccba6'],
+  ['M-zaslona-6', 'zaslona', 'Zasłona 6', 'salon z jadalnią', 11.46, 2.965, 0.37, 0.08, 2.68, 0.01, 90, '#dccba6'],
   ['M-pralka', 'pralka', 'Pralka', 'kotłownia + pralnia', 0.75, 3.05, 0.6, 0.6, 0.85, 0, 90, '#eceeed'],
   ['M-suszarka', 'pralka', 'Suszarka', 'kotłownia + pralnia', 0.75, 2.4, 0.6, 0.6, 0.85, 0, 90, '#eceeed'],
   ['M-umywalka-gosp', 'umywalka', 'Umywalka gospodarcza', 'kotłownia + pralnia', 0.7, 1.8, 0.6, 0.5, 0.85, 0, 90, '#dcd6c6'],
@@ -2539,7 +2619,7 @@ function stanZJson(doc, kond) {
     const x = para(w.zakres.x, w.id), y = para(w.zakres.y, w.id);
     s.sciany.push({ id: w.id, nazwa: 'Ściana ' + w.id, rodzaj: tekst(w.rodzaj, 'wewnętrzna'), strona: null,
       os: x[1] - x[0] >= y[1] - y[0] ? 'x' : 'y', x, y, dol: 0, grubosc: liczba(w.grubosc_z_rzutu, w.id),
-      kolor: kolorLub(w.kolor, KOLORY.scianaWew), kolorZew: null });
+      kolor: kolorLub(w.kolor, KOLORY.scianaWew), kolorZew: null, kolor2: kolorLub(w.kolor_drugiej_strony, null) });
   });
   przytnijNaroza(s.sciany);
 
@@ -2628,13 +2708,13 @@ function stanZJson(doc, kond) {
   s.otwory = s.otwory.filter(o => !s.usuniete.includes(o));
 
   // Pomieszczenia i podłoga
-  s.podloga = { id: 'podloga', kolor: kolorLub(p.podloga && p.podloga.kolor, KOLORY.podloga) };
+  s.podloga = { id: 'podloga', kolor: kolorLub(p.podloga && p.podloga.kolor, KOLORY.podloga), wzor: wzorPodlogi(p.podloga && p.podloga.wzor, 'deski') };
   (p.pomieszczenia || []).forEach((r, i) => {
     const z = r.zakres || zakresZeScian(r.nazwa, s.sciany, L, B);
     if (!z || r.nazwa === 'schody') return;
     const mokre = /łazienka|kotłownia|wiatrołap|spiżarnia/.test(r.nazwa);
     s.pomieszczenia.push({ id: 'pom-' + i, indeks: i, nazwa: r.nazwa, x: para(z.x, r.nazwa), y: para(z.y, r.nazwa),
-      pow: r.powierzchnia_m2, wzor: mokre ? 'plytki' : 'deski',
+      pow: r.powierzchnia_m2, wzor: wzorPodlogi(r.wzor_podlogi, mokre ? 'plytki' : 'deski'),
       kolor: kolorLub(r.kolor_podlogi, mokre ? KOLORY.plytki : KOLORY.podloga) });
   });
 
@@ -2694,6 +2774,7 @@ function stanZJson(doc, kond) {
   return s;
 }
 
+const wzorPodlogi = (w, domyslny) => (['deski', 'jodelka', 'plytki'].includes(w) ? w : domyslny);
 const grub = sc => (sc.os === 'x' ? sc.y[1] - sc.y[0] : sc.x[1] - sc.x[0]);
 const wzdluz = sc => (sc.os === 'x' ? sc.x : sc.y);
 
@@ -2737,7 +2818,7 @@ function zapiszKondygnacje(doc, kond, stan) {
 
   p.sciany_zewnetrzne = stan.sciany.filter(z => z.strona).map(z => ({ id: z.id, strona: z.strona, grubosc: z.grubosc,
     zakres: { x: z.x.map(v => zaokr(v)), y: z.y.map(v => zaokr(v)) }, kolor_elewacji: z.kolorZew, kolor_wewnatrz: z.kolor }));
-  (p.sciany_wewnetrzne || []).forEach(w => { const z = stan.sciany.find(e => e.id === w.id); if (z) w.kolor = z.kolor; });
+  (p.sciany_wewnetrzne || []).forEach(w => { const z = stan.sciany.find(e => e.id === w.id); if (z) { w.kolor = z.kolor; if (z.kolor2) w.kolor_drugiej_strony = z.kolor2; else delete w.kolor_drugiej_strony; } });
 
   const dodane = stan.sciany.filter(z => z.id === 'P-N1');
   if (dodane.length) p.sciany_dodane_w_edytorze = dodane.map(z => ({ id: z.id, opis: 'nadproże nad P-F3 i P-D2', zakres: { x: z.x, y: z.y }, kolor: z.kolor }));
@@ -2793,7 +2874,7 @@ function zapiszKondygnacje(doc, kond, stan) {
     return { ...p[o.lista].splice(i, 1)[0], lista: o.lista };
   });
 
-  p.podloga = { kolor: stan.podloga.kolor };
+  p.podloga = { kolor: stan.podloga.kolor, wzor: stan.podloga.wzor };
   stan.pomieszczenia.forEach(r => { Object.assign(p.pomieszczenia[r.indeks], { zakres: { x: r.x, y: r.y }, kolor_podlogi: r.kolor }); });
   if (kond === 'parter' && stan.schody) doc.schody.glowne.kolor = stan.schody.kolor;
 
@@ -3048,7 +3129,7 @@ function budujSciane(sc) {
     return !dziury.some(d => u > d[0] && u < d[1] && v > d[2] && v < d[3]);
   };
   const lico = u => poddasze && sc.strona === 'S' && stan.dach.x && stan.dach.x.some(x => Math.abs(x - u) < 0.001);   // boczne krawędzie lukarny
-  // Grupy materiałów: 0 wnętrze i ościeża, 1 elewacja, 2 wierzch
+  // Grupy materiałów: 0 wnętrze i ościeża, 1 elewacja albo druga strona ściany wewnętrznej (wschodnia lub południowa), 2 wierzch
   const kosze = [[], [], []];
   const n0 = -t / 2 - (sc.strona === 'N' || sc.strona === 'W' ? oc : 0), n1 = t / 2 + (sc.strona === 'S' || sc.strona === 'E' ? oc : 0), su = (u0 + u1) / 2;
   const sciankaZewPlus = sc.strona === 'S' || sc.strona === 'E', sciankaZewMinus = sc.strona === 'N' || sc.strona === 'W';
@@ -3058,7 +3139,7 @@ function budujSciane(sc) {
   for (let i = 0; i < U.length - 1; i++) for (let j = 0; j < V.length - 1; j++) {
     if (!pelne(i, j)) continue;
     const a = U[i] - su, b = U[i + 1] - su, c = V[j], d = V[j + 1];
-    quad(sciankaZewPlus ? 1 : 0, [a, c, n1], [b, c, n1], [b, d, n1], [a, d, n1]);
+    quad(sciankaZewPlus || sc.kolor2 ? 1 : 0, [a, c, n1], [b, c, n1], [b, d, n1], [a, d, n1]);
     quad(sciankaZewMinus ? 1 : 0, [b, c, n0], [a, c, n0], [a, d, n0], [b, d, n0]);
     pasy.forEach(([p, q, k]) => {
       if (!pelne(i - 1, j)) quad((i === 0 || lico(U[i])) && sc.strona ? 1 : k, [a, c, p], [a, c, q], [a, d, q], [a, d, p]);
@@ -3073,7 +3154,7 @@ function budujSciane(sc) {
   kosze.forEach((k, i) => { const ile = k.length / 3; if (ile) geo.addGroup(start, ile, i); start += ile; });
   geo.computeVertexNormals();
   const op = opcjeSciany(), przez = !!op.transparent;
-  const siatka = new THREE.Mesh(geo, [mat(zewn ? sc.kolorZew : sc.kolor, op), mat(sc.kolorZew || sc.kolor, op), mat(ciemniej(sc.kolorZew || sc.kolor, 0.72), op)]);
+  const siatka = new THREE.Mesh(geo, [mat(zewn ? sc.kolorZew : sc.kolor, op), mat(sc.kolorZew || sc.kolor2 || sc.kolor, op), mat(ciemniej(sc.kolorZew || sc.kolor, 0.72), op)]);
   siatka.castShadow = !przez; siatka.receiveShadow = !przez;
   siatka.position.set(sc.os === 'x' ? su : (sc.x[0] + sc.x[1]) / 2, przes(), sc.os === 'x' ? -(sc.y[0] + sc.y[1]) / 2 : -su);
   if (sc.os === 'y') siatka.rotation.y = Math.PI / 2;
@@ -3162,6 +3243,103 @@ function walecWycinek(r, h, od, kat, material) {
   geo.rotateX(-Math.PI / 2);
   const m = new THREE.Mesh(geo, material);
   m.castShadow = m.receiveShadow = true;
+  return m;
+}
+/* ---------- Miękkie i zaokrąglone kształty ---------- */
+const MOSIADZ = '#b08d57';
+const LISCIE = kolor => mat(kolor, { side: THREE.DoubleSide });
+// Grupa o wymiarach projektowych (w, h, d), rozciągnięta do wymiarów mebla
+function grupaSkali(g, m, w, h, d) { const s = new THREE.Group(); s.scale.set(m.w / w, m.h / h, m.d / d); g.add(s); return s; }
+function kula(rodzic, r, x, y, z, material) {
+  const k = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), material);
+  k.position.set(x, y, z); k.castShadow = k.receiveShadow = true; rodzic.add(k);
+  return k;
+}
+function toczony(rodzic, profil, material) {
+  const t = new THREE.Mesh(new THREE.LatheGeometry(profil.map(q => new THREE.Vector2(...q)), 40), material);
+  t.castShadow = t.receiveShadow = true; rodzic.add(t);
+  return t;
+}
+// Poduszka: kula „napompowana” w stronę prostopadłościanu
+function miekka(rodzic, w, h, d, material, e, ev) {
+  const g = new THREE.SphereGeometry(1, 32, 20), p = g.attributes.position, f = (v, q) => Math.sign(v) * Math.abs(v) ** q;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z) || 1e-9, q = r ** ev;
+    p.setXYZ(i, w / 2 * q * f(x / r, e), h / 2 * f(y, ev), d / 2 * q * f(z / r, e));
+  }
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, material);
+  m.castShadow = m.receiveShadow = true; rodzic.add(m);
+  return m;
+}
+function galaz(rodzic, a, b, r, material) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), w = walec(rodzic, r * 0.6, r, A.distanceTo(B), 0, 0, 0, material, 6);
+  w.position.copy(A).lerp(B, 0.5); w.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.sub(A).normalize());
+}
+function wazon(rodzic, x, y, z, r, h, kolor, trawa) {
+  const w = toczony(rodzic, [[0.001, 0], [r * 0.6, 0], [r, h * 0.35], [r * 0.8, h * 0.7], [r * 0.35, h * 0.9], [r * 0.42, h]], mat(kolor, { roughness: 0.4, side: THREE.DoubleSide }));
+  w.position.set(x, y, z);
+  if (trawa) { const t = new THREE.Mesh(geoTrawy(), mat('#cdb27c', { side: THREE.DoubleSide })); t.scale.setScalar(trawa); t.position.set(x, y + h * 0.6, z); t.castShadow = true; rodzic.add(t); }
+}
+function donica(rodzic, r, h, kolor) {
+  toczony(rodzic, [[0.001, 0], [r * 0.78, 0], [r, h], [r * 0.92, h], [r * 0.9, h * 0.9], [0.001, h * 0.9]], mat(kolor, { roughness: 0.6, side: THREE.DoubleSide }));
+  walec(rodzic, r * 0.88, r * 0.88, 0.01, 0, h * 0.9, 0, mat('#3b2c20'));
+}
+function materialZPlotna(c, kolor) {
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const m = mat(kolor, { map: t }); m.userData.wlasnaTekstura = true;
+  return m;
+}
+function marmur(kolor, zyla) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), r = losowe(77);
+  c.width = c.height = 256; x.fillStyle = kolor; x.fillRect(0, 0, 256, 256); x.strokeStyle = zyla;
+  for (let i = 0; i < 13; i++) {
+    let a = r() * 256, b = r() * 256, k = 0.6 + r() * 0.7;
+    x.globalAlpha = 0.2 + 0.5 * r(); x.lineWidth = 0.5 + 1.3 * r(); x.beginPath(); x.moveTo(a, b);
+    for (let j = 0; j < 26; j++) { k += (r() - 0.5) * 0.9; a += Math.cos(k) * 9; b += Math.sin(k) * 9; x.lineTo(a, b); }
+    x.stroke();
+  }
+  const m = materialZPlotna(c, '#ffffff');
+  m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping; m.roughness = 0.42;
+  return m;
+}
+// Zewnętrzna linia oparcia sofy: odcinek prosty 0,85 m na wschód, ćwierć koła R = 1,75 m, odcinek prosty 0,8 m na południe.
+// Punkt ścieżki: [x, y, kierunek w stopniach, długość od początku]
+const SCIEZKA_SOFY = (() => {
+  const P = [], R = 1.75, l = R * Math.PI / 2;
+  for (let i = 0; i <= 6; i++) P.push([5.35 + 0.85 * i / 6, 3.9, 0, 0.85 * i / 6]);
+  for (let i = 1; i <= 30; i++) { const a = Math.PI / 2 * i / 30; P.push([6.2 + R * Math.sin(a), 2.15 + R * Math.cos(a), -3 * i, 0.85 + l * i / 30]); }
+  for (let i = 1; i <= 6; i++) P.push([7.95, 2.15 - 0.8 * i / 6, -90, 0.85 + l + 0.8 * i / 6]);
+  return P;
+})();
+// Punkt ścieżki i kierunek do jej środka (na prawo od kierunku biegu)
+function naSciezce(P, s) {
+  let i = 1;
+  while (i < P.length - 1 && P[i][3] < s) i++;
+  const a = P[i - 1], b = P[i], t = ogr((s - a[3]) / (b[3] - a[3]), 0, 1), [x, y, k] = [0, 1, 2].map(j => a[j] + (b[j] - a[j]) * t), q = k * Math.PI / 180;
+  return [x, y, Math.sin(q), -Math.cos(q)];
+}
+// Zaokrąglony przekrój [od, do, dół, góra, promień] przeciągnięty wzdłuż ścieżki; konce = długość zaokrąglenia końców
+function wzdluzSciezki(rodzic, P, s0, s1, [o0, o1, z0, z1, r], material, konce, dx, dy) {
+  const L = s1 - s0, n = Math.max(6, Math.ceil(L / 0.08)), S = Array.from({ length: n + 1 }, (_, i) => L * i / n), p = [], ix = [], K = 20;
+  if (konce) [10, 25, 40, 55, 70].forEach(a => { const q = konce * (1 - Math.cos(a * Math.PI / 180)); S.push(q, L - q); });
+  S.sort((a, b) => a - b);
+  S.forEach(q => {
+    const [x, y, nx, ny] = naSciezce(P, s0 + q), e = Math.min(q, L - q), c = konce && e < konce ? Math.sqrt(Math.max(0.3, 1 - (1 - e / konce) ** 2)) : 1, sr = (o0 + o1) / 2, zs = (z0 + z1) / 2;
+    const ho = (o1 - o0) / 2 - konce * (1 - c), hz = (z1 - z0) / 2 - konce * (1 - c);
+    [[1, -1, -90], [1, 1, 0], [-1, 1, 90], [-1, -1, 180]].forEach(([a, b, k0]) => {
+      for (let i = 0; i < K / 4; i++) { const k = (k0 + 90 * i / (K / 4 - 1)) * Math.PI / 180, o = sr + a * (ho - r) + r * Math.cos(k), z = zs + b * (hz - r) + r * Math.sin(k); p.push(x + nx * o + dx, z, -(y + ny * o + dy)); }
+    });
+  });
+  const N = S.length, ile = N * K;
+  for (let i = 0; i < N - 1; i++) for (let j = 0; j < K; j++) { const a = i * K + j, b = i * K + (j + 1) % K; ix.push(a, a + K, b, b, a + K, b + K); }
+  // zamknięcia mają własne wierzchołki, żeby krawędź była wyraźna
+  p.push(...p.slice(0, 3 * K), ...p.slice(3 * (ile - K), 3 * ile));
+  for (let j = 1; j < K - 1; j++) ix.push(ile, ile + j, ile + j + 1, ile + K, ile + K + j + 1, ile + K + j);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, material);
+  m.castShadow = m.receiveShadow = true; rodzic.add(m);
   return m;
 }
 const MEBLE = {
@@ -3255,6 +3433,150 @@ const MEBLE = {
     const y = nog + s * 0.58, hp = s - y, lw = m.w - pod - sz;
     [0, 1].forEach(i => pudelko(g, lw / 2 - 0.012, hp, gl - op - 0.01, -m.w / 2 + pod + lw * (i + 0.5) / 2, y, z0 + op + (gl - op) / 2, k.glowny));
     pudelko(g, sz - 0.012, hp, m.d - op - 0.01, m.w / 2 - sz / 2, y, z0 + op + (m.d - op) / 2, k.glowny);
+  },
+  /* Salon „Jeden ruch”. Kształty liczone w wymiarach z projektu, potem skalowane do wymiarów mebla. */
+  sofa_luk(g, m, k) {
+    const s = grupaSkali(g, m, 2.768, 0.78, 2.718), P = SCIEZKA_SOFY, L = P[P.length - 1][3], dx = -6.566, dy = -2.541;
+    const ciag = (a, b, pr, mt, konce = 0) => wzdluzSciezki(s, P, a, b, pr, mt, konce, dx, dy);
+    ciag(0.01, L - 0.01, [0.04, 1.07, 0.05, 0.32, 0.05], k.ciemny);
+    [0, 1.1, 2.2, 3.3].forEach((a, i) => ciag(a + 0.008, (i < 3 ? a + 1.1 : L) - 0.008, [0.3, 1.1, 0.29, 0.46, 0.075], k.glowny, 0.05));
+    ciag(0, L, [0, 0.34, 0.1, 0.76, 0.15], k.glowny);
+    [0, L].forEach(q => {       // zaokrąglone końce oparcia
+      const [x, y, nx, ny] = naSciezce(P, q), a = x + nx * 0.17 + dx, b = -(y + ny * 0.17 + dy);
+      walec(s, 0.168, 0.168, 0.5, a, 0.1, b, k.glowny);
+      kula(s, 0.168, a, 0.592, b, k.glowny);
+    });
+    [[0.5, '#dba292'], [0.95, '#eadcc4'], [3.5, '#dca94e'], [3.95, '#dba292']].forEach(([q, c]) => {
+      const [x, y, nx, ny] = naSciezce(P, q), p = miekka(s, 0.46, 0.42, 0.15, mat(c, { roughness: 0.9 }), 0.45, 0.75);
+      p.position.set(x + nx * 0.46 + dx, 0.655, -(y + ny * 0.46 + dy));
+      p.rotation.order = 'YXZ'; p.rotation.y = Math.atan2(nx, -ny); p.rotation.x = -0.31;
+    });
+  },
+  fotel_obrotowy(g, m, k) {
+    const s = grupaSkali(g, m, 0.82, 0.7, 0.82), r = 0.39, mos = mat(MOSIADZ, { metalness: 0.5, roughness: 0.4 });
+    walec(s, 0.24, 0.24, 0.03, 0, 0, 0, mos); walec(s, 0.03, 0.03, 0.17, 0, 0.03, 0, mos);
+    toczony(s, [[0.001, 0.16], [r * 0.7, 0.16], [r * 0.94, 0.2], [r * 0.98, 0.3], [r * 0.85, 0.36], [0.001, 0.36]], k.glowny);
+    miekka(s, r * 1.62, 0.17, r * 1.6, k.glowny, 0.8, 0.5).position.set(0, 0.365, 0.03);
+    const luk = [], R = r - 0.05;   // oparcie obejmuje siedzisko, otwarte od przodu
+    for (let i = 0; i <= 44; i++) { const a = (200 - 5 * i) * Math.PI / 180; luk.push([Math.cos(a) * (r + 0.02), Math.sin(a) * (r + 0.02), a * 180 / Math.PI - 90, (r + 0.02) * i * 5 * Math.PI / 180]); }
+    wzdluzSciezki(s, luk, 0, luk[44][3], [0, 0.14, 0.2, 0.7, 0.065], k.glowny, 0, 0, 0);
+    [-20, 200].forEach(q => { const a = q * Math.PI / 180, x = Math.cos(a) * R, z = -Math.sin(a) * R; walec(s, 0.066, 0.066, 0.43, x, 0.2, z, k.glowny); kula(s, 0.067, x, 0.632, z, k.glowny); });
+  },
+  dywan(g, m, k) {
+    walec(g, 0.5, 0.5, m.h * 0.75, 0, 0, 0, k.glowny, 72).scale.set(m.w, 1, m.d);
+    walec(g, 0.5, 0.5, m.h * 0.25, 0, m.h * 0.75, 0, k.glowny, 72).scale.set(m.w * 0.985, 1, m.d * 0.985);
+    g.children.forEach(w => { w.castShadow = false; });
+  },
+  stolik_kamien(g, m, k) {
+    // Blat w kształcie kamyka na trzech walcach, na nim wazon i dwie książki
+    const s = grupaSkali(g, m, 1.02, 0.33, 0.92), kam = marmur(m.kolor, '#d9a79a'), ob = new THREE.Shape();
+    for (let i = 0; i < 64; i++) {
+      const t = Math.PI * i / 32, q = 1 + 0.12 * Math.cos(3 * t), a = 0.48 * q * Math.cos(t), b = 0.36 * q * Math.sin(t), c = Math.cos(0.35), n = Math.sin(0.35);
+      ob[i ? 'lineTo' : 'moveTo'](a * c - b * n, a * n + b * c);
+    }
+    ob.closePath();
+    const geo = new THREE.ExtrudeGeometry(ob, { depth: 0.03, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 });
+    geo.rotateX(-Math.PI / 2);
+    const blat = new THREE.Mesh(geo, kam); blat.position.y = 0.285; blat.castShadow = blat.receiveShadow = true; s.add(blat);
+    [[-0.22, 0.08], [0.2, -0.1], [0.04, 0.16]].forEach(([x, z]) => walec(s, 0.08, 0.08, 0.27, x, 0, z, kam));
+    const deco = new THREE.Group(); deco.position.y = m.h; g.add(deco);
+    wazon(deco, 0.13, 0, -0.1, 0.07, 0.17, '#8c2a33', 0.3);
+    pudelko(deco, 0.3, 0.035, 0.22, -0.18, 0, 0.07, mat('#eadcc4')).rotation.y = 0.5; pudelko(deco, 0.27, 0.03, 0.2, -0.18, 0.035, 0.07, mat('#dca94e')).rotation.y = 0.35;
+  },
+  stolik_noga(g, m, k) {
+    const h = m.h, s = grupaSkali(g, m, 2, h, 2);
+    toczony(s, [[0.001, 0], [0.55, 0], [0.5, 0.03], [0.12, h * 0.3], [0.1, h * 0.8], [0.3, h - 0.03], [0.99, h - 0.03], [1, h - 0.015], [0.99, h], [0.001, h]], marmur(m.kolor, '#a89878'));
+  },
+  kominek_portal(g, m, k) {
+    // Bryła do sufitu w kolorze ściany, a przed nią kamienny portal, gzyms i płyta przed paleniskiem
+    const s = grupaSkali(g, m, 1.28, 2.7, 0.87), t = -0.435, c = (a, b) => (a + b) / 2, kam = marmur('#e2d4bb', '#a89878');
+    const bryla = (x0, x1, y0, y1, z0, z1, mt) => pudelko(s, x1 - x0, y1 - y0, z1 - z0, c(x0, x1), y0, t + c(z0, z1), mt);
+    // szerokości liczone od osi: palenisko 72 cm, portal 112 cm, gzyms 128 cm
+    bryla(-0.64, 0.64, 0, 0.12, 0, 0.42, k.glowny); bryla(-0.64, 0.64, 0.8, 2.7, 0, 0.42, k.glowny);
+    bryla(-0.64, -0.36, 0.12, 0.8, 0, 0.42, k.glowny); bryla(0.36, 0.64, 0.12, 0.8, 0, 0.42, k.glowny);
+    const sadza = mat('#171311', { roughness: 0.95 });
+    bryla(-0.36, 0.36, 0.12, 0.8, 0.01, 0.05, sadza); bryla(-0.36, 0.36, 0.12, 0.13, 0.05, 0.41, sadza);
+    [-1, 1].forEach(q => { bryla(Math.min(q * 0.36, q * 0.56), Math.max(q * 0.36, q * 0.56), 0, 0.8, 0.42, 0.49, kam); bryla(Math.min(q * 0.35, q * 0.57), Math.max(q * 0.35, q * 0.57), 0, 0.12, 0.42, 0.51, kam); });
+    bryla(-0.56, 0.56, 0.8, 1.02, 0.42, 0.49, kam); bryla(-0.64, 0.64, 1.02, 1.07, 0.4, 0.59, kam); bryla(-0.64, 0.64, 0, 0.035, 0.42, 0.87, kam);
+    [-1, 0, 1].forEach(q => { const p = walec(s, 0.035, 0.035, 0.4, 0, 0, 0, mat('#4a3020'), 10); p.rotation.z = Math.PI / 2; p.rotation.y = q * 0.3; p.position.set(q * 0.04, 0.165 + (q ? 0 : 0.05), t + 0.22 + q * 0.06); });
+    [[-0.2, 0.2], [-0.1, 0.32], [0, 0.4], [0.1, 0.3], [0.19, 0.22]].forEach(([x, h], i) => {
+      [[1, '#f08a2c'], [0.6, '#ffd070']].forEach(([q, kol], j) => { const f = walec(s, 0.001, 0.055 * q, h * q, x, 0.17, t + 0.2 + (i % 2) * 0.05 + j * 0.04, mat(kol, { emissive: kol, emissiveIntensity: 0.9 }), 10); f.castShadow = false; });
+    });
+    const mos = mat(MOSIADZ, { metalness: 0.5, roughness: 0.4 });
+    [0.42, 0.52].forEach(x => { walec(s, 0.032, 0.032, 0.03, -x, 1.07, t + 0.5, mos); walec(s, 0.012, 0.012, 0.22, -x, 1.1, t + 0.5, mat('#efe5d0')); });
+    wazon(s, 0.48, 1.07, t + 0.5, 0.055, 0.17, '#8c2a33', 0);
+  },
+  obraz(g, m, k) {
+    pudelko(g, m.w, m.h, m.d * 0.8, 0, 0, -m.d * 0.1, k.glowny);
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 210; c.height = 256;
+    x.fillStyle = '#efdfc8'; x.fillRect(0, 0, 210, 256);
+    [['#575632', 92, 150, 42, 62, 0.5], ['#dba292', 84, 156, 46, 44, -0.4], ['#dca94e', 72, 118, 54, 34, -0.2], ['#8c2a33', 146, 62, 17, 17, 0]].forEach(([kol, a, b, r1, r2, o]) => { x.fillStyle = kol; x.beginPath(); x.ellipse(a, b, r1, r2, o, 0, 7); x.fill(); });
+    const p = pudelko(g, m.w - 0.04, m.h - 0.04, 0.004, 0, 0.02, m.d * 0.35, materialZPlotna(c, '#ffffff'));
+    p.castShadow = false;
+  },
+  tv_rama(g, m, k) {
+    pudelko(g, m.w, m.h, m.d - 0.006, 0, 0, -0.003, k.glowny);
+    pudelko(g, m.w - 0.05, m.h - 0.05, 0.006, 0, 0.025, m.d / 2 - 0.003, k.ekran);
+  },
+  sztukateria(g, m, k) {
+    const t = 0.03;
+    [0, m.h - t].forEach(y => pudelko(g, m.w, t, m.d, 0, y, 0, k.glowny));
+    [-1, 1].forEach(q => pudelko(g, t, m.h - 2 * t, m.d, q * (m.w / 2 - t / 2), t, 0, k.glowny));
+  },
+  komoda(g, m, k) {
+    const n = Math.max(1, Math.round(m.w / 0.46)), s = m.w / n, nog = Math.min(0.16, m.h * 0.3), mos = mat(MOSIADZ, { metalness: 0.5, roughness: 0.4 });
+    pudelko(g, m.w, m.h - nog, m.d - 0.012, 0, nog, -0.006, k.glowny);
+    for (let i = 0; i < n; i++) {
+      const x = -m.w / 2 + s * (i + 0.5);
+      pudelko(g, s - 0.01, m.h - nog - 0.04, 0.01, x, nog + 0.02, m.d / 2 - 0.006, k.glowny);
+      if (i) pudelko(g, 0.006, m.h - nog - 0.04, 0.002, x - s / 2, nog + 0.02, m.d / 2 - 0.011, k.ciemny);
+      kula(g, 0.013, x - s * 0.36, nog + (m.h - nog) * 0.5, m.d / 2 + 0.008, mos);
+    }
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, c]) => walec(g, 0.016, 0.012, nog, a * (m.w / 2 - 0.12), 0, c * (m.d / 2 - 0.07), mos, 12));
+  },
+  lampa_stolowa(g, m, k) {
+    const s = grupaSkali(g, m, 0.3, 0.37, 0.3);
+    toczony(s, [[0.001, 0], [0.09, 0], [0.09, 0.02], [0.03, 0.05], [0.03, 0.22], [0.001, 0.22]], mat(m.kolor, { metalness: 0.5, roughness: 0.4 }));
+    toczony(s, [[0.001, 0.21], [0.14, 0.21], [0.15, 0.22], [0.143, 0.267], [0.121, 0.308], [0.09, 0.34], [0.046, 0.363], [0.001, 0.37]], mat('#fff0d6', { emissive: '#ffe0b0', emissiveIntensity: 0.55 }));
+  },
+  lampy_kule(g, m, k) {
+    // Cztery szklane kule na różnych wysokościach; spód najniższej = spód mebla
+    const s = grupaSkali(g, m, 0.81, 0.84, 0.85), linka = mat(m.kolor, { metalness: 0.4, roughness: 0.5 }), szklo = mat('#fff3df', { emissive: '#ffe3b8', emissiveIntensity: 0.6, roughness: 0.3 });
+    [[-0.275, 0.29, 0.02, 0.13], [0.125, 0.44, 0.37, 0.1], [0.245, 0.16, -0.13, 0.16], [-0.075, 0.48, -0.345, 0.08]].forEach(([x, y, z, r]) => { kula(s, r, x, y, z, szklo); walec(s, 0.005, 0.005, 0.84 - y - r, x, y + r, z, linka, 6); });
+  },
+  wazon(g, m, k) { wazon(g, 0, 0, 0, Math.min(m.w, m.d) / 2, m.h * 0.38, m.kolor, m.h * 0.75); },
+  drzewko(g, m, k) {
+    // Oliwka w donicy
+    const r = losowe(23), pien = mat('#6d5a45'), li = new THREE.Group(), R = Math.min(m.w, m.d) / 2;
+    donica(g, 0.23 * m.w / 0.9, 0.4 * m.h / 2.1, m.kolor);
+    walec(g, 0.018, 0.026, m.h * 0.45, 0, 0.3 * m.h / 2.1, 0, pien, 8);
+    for (let i = 0; i < 7; i++) {
+      const a = i * 0.9 + r(), q = R * (0.25 + 0.35 * r()), y = m.h * (0.66 + 0.2 * r()), p = [Math.cos(a) * q, y, Math.sin(a) * q];
+      galaz(g, [0, m.h * 0.42, 0], p, 0.011, pien);
+      const c = new THREE.Mesh(geoLisci(170, 0.13), LISCIE('#8a9670')); c.position.set(...p); c.scale.set(R * 0.5, m.h * 0.115, R * 0.5); c.rotation.y = a * 2; c.castShadow = c.receiveShadow = true; li.add(c);
+    }
+    g.add(li);
+  },
+  roslina(g, m, k) {
+    // Roślina o dużych liściach w donicy
+    const r = losowe(31), lod = mat('#5b6b3a'), n = 18, R = Math.min(m.w, m.d) / 2, H = m.h, p = [];
+    donica(g, 0.24 * m.w / 1, 0.36 * H / 1.9, m.kolor);
+    walec(g, 0.012, 0.018, H * 0.72, 0, 0.3 * H / 1.9, 0, lod, 8);
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.4, w = i / n, q0 = R * 0.28, y = H * (0.3 + 0.58 * w), dl = R * (0.78 - 0.25 * w) * (0.9 + 0.2 * r()), sp = 0.1 - 0.5 * r() * (1 - w), ca = Math.cos(a), sa = Math.sin(a), N = 7;
+      galaz(g, [0, y - 0.1 * H, 0], [ca * q0, y, sa * q0], 0.006, lod);
+      const pkt = (t, b) => { const sz = b * dl * 0.34 * Math.sin(Math.PI * Math.min(1, t * 0.93 + 0.05)) ** 0.8, q = Math.min(R, q0 + dl * t); return [ca * q - sa * sz, y + dl * (sp * t + 0.3 * t - 0.55 * t * t) + Math.abs(b) * sz * b * 0.25, sa * q + ca * sz]; };
+      for (let j = 0; j < N; j++) for (const b of [-1, 0]) { const A = pkt(j / N, b), B = pkt(j / N, b + 1), C = pkt((j + 1) / N, b + 1), D = pkt((j + 1) / N, b); p.push(...A, ...B, ...C, ...A, ...C, ...D); }
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.computeVertexNormals();
+    const l = new THREE.Mesh(geo, LISCIE('#4f6b35')); l.castShadow = l.receiveShadow = true; g.add(l);
+  },
+  zaslona(g, m, k) {
+    const n = Math.max(12, Math.round(m.w * 70)), p = [], ix = [];
+    for (let i = 0; i <= n; i++) { const x = m.w * i / n, f = Math.sin(x * 52 + 0.5 * Math.sin(x * 7)) * m.d / 2; [[0, 1], [0.5, 0.87], [1, 0.65]].forEach(([h, q]) => p.push(x - m.w / 2, m.h * h, f * q)); }
+    for (let i = 0; i < n; i++) [0, 1].forEach(j => { const a = 3 * i + j; ix.push(a, a + 3, a + 4, a, a + 4, a + 1); });
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setIndex(ix); geo.computeVertexNormals();
+    const z = new THREE.Mesh(geo, mat(m.kolor, { side: THREE.DoubleSide, roughness: 1 })); z.castShadow = z.receiveShadow = true; g.add(z);
   },
   tv(g, m, k) {
     pudelko(g, m.w, m.h, m.d, 0, 0, 0, k.glowny);
@@ -3435,6 +3757,13 @@ function plotno(wzor) {
       });
       x.fillStyle = 'rgba(70,45,20,.42)'; x.fillRect(0, i * 64, 512, 2);
     }
+  } else if (wzor === 'jodelka') {             // kafel tekstury = 1,44 x 1,44 m, klepki 12 x 72 cm
+    const u = 512 / 12, odcien = Array.from({ length: 24 }, () => 205 + Math.floor(los() * 50));
+    const klepka = (a, b, w, h, ton) => [-512, 0, 512].forEach(p => [-512, 0, 512].forEach(q => {
+      x.fillStyle = 'rgb(112,84,58)'; x.fillRect(a * u + p, b * u + q, w * u, h * u);
+      x.fillStyle = `rgb(${ton},${ton - 6},${ton - 14})`; x.fillRect(a * u + p + 0.8, b * u + q + 0.8, w * u - 1.6, h * u - 1.6);
+    }));
+    for (let j = 0; j < 12; j++) { klepka(j, j, 6, 1, odcien[j]); klepka(j, (j + 1) % 12, 1, 6, odcien[j + 12]); }
   } else if (wzor === 'dach') {                // dachówka: rzędy co 30 cm, przesunięte co drugi
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
       const v = 226 + Math.floor(los() * 29);
@@ -3473,7 +3802,7 @@ function plotno(wzor) {
 function podlogaMat(kolor, wzor) {
   const t = new THREE.CanvasTexture(plotno(wzor));
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  if (wzor === 'kamien') t.repeat.set(0.5, 0.5); else t.repeat.set(wzor === 'deski' ? 1 / 2.4 : 1 / 1.2, 1 / 1.2);
+  if (wzor === 'kamien') t.repeat.set(0.5, 0.5); else if (wzor === 'jodelka') { t.repeat.set(1 / 1.44, 1 / 1.44); t.rotation = Math.PI / 4; } else t.repeat.set(wzor === 'deski' ? 1 / 2.4 : 1 / 1.2, 1 / 1.2);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
   const m = mat(kolor, { map: t });
@@ -3507,7 +3836,7 @@ function pasyPodlogi() {
 }
 function budujPodloge() {
   const g = new THREE.Group();
-  const gr = plyta(), beton = mat('#b9b3a7'), posadzka = podlogaMat(stan.podloga.kolor, 'deski');
+  const gr = plyta(), beton = mat('#b9b3a7'), posadzka = podlogaMat(stan.podloga.kolor, stan.podloga.wzor);
   if (aktywny === 'poddasze') {
     const a = -stan.oc, L = stan.L + stan.oc, B = stan.B + stan.oc, w = stan.meble.find(m => m.typ === 'wyjscie');
     const k = new THREE.Shape([[a, a], [L, a], [L, B], [a, B]].map(q => new THREE.Vector2(...q)));
@@ -4363,12 +4692,13 @@ function pokazWlasciwosci() {
     const maluj = () => { budujSciane(e); rysujObrys(); odswiez(); };
     if (e.strona) poleKoloru('Kolor elewacji', () => e.kolorZew, v => { e.kolorZew = v; maluj(); });
     if (!zewn) poleKoloru(e.strona ? 'Kolor od środka' : 'Kolor ściany', () => e.kolor, v => { e.kolor = v; maluj(); });
+    if (!e.strona && !e.podBiegiem && e.kolor2 !== undefined) poleKoloru(e.os === 'y' ? 'Kolor od wschodu' : 'Kolor od południa', () => e.kolor2 || e.kolor, v => { e.kolor2 = v; maluj(); });
     if (e.strona) przyciskWszystkie('Ten kolor elewacji na cały dom', () => {
       POZIOMY.forEach(k => stany[k].sciany.filter(s => s.strona).forEach(s => { s.kolorZew = e.kolorZew; }));
       przerysujSciany();
     });
     if (!zewn) przyciskWszystkie(e.strona ? 'Kolor od środka na wszystkie ściany ' + KONDYGNACJE[aktywny].calosc : 'Ten kolor na wszystkie ściany ' + KONDYGNACJE[aktywny].calosc + ' w środku', () =>
-      stan.sciany.forEach(s => { s.kolor = e.kolor; budujSciane(s); }));
+      stan.sciany.forEach(s => { s.kolor = e.kolor; if (s.kolor2) s.kolor2 = null; budujSciane(s); }));
   } else if (z.rodzaj === 'otwor') wlasciwosciOtworu(e, naglowek);
   else if (z.rodzaj === 'mebel') wlasciwosciMebla(e, naglowek);
   else if (z.rodzaj === 'dach') {
@@ -4731,6 +5061,7 @@ function przeszkody() {
   const wysoki = Math.ceil((1.85 + 0.32) / s.hs);   // pierwszy stopień, pod którym mieści się człowiek
   return [...murki(), { x: [s.x[0], s.dzielaca[1]], y: [poczatek, s.yKoniec] }, { x: [s.dzielaca[1], s.x[1]], y: [s.yPodest - Math.max(0, wysoki - 1 - s.naPodest) * s.stopien, s.yKoniec] }];
 }
+const OKRAGLE = ['fotel_obrotowy', 'stolik_noga', 'stolik_kamien', 'wazon', 'lampa_stolowa', 'drzewko', 'roslina'];
 const wzrost = () => oczy + PONAD_OCZAMI + 0.02;
 function wolne(x, y, sciany = przeszkody()) {
   if (x < 0 || y < 0 || x > stan.L || y > stan.B) return false;
@@ -4738,9 +5069,14 @@ function wolne(x, y, sciany = przeszkody()) {
   const blisko = (dx, dy, r) => dx * dx + dy * dy < r * r;
   if (sciany.some(m => blisko(x - ogr(x, ...m.x), y - ogr(y, ...m.y), PROMIEN_CIALA))) return false;
   return !stan.meble.some(m => {
-    if (m.spod > 1.7) return false;
+    if (m.spod > 1.7 || m.typ === 'dywan' || m.typ === 'zaslona') return false;
     const a = THREE.MathUtils.degToRad(m.obrot), dx = x - m.x, dy = y - m.y;
     const u = dx * Math.cos(a) + dy * Math.sin(a), v = -dx * Math.sin(a) + dy * Math.cos(a);
+    // Sofa w łuku blokuje tylko tam, gdzie naprawdę stoi; przed siedziskiem można chodzić.
+    if (m.typ === 'sofa_luk') return SCIEZKA_SOFY.some((p, i) => { const q = naSciezce(SCIEZKA_SOFY, p[3]), fx = m.w / 2.768, fy = m.d / 2.718;
+      return [0.12, 0.35, 0.6, 0.85, 1].some(o => blisko(u - (q[0] + q[2] * o - 6.566) * fx, v - (q[1] + q[3] * o - 2.541) * fy, 0.24)); });
+    if (OKRAGLE.includes(m.typ)) { const f = m.typ === 'drzewko' || m.typ === 'roslina' ? 0.58 : 1; return Math.hypot(u / (m.w * f / 2 + 0.14), v / (m.d * f / 2 + 0.14)) < 1; }   // z rośliny przeszkadza donica, nie liście
+    if (m.typ === 'kominek_portal') return blisko(u - ogr(u, -m.w / 2, m.w / 2), v - ogr(v, -m.d / 2, m.d * 0.18), 0.14);   // po płycie przed paleniskiem można przejść
     return blisko(u - ogr(u, -m.w / 2, m.w / 2), v - ogr(v, -m.d / 2, m.d / 2), 0.14);
   });
 }
@@ -5010,7 +5346,14 @@ function rysujMapke() {
   if (stan.dach) for (let x = 0; x < stan.L; x += 0.1) for (let y = 0; y < stan.B; y += 0.1) if (podDachem(x + 0.05, y + 0.05) < wzrost()) { g.fillStyle = '#e3d8c9'; g.fillRect(x, y, 0.11, 0.11); }
   if (widok.meble) stan.meble.forEach(m => {
     g.save(); g.translate(m.x, m.y); g.rotate(m.obrot * Math.PI / 180);
-    g.fillStyle = '#dbe7e1'; g.fillRect(-m.w / 2, -m.d / 2, m.w, m.d); g.restore();
+    g.fillStyle = '#dbe7e1'; g.beginPath();
+    if (m.typ === 'sofa_luk') {
+      g.scale(m.w / 2.768, m.d / 2.718);
+      const brzeg = o => SCIEZKA_SOFY.map(p => { const q = naSciezce(SCIEZKA_SOFY, p[3]); return [q[0] + q[2] * o - 6.566, q[1] + q[3] * o - 2.541]; });
+      [...brzeg(0), ...brzeg(1.1).reverse()].forEach(q => g.lineTo(...q));
+    } else if (OKRAGLE.includes(m.typ)) g.ellipse(0, 0, m.w / 2, m.d / 2, 0, 0, Math.PI * 2);
+    else if (m.typ !== 'dywan' && m.typ !== 'lampy_kule') g.rect(-m.w / 2, -m.d / 2, m.w, m.d);
+    g.fill(); g.restore();
   });
   g.fillStyle = '#4b524f';
   murki().forEach(m => { g.fillRect(m.x[0], m.y[0], m.x[1] - m.x[0], m.y[1] - m.y[0]); });
