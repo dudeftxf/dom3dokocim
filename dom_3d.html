@@ -231,13 +231,13 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 
 <div id="blad" hidden><div><h2>Nie udało się uruchomić widoku 3D</h2><p id="blad-tekst"></p></div></div>
 
-<!-- Model zapasowy (specyfikacja 2.5). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
+<!-- Model zapasowy (specyfikacja 2.6). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
 <script type="application/json" id="dane-domu">
 {
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.5",
+    "wersja": "2.6",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -1468,6 +1468,22 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           "kolor_ramy": "#754829"
         }
       ],
+      "zabudowa_kuchni": {
+        "kolor_wysokiej_zabudowy": "#754829",
+        "witryna": {
+          "opis": "podświetlana, przeszklona z przodu i od strony salonu, czarna rama, przy boku słupka z piekarnikiem",
+          "wymiar": [
+            0.4,
+            0.57
+          ],
+          "wysokosc": 2.2,
+          "srodek": {
+            "x": 7.655,
+            "y": 5.9
+          }
+        },
+        "status": "ustalone_przez_inwestora, wymiary witryny to założenie"
+      },
       "uklad_salonu": {
         "nazwa": "Długa sofa, dwa fotele i kominek na środku",
         "kolory": "Fala bez ochry",
@@ -1538,7 +1554,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         "sciana_kominkowa": {
           "kolor": "#f3e8d5",
           "kolor_kominka": "#7c7748",
-          "opis": "kominek z kamiennym portalem na środku ściany (y 2.25), po bokach orzechowe regały do sufitu: po lewej książki i subwoofer, po prawej zdjęcia, ozdoby i wzmacniacz; kolumny i subwoofer za tkaniną akustyczną",
+          "opis": "kominek z kamiennym portalem na środku ściany (y 2.25), po bokach orzechowe regały do sufitu: do wysokości głośników (1,24 m) zamykane szafki, wyżej otwarte półki; po lewej książki i subwoofer, po prawej zdjęcia, ozdoby i wzmacniacz (na pierwszej otwartej półce); kolumny i subwoofer za tkaniną akustyczną",
           "kolor_regalow": "#754829"
         },
         "kolory_dodatkowe": {
@@ -2570,9 +2586,10 @@ const MEBLE_PARTERU = [
   ['M-umywalka-laz', 'umywalka', 'Umywalka w łazience', 'łazienka', 2.595, 6.2, 0.6, 0.45, 0.85, 0, 90, '#b98f62'],
   ['M-regal', 'regal', 'Regał w spiżarni', 'spiżarnia', 6.495, 8.275, 1.14, 0.55, 2.2, 0, 0, '#c2a079'],
   ['M-polki', 'regal', 'Półki w spiżarni', 'spiżarnia', 6.945, 7.5, 0.9, 0.25, 2.0, 0, 270, '#c2a079'],
-  ['M-cargo', 'slupek', 'Cargo', 'kuchnia', 7.655, 8.25, 0.57, 0.6, 2.2, 0, 0, '#b48a5e'],
-  ['M-lodowka', 'slupek', 'Lodówka', 'kuchnia', 7.655, 7.475, 0.95, 0.57, 2.2, 0, 90, '#b48a5e'],
-  ['M-piekarnik', 'piekarnik', 'Słupek z piekarnikiem', 'kuchnia', 7.655, 6.55, 0.9, 0.57, 2.2, 0, 90, '#b48a5e'],
+  ['M-cargo', 'slupek', 'Cargo', 'kuchnia', 7.655, 8.25, 0.57, 0.6, 2.2, 0, 0, '#754829'],
+  ['M-lodowka', 'slupek', 'Lodówka', 'kuchnia', 7.655, 7.475, 0.95, 0.57, 2.2, 0, 90, '#754829'],
+  ['M-piekarnik', 'piekarnik', 'Słupek z piekarnikiem', 'kuchnia', 7.655, 6.55, 0.9, 0.57, 2.2, 0, 90, '#754829'],
+  ['M-witryna', 'witryna', 'Podświetlana witrynka', 'kuchnia', 7.655, 5.9, 0.4, 0.57, 2.2, 0, 90, '#754829'],
   ['M-blat-n', 'szafki', 'Szafki z blatem, północ', 'kuchnia', 9.745, 8.25, 3.61, 0.6, 1.0, 0, 0, '#dcd6c6'],
   ['M-plyta', 'plyta', 'Płyta grzewcza', 'kuchnia', 8.61, 8.255, 0.62, 0.53, 0.02, 1.0, 0, '#26282a'],
   ['M-zlew', 'zlew', 'Zlew', 'kuchnia', 10.25, 8.255, 0.8, 0.43, 0.3, 1.0, 0, '#aeb4b5'],
@@ -3474,14 +3491,14 @@ function ramkaFoto(rodzic, x, y, z, w, h, wzor) {
   const a = new THREE.Group(); a.position.set(x, y, z); a.rotation.x = -0.1; rodzic.add(a);
   pudelko(a, w, h, 0.018, 0, 0, 0, mat(['#4a3020', '#8a7458', '#2b2724', '#6b4226'][wzor])); pudelko(a, w - 0.024, h - 0.024, 0.003, 0, 0.012, 0.0105, materialZPlotna(c, '#ffffff'), false);
 }
-// Regał do sufitu bez pleców: widać przez niego kolor ściany. Na dole zamykane szafki, półki w każdej kolumnie na innych wysokościach.
+// Regał do sufitu bez pleców: widać przez niego kolor ściany. Do wysokości głośników zamykane szafki, wyżej półki w każdej kolumnie na innych wysokościach.
 function regalPodSufit(g, m, k, rodzaj) {
   const mosiadz = mat(MOSIADZ, { metalness: 0.5, roughness: 0.4 }), w = m.w, H = m.h, d = m.d, b = 0.028, baza = 0.5, gr = 1.24, ks0 = rodzaj === 'ksiazki', wsp = (w - b) / 1.112;
   // Kolumny regału od ściany zewnętrznej do kominka: wąskie półki, schowek na głośnik, szerokie półki. Regał z ozdobami jest lustrzany.
   const szer = (ks0 ? [0.3, 0.31, 0.502] : [0.502, 0.31, 0.3]).map(q => q * wsp), n = 3, X = []; szer.reduce((a, q) => { X.push(a + q / 2); return a + q; }, -w / 2 + b / 2);
   const ODKRYTE = false, tkanina = mat(new THREE.Color(m.kolor).multiplyScalar(0.86), { roughness: 1 });
   const KS = ['#eadcc4', '#742a2e', '#5f5a38', '#dba292', '#a3907c', '#4a3a30', '#c9b59a', '#8c5a50', '#f0e6d6'], r = losowe({ mieszany: 71, ksiazki: 73, ozdoby: 79 }[rodzaj]), z = 0.02;
-  pudelko(g, w - 0.06, 0.07, d - 0.06, 0, 0, -0.03, k.ciemny); pudelko(g, w, baza - 0.07, d - 0.02, 0, 0.07, -0.01, k.glowny);
+  pudelko(g, w - 0.06, 0.07, d - 0.06, 0, 0, -0.03, k.ciemny); pudelko(g, w, gr - 0.07, d - 0.02, 0, 0.07, -0.01, k.glowny);
   X.forEach((x, i) => {
     const sw = szer[i], glosnik = i === 1, sub = ks0 && i === 2, h = glosnik ? gr - 0.08 : baza - 0.1;
     if (glosnik || sub) {     // ramka z orzecha i tkanina akustyczna w tym samym odcieniu
@@ -3491,12 +3508,16 @@ function regalPodSufit(g, m, k, rodzaj) {
         if (glosnik) MEBLE.kolumna(a, { w: 0.22, h: 1.02, d: 0.3 }, k); else { const c = mat('#1f1c1a'); pudelko(a, 0.38, 0.36, 0.3, 0, 0.02, 0.0, c); [[0.16, '#8f8a82', 0.008], [0.145, '#2b2826', 0.014], [0.05, '#8f8a82', 0.02]].forEach(([r0, q, e]) => { const o = walec(a, r0, r0, e, 0, 0, 0, mat(q), 36); o.rotation.x = Math.PI / 2; o.position.set(0, 0.2, 0.15 + e / 2); }); }
       } else pudelko(g, sw - 0.05, h - 0.04, 0.012, x, 0.1, d / 2 - 0.002, tkanina);
       [[0, 0.08], [0, 0.08 + h - 0.02]].forEach(([, y]) => pudelko(g, sw - 0.008, 0.02, 0.016, x, y, d / 2 - 0.004, k.glowny)); [-1, 1].forEach(q => pudelko(g, 0.022, h, 0.016, x + q * (sw / 2 - 0.015), 0.08, d / 2 - 0.004, k.glowny));
-    } else { pudelko(g, sw - 0.008, h, 0.016, x, 0.08, d / 2 - 0.006, k.glowny); kula(g, 0.012, x + (ks0 ? 1 : -1) * sw * 0.36, baza * 0.72, d / 2 + 0.012, mosiadz); }
-    if (i) pudelko(g, 0.005, baza - 0.1, 0.003, x - sw / 2, 0.08, d / 2 + 0.001, k.ciemny);
+    }
+    if (!glosnik) {     // drzwi szafki; w kolumnie z subwooferem zaczynają się nad tkaniną
+      const od = sub ? baza : 0.08; pudelko(g, sw - 0.008, gr - 0.012 - od, 0.016, x, od, d / 2 - 0.006, k.glowny);
+      if (sub) pudelko(g, sw - 0.008, 0.005, 0.003, x, od - 0.005, d / 2 + 0.001, k.ciemny);
+      kula(g, 0.012, x + (ks0 ? 1 : -1) * sw * 0.4, sub ? 0.86 : 0.72, d / 2 + 0.012, mosiadz);
+    }
+    if (i) pudelko(g, 0.005, gr - 0.1, 0.003, x - sw / 2, 0.08, d / 2 + 0.001, k.ciemny);
   });
-  X.forEach((x, i) => i !== 1 && pudelko(g, szer[i], b, d, x, baza, 0, k.glowny)); pudelko(g, w, 0.07, d, 0, H - 0.07, 0, k.glowny);
-  X.concat(w / 2 - b / 2).forEach((x, i) => pudelko(g, b, H - baza - 0.07, d - 0.03, i < 3 ? x - szer[i] / 2 : x, baza, -0.015, k.glowny));
-  const polozenia = [[0.9, 1.3, 1.66, 2.02, 2.34], [0.86, 1.2, 1.56, 1.98, 2.34], [0.94, 1.34, 1.74, 2.06, 2.34]];
+  X.forEach((x, i) => i !== 1 && pudelko(g, szer[i], b, d, x, gr, 0, k.glowny)); pudelko(g, w, 0.07, d, 0, H - 0.07, 0, k.glowny);
+  X.concat(w / 2 - b / 2).forEach((x, i) => pudelko(g, b, H - gr - 0.07, d - 0.03, i < 3 ? x - szer[i] / 2 : x, gr, -0.015, k.glowny));
   const ks = (x0, y, ile, hm) => { let a = x0; for (let i = 0; i < ile; i++) { const q = 0.02 + 0.018 * r(), h = hm * (0.76 + 0.22 * r()); pudelko(g, q, h, 0.17, a + q / 2, y, z, mat(KS[Math.floor(r() * 9)])); a += q + 0.002; } const p = pudelko(g, 0.024, hm * 0.8, 0.17, a + 0.036, y, z, mat(KS[ile % 9])); p.rotation.z = 0.22; };
   const stos = (x, y, q = 3) => { for (let i = 0; i < q; i++) pudelko(g, 0.22 - 0.018 * i, 0.03, 0.16, x, y + 0.031 * i, z, mat(KS[(i * 3 + 1) % 9])).rotation.y = 0.12 * i; };
   const roslinka = (x, y, zwis) => { const a = new THREE.Group(); a.position.set(x, y, z); g.add(a); donica(a, 0.065, 0.11, '#eadcc4'); for (let i = 0; i <= zwis; i++) { const c = new THREE.Mesh(geoLisci(150, 0.2), LISCIE('#6d8747')); c.position.set(i ? 0.1 + 0.02 * Math.sin(i * 2) : 0, 0.19 - i * 0.08, i ? 0.1 : 0.02); c.scale.setScalar(i ? 0.06 : 0.1); a.add(c); } };
@@ -3507,11 +3528,11 @@ function regalPodSufit(g, m, k, rodzaj) {
     [-0.055, 0.055].forEach(q => { pudelko(a, 0.095, 0.055, 0.004, q, 0.075, fr + 0.001, mat('#fff0cf', { emissive: '#ffd99a', emissiveIntensity: 0.55 }), false); const i = pudelko(a, 0.002, 0.042, 0.002, q + 0.012, 0.078, fr + 0.004, cz, false); i.rotation.z = -0.5; });
     [[0.165, 0.085, 0.032], [-0.165, 0.09, 0.02], [-0.165, 0.04, 0.012], [-0.06, 0.04, 0.01], [0, 0.04, 0.01], [0.06, 0.04, 0.01]].forEach(([q, y1, R]) => { const o = walec(a, R, R, 0.02, 0, 0, 0, al, 24); o.rotation.x = Math.PI / 2; o.position.set(q, y1, fr + 0.01); });
   };
-  const TRESC = ks0 ? [['k6', 'k5', 'k6', 's', 'k6', 'k5'], [], ['k12', 'k9 s', 'k12', 'k8 f0', 'k11', 'k10']]
-    : [['A', 'f2 f0', 'v o', 'F1', 'P', 'f3 f1'], [], ['f1', 'W', 'f2', 'p', 'f0', 'v']];
+  const TRESC = ks0 ? [['k6', 's', 'k6', 'k5'], [], ['k9 s', 'k12', 'k8 f0', 'k10']]
+    : [['A', 'v o', 'P', 'f3 f1'], [], ['W', 'f2', 'p', 'v']];
   const srodek = ks0 ? ['k6', 'f3', 'k6', 'W'] : ['W', 'F2', 'p', 'f0'];
   X.forEach((x, i) => {
-    const s = szer[i], P = i === 1 ? [gr, 1.66, 2.0, 2.34] : i ? [0.86, 1.2, 1.56, 1.98, 2.34] : [0.9, 1.3, 1.66, 2.02, 2.34], dol = i === 1 ? P.map(y => y + b) : [baza + b, ...P.map(y => y + b)];
+    const s = szer[i], P = i === 1 ? [gr, 1.66, 2.0, 2.34] : i ? [1.56, 1.98, 2.34] : [1.66, 2.02, 2.34], dol = i === 1 ? P.map(y => y + b) : [gr + b, ...P.map(y => y + b)];
     P.forEach(y => pudelko(g, s - b, b * 0.85, d - 0.03, x, y, -0.015, k.glowny));
     dol.forEach((y, j) => {
       const wolne = ((i === 1 ? P[j + 1] : P[j]) || H - 0.07) - y, t = ((i === 1 ? srodek : TRESC[i])[j] || '').split(' ').filter(Boolean), L = x - s / 2 + b;
@@ -3618,6 +3639,35 @@ const MEBLE = {
     pudelko(g, m.w - 0.03, b, 0.02, 0, a, m.d / 2 - 0.01, k.czarny);
     pudelko(g, m.w * 0.75, 0.02, 0.02, 0, a + b * 0.8, m.d / 2 + 0.012, k.metal);
     pudelko(g, m.w - 0.008, m.h - a - b - 0.016, 0.02, 0, a + b + 0.008, m.d / 2 - 0.01, k.glowny);
+  },
+  witryna(g, m, k) {
+    // Witrynka narożna: szkło z przodu (+z) i z lewej (-x), z tyłu i od strony sąsiedniej szafki drewno, pod półkami światło
+    const s = grupaSkali(g, m, 0.4, 2.2, 0.57), W = 0.4, H = 2.2, D = 0.57, cz = mat('#1d1a18', { roughness: 0.5, metalness: 0.3 }), f = 0.02, y0 = 0.1, y1 = H - 0.05, n = 5, kr = (y1 - y0) / n;
+    const szklo = mat('#dfe9ea', { transparent: true, opacity: 0.1, roughness: 0.05, depthWrite: false }), kiel = mat('#f6efe2', { transparent: true, opacity: 0.5, roughness: 0.1, depthWrite: false, side: THREE.DoubleSide });
+    const led = mat('#fff3dc', { emissive: '#ffe2b0', emissiveIntensity: 1 }), polka = mat('#c98a55', { emissive: '#a8622e', emissiveIntensity: 0.35, roughness: 0.6 });
+    // Drewno oświetlone od góry każdej półki
+    const c = document.createElement('canvas'), q = c.getContext('2d'), baza = new THREE.Color(m.kolor), r = losowe(41); c.width = 128; c.height = 256;
+    const gr = q.createLinearGradient(0, 0, 0, 256); [[0, 0.8], [0.12, 0.62], [0.5, 0.38], [1, 0.2]].forEach(([t, a]) => gr.addColorStop(t, '#' + baza.clone().lerp(new THREE.Color('#ffbe7d'), a).getHexString()));
+    q.fillStyle = gr; q.fillRect(0, 0, 128, 256); for (let i = 0; i < 40; i++) { q.fillStyle = `rgba(70,35,15,${0.05 + 0.1 * r()})`; q.fillRect(r() * 128, 0, 1 + 2 * r(), 256); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const sw = new THREE.MeshBasicMaterial({ map: t }); sw.userData.wlasnaTekstura = true;
+    pudelko(s, W, y0, D - 0.02, 0, 0, -0.01, k.glowny); pudelko(s, W, H - y1, D, 0, y1, 0, k.glowny);
+    pudelko(s, W, H, 0.012, 0, 0, -D / 2 + 0.006, k.glowny); pudelko(s, 0.012, H, D, W / 2 - 0.006, 0, 0, k.glowny);
+    for (let i = 0; i < n; i++) {
+      const y = y0 + kr * i, a = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.02, kr), sw), b = new THREE.Mesh(new THREE.PlaneGeometry(D - 0.02, kr), sw);
+      a.position.set(-0.004, y + kr / 2, -D / 2 + 0.014); b.position.set(W / 2 - 0.014, y + kr / 2, 0); b.rotation.y = -Math.PI / 2; s.add(a, b);
+      pudelko(s, W - 0.03, 0.014, D - 0.03, 0, y, 0, polka, false);
+      pudelko(s, 0.01, 0.006, D - 0.1, 0.1, y + kr - 0.007, 0, led, false);
+      pudelko(s, W, f, f, 0, y, D / 2 - f / 2, cz); pudelko(s, f, f, D, -W / 2 + f / 2, y, 0, cz);
+    }
+    pudelko(s, W, f, f, 0, y1 - f, D / 2 - f / 2, cz); pudelko(s, f, f, D, -W / 2 + f / 2, y1 - f, 0, cz);
+    [[-1, 1], [1, 1], [-1, -1]].forEach(([a, b]) => pudelko(s, f, y1 - y0, f, a * (W / 2 - f / 2), y0, b * (D / 2 - f / 2), cz));
+    pudelko(s, W - 2 * f, y1 - y0, 0.004, 0, y0, D / 2 - 0.008, szklo, false); pudelko(s, 0.004, y1 - y0, D - 2 * f, -W / 2 + 0.008, y0, 0, szklo, false);
+    const Y = i => y0 + kr * i + 0.015, zloto = mat('#c9a04e', { metalness: 0.5, roughness: 0.35 });
+    const kieliszek = (x, y, z, h, rr) => { const o = toczony(s, [[0.001, 0], [rr * 0.95, 0.002], [0.004, 0.008], [0.004, h * 0.45], [rr * 0.8, h * 0.58], [rr, h * 0.74], [rr * 0.8, h]], kiel); o.position.set(x, y, z); o.castShadow = false; };
+    wazon(s, -0.03, Y(0), 0.05, 0.075, 0.24, '#5d2029', 0);
+    [0.16, 0.09].forEach((h, i) => { walec(s, 0.055 - i * 0.01, 0.055 - i * 0.01, 0.008, -0.06 + i * 0.13, Y(1), 0.1 - i * 0.14, cz); walec(s, 0.011, 0.011, h, -0.06 + i * 0.13, Y(1), 0.1 - i * 0.14, mat('#f3e8d5')); });
+    walec(s, 0.045, 0.045, 0.11, -0.08, Y(2), 0.12, mat('#3f5a4e', { roughness: 0.4 })); walec(s, 0.05, 0.05, 0.17, 0.04, Y(2), 0.0, zloto); walec(s, 0.04, 0.04, 0.08, -0.07, Y(2), -0.12, mat('#dba292'));
+    [[3, 0.25, 0.038], [4, 0.19, 0.03]].forEach(([i, h, rr]) => [-0.1, 0, 0.1].forEach((x, j) => [0.17, 0.03, -0.11].forEach(zz => kieliszek(x, Y(i), zz + 0.02 * (j % 2), h, rr))));
   },
   szafki(g, m, k) {
     const bl = Math.min(0.04, m.h / 4), n = Math.max(1, Math.round(m.w / 0.65)), s = m.w / n, cokol = Math.min(0.09, m.h / 5);

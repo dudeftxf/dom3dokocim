@@ -2,7 +2,7 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.5",
+    "wersja": "2.6",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -1233,6 +1233,22 @@
           "kolor_ramy": "#754829"
         }
       ],
+      "zabudowa_kuchni": {
+        "kolor_wysokiej_zabudowy": "#754829",
+        "witryna": {
+          "opis": "podświetlana, przeszklona z przodu i od strony salonu, czarna rama, przy boku słupka z piekarnikiem",
+          "wymiar": [
+            0.4,
+            0.57
+          ],
+          "wysokosc": 2.2,
+          "srodek": {
+            "x": 7.655,
+            "y": 5.9
+          }
+        },
+        "status": "ustalone_przez_inwestora, wymiary witryny to założenie"
+      },
       "uklad_salonu": {
         "nazwa": "Długa sofa, dwa fotele i kominek na środku",
         "kolory": "Fala bez ochry",
@@ -1303,7 +1319,7 @@
         "sciana_kominkowa": {
           "kolor": "#f3e8d5",
           "kolor_kominka": "#7c7748",
-          "opis": "kominek z kamiennym portalem na środku ściany (y 2.25), po bokach orzechowe regały do sufitu: po lewej książki i subwoofer, po prawej zdjęcia, ozdoby i wzmacniacz; kolumny i subwoofer za tkaniną akustyczną",
+          "opis": "kominek z kamiennym portalem na środku ściany (y 2.25), po bokach orzechowe regały do sufitu: do wysokości głośników (1,24 m) zamykane szafki, wyżej otwarte półki; po lewej książki i subwoofer, po prawej zdjęcia, ozdoby i wzmacniacz (na pierwszej otwartej półce); kolumny i subwoofer za tkaniną akustyczną",
           "kolor_regalow": "#754829"
         },
         "kolory_dodatkowe": {
