@@ -90,6 +90,12 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 #domek button:not(.dach)[aria-pressed="true"]{background:var(--akcent);color:#fff}
 #domek i{width:11px;height:17px;border-radius:1px;background:#cfdcdf;transition:background .2s ease}
 #domek button[aria-pressed="true"] i{background:#ffe3a3}
+#wys-legenda{position:absolute;left:14px;bottom:50px;z-index:1;padding:9px 12px;background:var(--panel);border-radius:6px;filter:drop-shadow(0 3px 8px rgba(37,48,44,.16));font-size:13px;pointer-events:none}
+#scena.pov #wys-legenda{left:254px}
+#wys-legenda b{display:block;margin-bottom:4px}
+#wys-legenda div{display:grid;grid-template-columns:14px auto auto;align-items:center;gap:0 8px;line-height:1.75;font-variant-numeric:tabular-nums}
+#wys-legenda i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(37,48,44,.35)}
+#wys-legenda em{font-style:normal;color:var(--cichy);text-align:right}
 .rzad{display:grid;gap:8px;margin-top:4px}
 .rzad .przycisk{padding:6px 4px}
 #r-dach{grid-template-columns:1fr 1.75fr 1fr}
@@ -111,6 +117,12 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
   #domek svg,#domek i{display:none}
   #domek button,#domek .dach,#domek .calosc{display:block;width:auto;height:36px;margin:0;padding:0 6px;font-size:13px;clip-path:none;border:0;border-radius:0;background:var(--panel);color:var(--tekst)}
   #przelacz{padding:0 8px;font-size:13px}
+  #wys-legenda{left:12px;right:12px;bottom:6px;padding:5px 8px;display:flex;justify-content:space-between;font-size:12px}
+  #wys-legenda b{display:none}
+  #wys-legenda div{grid-template-columns:12px auto;gap:0 5px;line-height:1.35}
+  #wys-legenda i{width:12px;height:12px}
+  #wys-legenda em{grid-column:2;text-align:left}
+  #scena.pov #wys-legenda{display:none}
   #domek .dach{border-radius:0 6px 6px 0}
   #domek .calosc{border-radius:6px 0 0 6px}
   #domek .dach[aria-pressed="true"]{background:var(--akcent);color:#fff}
@@ -133,6 +145,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
     <button type="button" data-poziom="parter" aria-pressed="true"><i></i><span>Parter</span><i></i></button>
     <button type="button" data-poziom="calosc" aria-pressed="false" class="calosc"><span>Z zewnątrz</span></button>
   </div>
+  <div id="wys-legenda" role="group" aria-label="Wysokość pod dachem i powierzchnia stref" hidden></div>
   <canvas id="mapka" hidden role="img" aria-label="Plan piętra z położeniem kukiełki. Kliknięcie przenosi kukiełkę."></canvas>
 </div>
 <p id="pomoc">Lewy przycisk: obrót i zaznaczanie. Prawy: przesuwanie. Kółko: przybliżanie.</p>
@@ -150,6 +163,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         <button class="przycisk szeroki wnetrze" type="button" id="w-nazwy" aria-pressed="false">Nazwy pomieszczeń</button>
         <button class="przycisk szeroki" type="button" id="w-detale" aria-pressed="true">Szczegóły elewacji i otoczenie</button>
         <button class="przycisk szeroki" type="button" id="w-konstrukcja" aria-pressed="true" hidden>Konstrukcja dachu</button>
+        <button class="przycisk szeroki" type="button" id="w-wysokosci" aria-pressed="true" hidden>Wysokości pod dachem</button>
+        <small class="notka szeroki" id="wys-notka" hidden>Od podłogi do spodu krokwi, w kalenicy do spodu belki. Po ociepleniu i płytach zostanie ok. 13 cm mniej (założenie).</small>
         <button class="przycisk" type="button" id="k-gora">Widok z góry</button>
         <button class="przycisk" type="button" id="k-start">Widok z ukosa</button>
       </div>
@@ -3100,14 +3115,14 @@ scena.add(dom);
 const gSciany = new THREE.Group(), gOtwory = new THREE.Group(), gMeble = new THREE.Group(),
   gPodlogi = new THREE.Group(), gNazwy = new THREE.Group(), gInne = new THREE.Group(),
   gTeren = new THREE.Group(), gSufit = new THREE.Group(), gKukielka = new THREE.Group(),
-  gDach = new THREE.Group(), gRdzen = new THREE.Group(), gDetale = new THREE.Group();
-dom.add(gDetale, gDach, gRdzen, gTeren, gSufit, gKukielka, gSciany, gOtwory, gMeble, gPodlogi, gNazwy, gInne);
+  gDach = new THREE.Group(), gRdzen = new THREE.Group(), gDetale = new THREE.Group(), gWys = new THREE.Group();
+dom.add(gDetale, gDach, gRdzen, gTeren, gSufit, gKukielka, gSciany, gOtwory, gMeble, gPodlogi, gNazwy, gInne, gWys);
 gNazwy.visible = false;
 
 const obrysMat = new THREE.LineBasicMaterial({ color: '#0f8f6b', depthTest: false, transparent: true });
 let obrys = null;
 const obiekty = new Map();  // id elementu -> obiekt w scenie
-const widok = { sciany: true, meble: true, przezroczyste: false, nazwy: false, detale: true, konstrukcja: true, dach: { poddasze: 'pol', calosc: 'pelny' } };
+const widok = { sciany: true, meble: true, przezroczyste: false, nazwy: false, detale: true, konstrukcja: true, wysokosci: true, dach: { poddasze: 'pol', calosc: 'pelny' } };
 const trybDachu = () => (pov ? 'pelny' : widok.dach[zewn ? 'calosc' : 'poddasze']);
 let doRysowania = true;
 let pov = false, stawianie = false, lot = null;      // tryb widoku z oczu, stawianie kukiełki, przelot kamery
@@ -4430,8 +4445,50 @@ function konstrukcjaDachu(s) {
   k.slupy.forEach(x => pudelko(g, k.slup[0], sp, k.slup[1], x, 0, -d.kal, dr2));
   return g;
 }
+// Strefy wysokości na podłodze poddasza: od podłogi do spodu krokwi
+const STREFY = [[0, '#d9765f'], [1.4, '#f0b35a'], [1.9, '#f3e389'], [2.2, '#7fbf7a']], metry = h => h.toFixed(2).replace('.', ',');
+function budujWysokosci() {
+  [...gWys.children].forEach(usun);
+  const jest = !zewn && aktywny === 'poddasze', jaka = h => STREFY.findLastIndex(q => h >= q[0] - 1e-9);
+  $('wys-legenda').hidden = $('wys-notka').hidden = !(jest && widok.wysokosci);
+  if (!jest || !widok.wysokosci) return;
+  const s = stany.poddasze, d = s.dach, w = s.L - 2 * s.g, gl = s.B - 2 * s.g, sk = 100, c = document.createElement('canvas'), q = c.getContext('2d'), pole = STREFY.map(() => 0);
+  c.width = Math.round(w * sk); c.height = Math.round(gl * sk);
+  // Wysokość zależy od y i od tego, czy jesteśmy pod lukarną, więc każdy rząd ma najwyżej trzy odcinki.
+  const a = d.x ? ogr(d.x[0] + BOK_LUKARNY - s.g, 0, w) : 0, b = d.x ? ogr(d.x[1] - BOK_LUKARNY - s.g, 0, w) : 0;
+  const poprz = [-1, -1, -1];
+  for (let j = 0; j < c.height; j++) {
+    const y = s.B - s.g - (j + 0.5) / sk;
+    [[0, a || w / 2], [a || w / 2, b || w], [b || w, w]].forEach(([x0, x1], i) => {
+      if (x1 - x0 < 0.001) return;
+      const n = Math.max(0, jaka(podDachem(s.g + (x0 + x1) / 2, y, s)));
+      pole[n] += (x1 - x0) / sk; q.fillStyle = STREFY[n][1]; q.fillRect(x0 * sk, j, (x1 - x0) * sk + 0.5, 1);
+      if (poprz[i] >= 0 && poprz[i] !== n) { q.fillStyle = 'rgba(37,48,44,.6)'; q.fillRect(x0 * sk, j - 1, (x1 - x0) * sk, 2); }
+      poprz[i] = n;
+    });
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.88, depthWrite: false }); m.userData.wlasnaTekstura = true;
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, gl), m); p.rotation.x = -Math.PI / 2; p.position.set(s.L / 2, 0.012, -s.B / 2); gWys.add(p);
+  const waski = waskiEkran(), dno = podPolacia(s.g, s), szczyt = podPolacia(d.kal, s);
+  const wiersze = STREFY.map(([od, kol], i) => [pole[i], `<i style="background:${kol}"></i><span>${metry(Math.max(od, dno))}–${metry(Math.min(szczyt, i < 3 ? STREFY[i + 1][0] : szczyt))}${waski ? '' : ' m'}</span><em>${Math.round(pole[i])} m²</em>`]).filter(r => r[0] > 0.05).map(r => r[1]).reverse();
+  $('wys-legenda').innerHTML = '<b>Wysokość pod dachem</b>' + (waski ? wiersze.map(r => `<div>${r}</div>`).join('') : `<div>${wiersze.join('')}</div>`);
+  if (pov) return;
+  // Liczby: przy ścianie, na granicach stref i w kalenicy (tam pod belką, jeśli jest pokazana w pliku)
+  const wys = waski ? 0.52 : 0.34, pod = (x, y, h) => { const n = napis(metry(h) + ' m', wys); n.position.set(x, 0.05, -y); n.renderOrder = 6; gWys.add(n); };
+  const granica = (f, od, h) => { let u = od, v = d.kal; if (f(od) >= h || f(v) < h) return null; for (let i = 0; i < 40; i++) { const r = (u + v) / 2; if (f(r) < h) u = r; else v = r; } return v; };
+  const srodek = d.x ? (d.x[0] + d.x[1]) / 2 : s.L / 2, kol = [s.g + 0.95, srodek, s.L - s.g - 0.95];
+  kol.forEach(x => {
+    const wLuk = d.x && x > d.x[0] + BOK_LUKARNY && x < d.x[1] - BOK_LUKARNY, f = wLuk ? y => podLukarna(y, s) : y => podPolacia(y, s), g = y => podPolacia(y, s), Y = [];
+    const daj = (y, h) => { if (y !== null && Y.every(k => Math.abs(k - y) > wys * 1.15)) { Y.push(y); pod(x, y, h); } };
+    daj(d.kal, Math.min(podPolacia(d.kal, s), spodBelki(s)));
+    daj(s.g + 0.2, f(s.g)); daj(s.B - s.g - 0.2, g(s.B - s.g));
+    [1.4, 1.9, 2.2].forEach(h => { daj(granica(f, s.g, h), h); const y = granica(g, s.g, h); daj(y === null ? null : 2 * d.kal - y, h); });
+  });
+}
 function budujDach() {
   budujZadaszenie();
+  budujWysokosci();
   usun(obiekty.get('dach'));
   obiekty.delete('dach');
   const tryb = trybDachu(), kon = widok.konstrukcja && !(zewn && tryb === 'pelny');
@@ -5299,6 +5356,7 @@ przelacznik('w-meble', 'meble', pokazGrupy);
 przelacznik('w-przezroczyste', 'przezroczyste', () => stan.sciany.forEach(budujSciane));
 przelacznik('w-nazwy', 'nazwy', pokazGrupy);
 przelacznik('w-konstrukcja', 'konstrukcja', budujDach);
+przelacznik('w-wysokosci', 'wysokosci', budujWysokosci);
 przelacznik('w-detale', 'detale', () => { budujOtoczenie(); pokazGrupy(); });
 function ustawDach(t) {
   widok.dach[zewn ? 'calosc' : 'poddasze'] = t;
@@ -5311,6 +5369,7 @@ function pokazSterowanie() {
   $('s-pov').hidden = zewn;
   $('s-elewacje').hidden = !zewn;
   $('w-konstrukcja').hidden = zewn ? trybDachu() === 'pelny' : aktywny !== 'poddasze';
+  $('w-wysokosci').hidden = zewn || aktywny !== 'poddasze';
   $('s-dach').hidden = pov || !(zewn || aktywny === 'poddasze');
   document.querySelectorAll('[data-dach]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dach === trybDachu()));
 }
