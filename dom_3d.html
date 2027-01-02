@@ -93,6 +93,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 #wys-legenda{position:absolute;left:14px;bottom:50px;z-index:1;padding:9px 12px;background:var(--panel);border-radius:6px;filter:drop-shadow(0 3px 8px rgba(37,48,44,.16));font-size:13px;pointer-events:none}
 #scena.pov #wys-legenda{left:254px}
 #wys-legenda b{display:block;margin-bottom:4px}
+#wys-legenda small{display:block;margin-top:4px;color:var(--cichy)}
 #wys-legenda div{display:grid;grid-template-columns:14px auto auto;align-items:center;gap:0 8px;line-height:1.75;font-variant-numeric:tabular-nums}
 #wys-legenda i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(37,48,44,.35)}
 #wys-legenda em{font-style:normal;color:var(--cichy);text-align:right}
@@ -161,10 +162,13 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         <button class="przycisk wnetrze" type="button" id="w-meble" aria-pressed="true">Meble</button>
         <button class="przycisk szeroki wnetrze" type="button" id="w-przezroczyste" aria-pressed="false">Półprzezroczyste ściany</button>
         <button class="przycisk szeroki wnetrze" type="button" id="w-nazwy" aria-pressed="false">Nazwy pomieszczeń</button>
+        <button class="przycisk szeroki" type="button" id="w-wymiary" aria-pressed="false">Wymiary i odległości</button>
+        <small class="notka szeroki" id="wym-notka" hidden>Kliknij mebel lub drzwi, a zobaczysz odległości od tego elementu do najbliższych przeszkód.</small>
+        <button class="przycisk szeroki" type="button" id="w-drzwi">Zamknij wszystkie drzwi</button>
         <button class="przycisk szeroki" type="button" id="w-detale" aria-pressed="true">Szczegóły elewacji i otoczenie</button>
         <button class="przycisk szeroki" type="button" id="w-konstrukcja" aria-pressed="true" hidden>Konstrukcja dachu</button>
         <button class="przycisk szeroki" type="button" id="w-wysokosci" aria-pressed="true" hidden>Wysokości pod dachem</button>
-        <small class="notka szeroki" id="wys-notka" hidden>Od podłogi do spodu krokwi, w kalenicy do spodu belki. Po ociepleniu i płytach zostanie ok. 13 cm mniej (założenie).</small>
+        <small class="notka szeroki" id="wys-notka" hidden>Kliknij podłogę, żeby sprawdzić wysokość w tym miejscu. Od podłogi do spodu krokwi, w kalenicy do spodu belki. Po ociepleniu i płytach zostanie ok. 13 cm mniej (założenie).</small>
         <button class="przycisk" type="button" id="k-gora">Widok z góry</button>
         <button class="przycisk" type="button" id="k-start">Widok z ukosa</button>
       </div>
@@ -3152,14 +3156,14 @@ scena.add(dom);
 const gSciany = new THREE.Group(), gOtwory = new THREE.Group(), gMeble = new THREE.Group(),
   gPodlogi = new THREE.Group(), gNazwy = new THREE.Group(), gInne = new THREE.Group(),
   gTeren = new THREE.Group(), gSufit = new THREE.Group(), gKukielka = new THREE.Group(),
-  gDach = new THREE.Group(), gRdzen = new THREE.Group(), gDetale = new THREE.Group(), gWys = new THREE.Group();
-dom.add(gDetale, gDach, gRdzen, gTeren, gSufit, gKukielka, gSciany, gOtwory, gMeble, gPodlogi, gNazwy, gInne, gWys);
+  gDach = new THREE.Group(), gRdzen = new THREE.Group(), gDetale = new THREE.Group(), gWys = new THREE.Group(), gWym = new THREE.Group();
+dom.add(gDetale, gDach, gRdzen, gTeren, gSufit, gKukielka, gSciany, gOtwory, gMeble, gPodlogi, gNazwy, gInne, gWys, gWym);
 gNazwy.visible = false;
 
 const obrysMat = new THREE.LineBasicMaterial({ color: '#0f8f6b', depthTest: false, transparent: true });
 let obrys = null;
 const obiekty = new Map();  // id elementu -> obiekt w scenie
-const widok = { sciany: true, meble: true, przezroczyste: false, nazwy: false, detale: true, konstrukcja: true, wysokosci: true, dach: { poddasze: 'pol', calosc: 'pelny' } };
+const widok = { sciany: true, meble: true, przezroczyste: false, nazwy: false, detale: true, konstrukcja: true, wysokosci: true, wymiary: false, dach: { poddasze: 'pol', calosc: 'pelny' } };
 const trybDachu = () => (pov ? 'pelny' : widok.dach[zewn ? 'calosc' : 'poddasze']);
 let doRysowania = true;
 let pov = false, stawianie = false, lot = null;      // tryb widoku z oczu, stawianie kukiełki, przelot kamery
@@ -3339,6 +3343,121 @@ function budujSciane(sc) {
 }
 
 /* ---------- Okna, doświetla, drzwi, przejścia ---------- */
+// Kliknięcie w drzwi zamyka je lub otwiera tylko w podglądzie. Kąt zapisany w pliku się nie zmienia, więc po odświeżeniu strony drzwi są znowu takie jak w projekcie.
+const przestawione = new Set();
+const katWpliku = o => (o.kat >= 5 ? 0 : 90);
+const katTeraz = o => (przestawione.has(o.id) ? katWpliku(o) : o.kat);
+let ruchDrzwi = 0;
+function przestawDrzwi(lista) {
+  const ruch = lista.map(o => {
+    const q = obiekty.get(o.id), sk = q && q.userData.skrzydlo;
+    if (przestawione.has(o.id)) przestawione.delete(o.id); else przestawione.add(o.id);
+    return sk && [sk.os, sk.os.rotation.y, sk.znak * THREE.MathUtils.degToRad(katTeraz(o))];
+  }).filter(Boolean);
+  const t0 = performance.now(), nr = ++ruchDrzwi, ms = bezRuchu() ? 1 : 350;
+  const krok = () => {
+    const k = nr === ruchDrzwi ? ogr((performance.now() - t0) / ms, 0, 1) : 1;
+    ruch.forEach(([os, a, b]) => { os.rotation.y = a + (b - a) * k * (2 - k); });
+    odswiez();
+    if (k < 1) requestAnimationFrame(krok);
+  };
+  krok(); pokazPrzyciskDrzwi();
+}
+const drzwiWidoczne = () => stan.otwory.filter(o => o.rodzaj === 'drzwi');
+function pokazPrzyciskDrzwi() {
+  const d = drzwiWidoczne();
+  $('w-drzwi').hidden = zewn || !d.length;
+  $('w-drzwi').textContent = d.some(o => katTeraz(o) >= 5) ? 'Zamknij wszystkie drzwi' : 'Otwórz wszystkie drzwi';
+}
+// O co zahaczy skrzydło na drodze od zamknięcia do pełnego otwarcia
+function zawadza(o) {
+  const q = obiekty.get(o.id), sk = q && q.userData.skrzydlo, sc = stan.sciany.find(z => z.id === o.sciana), na = new Set(), kat = Math.max(o.kat, katTeraz(o)) || 90;
+  if (!sk) return [];
+  for (let a = 3; a <= kat; a += 3) for (let r = 0.1; r <= sk.lw + 0.001; r += 0.05) {
+    const f = sk.znak * THREE.MathUtils.degToRad(a), lx = sk.os.position.x + sk.x * r * Math.cos(f), lz = sk.os.position.z - sk.x * r * Math.sin(f);
+    const x = o.cx + (sc.os === 'y' ? lz : lx), y = o.cy + (sc.os === 'y' ? lx : -lz);
+    stan.meble.forEach(m => { if (m.spod < o.h && m.spod + m.h > 0.05 && !/^dywan/.test(m.typ) && rzuty(m, false).some(p => x > p.x[0] + 0.01 && x < p.x[1] - 0.01 && y > p.y[0] + 0.01 && y < p.y[1] - 0.01)) na.add(m.nazwa); });
+  }
+  return [...na];
+}
+
+/* ---------- Wymiary: odległości między meblami, drzwiami i ścianami, liczone z bieżącego położenia ---------- */
+// Prostokąty zajęte przez mebel na podłodze (obrót zaokrąglony do 90 stopni)
+function rzuty(m, calosc) {
+  const a = Math.round(m.obrot / 90) * Math.PI / 2, c = Math.round(Math.cos(a)), q = Math.round(Math.sin(a));
+  const cz = calosc ? [[-0.5, 0.5, -0.5, 0.5]] : m.typ === 'lawa_l' ? [[-0.5, 0.5, 0.02, 0.5], [0.2, 0.5, -0.5, 0.5]] : m.typ === 'kominek_portal' ? [[-0.5, 0.5, -0.18, 0.5]] : [[-0.5, 0.5, -0.5, 0.5]];
+  return cz.map(([u0, u1, v0, v1]) => {
+    const X = [u0, u1].flatMap(u => [v0, v1].map(v => m.x + u * m.w * c - v * m.d * q)), Y = [u0, u1].flatMap(u => [v0, v1].map(v => m.y + u * m.w * q + v * m.d * c));
+    return { x: [Math.min(...X), Math.max(...X)], y: [Math.min(...Y), Math.max(...Y)] };
+  });
+}
+// Na początek najważniejsze przejścia na parterze: co, w którą stronę, dokąd ('mur' = najbliższa ściana), miejsce napisu i linii
+const WYMIARY = [
+  ['M-wyspa', 'N', 'M-blat-n'], ['M-wyspa', 'W', 'M-piekarnik'], ['M-wyspa', 'E', 'M-blat-e'], ['M-krzeslo-1', 'W', 'M-witryna'], ['M-krzeslo-3', 'E', 'mur'],
+  ['M-stol', 'S', 'mur', 0.93, 0.12], ['M-krzeslo-5', 'S', 'M-fotel'], ['M-fotel', 'E', 'mur'],
+  ['M-kominek', 'E', 'M-sofa'], ['M-kominek', 'E', 'M-stolik'], ['M-sofa', 'S', 'M-stolik', 0.5, 0.25], ['M-sofa', 'E', 'M-fotel'], ['M-stolik', 'S', 'mur', 0.5, 0.75],
+  ['P-D4', 'S', 'M-sofa'], ['P-D3', 'S', 'mur'], ['P-D3', 'N', 'M-prysznic']
+];
+const BEZ_WYMIARU = /^(dywan|zaslona|obraz|lamp|plyta|zlew)/;
+function obrysyElementu(id) {
+  const z = znajdz(id);
+  if (!z) return [];
+  if (z.rodzaj === 'mebel') return BEZ_WYMIARU.test(z.el.typ) ? [] : rzuty(z.el, false);
+  if (z.rodzaj !== 'otwor' || (z.el.spod > 0.05 && z.el.rodzaj === 'drzwi')) return [];
+  const o = z.el, sc = stan.sciany.find(q => q.id === o.sciana);
+  return [sc.os === 'x' ? { x: [o.cx - o.w / 2, o.cx + o.w / 2], y: [...sc.y] } : { x: [...sc.x], y: [o.cy - o.w / 2, o.cy + o.w / 2] }];
+}
+function odstep(skad, kier, cele) {
+  const os = kier === 'N' || kier === 'S' ? 'y' : 'x', pop = os === 'x' ? 'y' : 'x', w = kier === 'N' || kier === 'E' ? 1 : 0, zn = w ? 1 : -1;
+  let naj = null;
+  skad.forEach(a => cele.forEach(b => {
+    const u = [Math.max(a[pop][0], b[pop][0]), Math.min(a[pop][1], b[pop][1])], g = zn * (b[os][1 - w] - a[os][w]);
+    if (u[1] - u[0] > 0.05 && g > -0.02 && (!naj || g < naj.g - 0.001)) naj = { g, os, u, od: a[os][w], do: b[os][1 - w] };
+  }));
+  return naj && naj.g > 0.03 ? naj : null;
+}
+// Napisy, które nachodziłyby na siebie, czekają na przybliżenie
+function ulozWymiary() {
+  if (pov || !gWym.children.length) return;
+  const W = renderer.domElement.clientWidth, H = renderer.domElement.clientHeight, px = waskiEkran() ? 17 : 20, zajete = [], v = new THREE.Vector3();
+  const skala = px / H * 2 * Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2));
+  kamera.updateMatrixWorld();
+  gWym.children.filter(n => n.isSprite).forEach(n => {
+    n.scale.set(skala * n.userData.proporcja, skala, 1);
+    n.getWorldPosition(v).project(kamera);
+    const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H, w = px * n.userData.proporcja / 2 + 2, h = px / 2 + 2;
+    n.visible = !zajete.some(r => Math.abs(r[0] - x) < r[2] + w && Math.abs(r[1] - y) < r[3] + h);
+    if (n.visible) zajete.push([x, y, w, h]);
+  });
+}
+function budujWymiary() {
+  [...gWym.children].forEach(usun);
+  const jest = !zewn && !stan.dach;
+  $('w-wymiary').hidden = !jest;
+  $('wym-notka').hidden = !(jest && widok.wymiary);
+  if (!jest || !widok.wymiary) return;
+  const linie = [], mury = [...stan.sciany.map(q => ({ x: q.x, y: q.y })), ...(aktywny === 'pietro' ? [KLATKA] : [])];
+  const obce = a => r => !a.some(p => Math.min(p.x[1], r.x[1]) - Math.max(p.x[0], r.x[0]) > 0.005 && Math.min(p.y[1], r.y[1]) - Math.max(p.y[0], r.y[0]) > 0.005);
+  const wybrany = znajdz(zaznaczony), moj = wybrany ? obrysyElementu(zaznaczony) : [];
+  if (moj.length) {
+    const meble = widok.meble ? stan.meble.filter(m => m.id !== zaznaczony && m.spod < 0.9 && !BEZ_WYMIARU.test(m.typ)).flatMap(m => rzuty(m, false)) : [];
+    const cele = [...mury, ...meble, ...(aktywny === 'parter' && stan.schody ? [KLATKA] : [])].filter(obce(moj)), sc = wybrany.rodzaj === 'otwor' && stan.sciany.find(q => q.id === wybrany.el.sciana);
+    (sc ? (sc.os === 'x' ? ['N', 'S'] : ['E', 'W']) : ['N', 'E', 'S', 'W']).forEach(k => linie.push([odstep(moj, k, cele)]));
+  } else if (aktywny === 'parter') WYMIARY.forEach(([a, k, b, t, p]) => {
+    const A = obrysyElementu(a);
+    if (A.length) linie.push([odstep(A, k, b === 'mur' ? mury.filter(obce(A)) : obrysyElementu(b)), t, p]);
+  });
+  const kol = new THREE.MeshBasicMaterial({ color: '#0f6b52', depthTest: pov, transparent: true }), wys = pov ? 0.13 : 0.2, y = pov ? 0.25 : 0.05;
+  linie.forEach(([l, t = 0.5, p = 0.5]) => {
+    if (!l) return;
+    const c = l.u[0] + (l.u[1] - l.u[0]) * p, kreska = (od, doo, a, b) => { const q = l.os === 'x' ? [b - a, doo - od, (a + b) / 2, (od + doo) / 2] : [doo - od, b - a, (od + doo) / 2, (a + b) / 2]; const k = pudelko(gWym, Math.abs(q[0]), 0.006, Math.abs(q[1]), q[2], pov ? 0.02 : y, -q[3], kol, false); k.renderOrder = 7; k.castShadow = k.receiveShadow = false; };
+    kreska(c - 0.011, c + 0.011, Math.min(l.od, l.do), Math.max(l.od, l.do));
+    [l.od, l.do].forEach(e => kreska(c - 0.07, c + 0.07, e - 0.011, e + 0.011));
+    const n = napis(metry(l.g) + ' m', wys, '#ffffff', 'rgba(15,107,82,.92)'), e = l.od + (l.do - l.od) * t;
+    n.material.depthTest = pov; if (!pov) n.material.sizeAttenuation = false;   // stała wielkość na ekranie, czytelna przy każdym oddaleniu
+    n.userData.proporcja = n.scale.x / n.scale.y; n.position.set(l.os === 'x' ? e : c, y, -(l.os === 'x' ? c : e)); n.renderOrder = 8; gWym.add(n);
+  });
+}
 function budujOtwor(o) {
   detaleDoZmiany = true;
   const sc = stan.sciany.find(z => z.id === o.sciana);
@@ -3361,7 +3480,8 @@ function budujOtwor(o) {
     const lw = w - 2 * r - 0.006, lh = h - r - 0.012, gr = 0.045;
     const os = new THREE.Group();
     os.position.set(-s * (w / 2 - r - 0.003), 0.008, kier * d / 2);
-    os.rotation.y = -s * kier * THREE.MathUtils.degToRad(o.kat);
+    os.rotation.y = -s * kier * THREE.MathUtils.degToRad(katTeraz(o));
+    g.userData.skrzydlo = { os, znak: -s * kier, x: s, lw };
     g.add(os);
     const z = -kier * gr / 2, cx = s * lw / 2;
     if (o.styl === 'szklane') {
@@ -4553,7 +4673,8 @@ function konstrukcjaDachu(s) {
   k.slupy.forEach(x => pudelko(g, k.slup[0], sp, k.slup[1], x, 0, -d.kal, dr2));
   return g;
 }
-// Strefy wysokości na podłodze poddasza: od podłogi do spodu krokwi
+// Strefy wysokości na podłodze poddasza: od podłogi do spodu krokwi. Na modelu są tylko kolory; liczba pojawia się w klikniętym miejscu.
+let punktWys = null;
 const STREFY = [[0, '#d9765f'], [1.4, '#f0b35a'], [1.9, '#f3e389'], [2.2, '#7fbf7a']], metry = h => h.toFixed(2).replace('.', ',');
 function budujWysokosci() {
   [...gWys.children].forEach(usun);
@@ -4576,26 +4697,20 @@ function budujWysokosci() {
     });
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.88, depthWrite: false }); m.userData.wlasnaTekstura = true;
+  const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.7, depthWrite: false }); m.userData.wlasnaTekstura = true;
   const p = new THREE.Mesh(new THREE.PlaneGeometry(w, gl), m); p.rotation.x = -Math.PI / 2; p.position.set(s.L / 2, 0.012, -s.B / 2); gWys.add(p);
   const waski = waskiEkran(), dno = podPolacia(s.g, s), szczyt = podPolacia(d.kal, s);
   const wiersze = STREFY.map(([od, kol], i) => [pole[i], `<i style="background:${kol}"></i><span>${metry(Math.max(od, dno))}–${metry(Math.min(szczyt, i < 3 ? STREFY[i + 1][0] : szczyt))}${waski ? '' : ' m'}</span><em>${Math.round(pole[i])} m²</em>`]).filter(r => r[0] > 0.05).map(r => r[1]).reverse();
-  $('wys-legenda').innerHTML = '<b>Wysokość pod dachem</b>' + (waski ? wiersze.map(r => `<div>${r}</div>`).join('') : `<div>${wiersze.join('')}</div>`);
+  $('wys-legenda').innerHTML = '<b>Wysokość pod dachem</b>' + (waski ? wiersze.map(r => `<div>${r}</div>`).join('') : `<div>${wiersze.join('')}</div><small>Kliknij podłogę, żeby sprawdzić wysokość.</small>`);
   if (pov) return;
-  // Liczby: przy ścianie, na granicach stref i w kalenicy (tam pod belką, jeśli jest pokazana w pliku)
-  const wys = waski ? 0.52 : 0.34, pod = (x, y, h) => { const n = napis(metry(h) + ' m', wys); n.position.set(x, 0.05, -y); n.renderOrder = 6; gWys.add(n); };
-  const granica = (f, od, h) => { let u = od, v = d.kal; if (f(od) >= h || f(v) < h) return null; for (let i = 0; i < 40; i++) { const r = (u + v) / 2; if (f(r) < h) u = r; else v = r; } return v; };
-  const srodek = d.x ? (d.x[0] + d.x[1]) / 2 : s.L / 2, kol = [s.g + 0.95, srodek, s.L - s.g - 0.95];
-  kol.forEach(x => {
-    const wLuk = d.x && x > d.x[0] + BOK_LUKARNY && x < d.x[1] - BOK_LUKARNY, f = wLuk ? y => podLukarna(y, s) : y => podPolacia(y, s), g = y => podPolacia(y, s), Y = [];
-    const daj = (y, h) => { if (y !== null && Y.every(k => Math.abs(k - y) > wys * 1.15)) { Y.push(y); pod(x, y, h); } };
-    daj(d.kal, Math.min(podPolacia(d.kal, s), spodBelki(s)));
-    daj(s.g + 0.2, f(s.g)); daj(s.B - s.g - 0.2, g(s.B - s.g));
-    [1.4, 1.9, 2.2].forEach(h => { daj(granica(f, s.g, h), h); const y = granica(g, s.g, h); daj(y === null ? null : 2 * d.kal - y, h); });
-  });
+  if (!punktWys) return;
+  const [x, y] = punktWys, h = podDachem(x, y, s), belka = d.kon && Math.abs(y - d.kal) < d.kon.platew[0] / 2 ? spodBelki(s) : h;
+  const k = new THREE.Mesh(new THREE.CircleGeometry(0.07, 24), new THREE.MeshBasicMaterial({ color: '#25302c', depthTest: false, transparent: true })); k.rotation.x = -Math.PI / 2; k.position.set(x, 0.03, -y); k.renderOrder = 6; gWys.add(k);
+  const n = napis(metry(Math.min(h, belka)) + ' m', waski ? 0.5 : 0.32); n.center.set(0.5, -0.45); n.position.set(x, 0.05, -y); n.renderOrder = 6; gWys.add(n);
 }
 function budujDach() {
   budujZadaszenie();
+  budujWymiary();
   budujWysokosci();
   usun(obiekty.get('dach'));
   obiekty.delete('dach');
@@ -5060,6 +5175,7 @@ function znajdz(id) {
 }
 
 function rysujObrys() {
+  budujWymiary();
   if (obrys) { obrys.removeFromParent(); obrys.geometry.dispose(); obrys = null; }
   const z = znajdz(zaznaczony), ob = z && obiekty.get(zaznaczony);
   if (!ob) return;
@@ -5124,11 +5240,22 @@ function idPodKursorem(ev) {
   }
   return trafienia[0];
 }
+function klik(e) {
+  const id = idPodKursorem(e), z = znajdz(id);
+  if (!zewn && z && z.rodzaj === 'otwor' && z.el.rodzaj === 'drzwi') przestawDrzwi([z.el]);
+  zaznacz(id);
+  if (!zewn && !pov && stan.dach && widok.wysokosci && !(z && ['mebel', 'otwor', 'sciana'].includes(z.rodzaj))) {
+    const p = promien.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), new THREE.Vector3());
+    if (p) dom.worldToLocal(p);
+    punktWys = p && p.x > stan.g && p.x < stan.L - stan.g && -p.z > stan.g && -p.z < stan.B - stan.g ? [p.x, -p.z] : null;
+    budujWysokosci(); odswiez(false);
+  }
+}
 let start = null;
 renderer.domElement.addEventListener('pointerdown', e => { start = e.isPrimary && e.button === 0 ? [e.clientX, e.clientY] : null; });
 renderer.domElement.addEventListener('pointerup', e => {
   if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 5 && !lot && !document.pointerLockElement) {
-    if (stawianie) postawTu(e); else zaznacz(idPodKursorem(e));
+    if (stawianie) postawTu(e); else klik(e);
   }
   start = null;
 });
@@ -5317,7 +5444,11 @@ function wlasciwosciOtworu(o, naglowek) {
     uwaga: przejscie ? 'Otwór przechodzi przez całą ścianę.' : 'W poprzek ściany: osadzenie w grubości muru.', wylaczone: przejscie };
   poleLiczbowe({ etykieta: 'Pozycja X (na wschód)', ...(os === 'x' ? wz : pp) });
   poleLiczbowe({ etykieta: 'Pozycja Z (na północ)', ...(os === 'x' ? pp : wz) });
-  if (drzwi) poleLiczbowe({ etykieta: 'Otwarcie skrzydła', jednostka: '°', krok: 5, zakres: () => [0, 90], czytaj: () => o.kat, pisz: v => { o.kat = v; budujOtwor(o); rysujObrys(); odswiez(); } });
+  if (drzwi) poleLiczbowe({ etykieta: 'Otwarcie skrzydła', jednostka: '°', krok: 5, zakres: () => [0, 90], czytaj: () => o.kat, pisz: v => { o.kat = v; przestawione.delete(o.id); pokazPrzyciskDrzwi(); budujOtwor(o); rysujObrys(); odswiez(); } });
+  if (drzwi && !zewn) {
+    const n = el('p', 'notka'), pokaz = () => { const k = zawadza(o); n.className = k.length ? 'ostrzezenie' : 'notka'; n.textContent = k.length ? 'Skrzydło przy otwieraniu zahacza o: ' + k.join(', ') + '.' : 'Skrzydło otwiera się swobodnie, nie zahacza o meble.'; };
+    odswiezaniePol.push(pokaz); wl.append(n); pokaz();
+  }
   odswiezaniePol.push(sprawdz);
   wl.append(uwaga);
   sprawdz();
@@ -5465,6 +5596,8 @@ przelacznik('w-przezroczyste', 'przezroczyste', () => stan.sciany.forEach(budujS
 przelacznik('w-nazwy', 'nazwy', pokazGrupy);
 przelacznik('w-konstrukcja', 'konstrukcja', budujDach);
 przelacznik('w-wysokosci', 'wysokosci', budujWysokosci);
+przelacznik('w-wymiary', 'wymiary', () => {});
+$('w-drzwi').addEventListener('click', () => { const d = drzwiWidoczne(), otwarte = d.filter(o => katTeraz(o) >= 5); przestawDrzwi(otwarte.length ? otwarte : d.filter(o => katTeraz(o) < 5 && (przestawione.has(o.id) || !/zewn|wejściowe/.test(o.typ)))); pokazWlasciwosci(); });
 przelacznik('w-detale', 'detale', () => { budujOtoczenie(); pokazGrupy(); });
 function ustawDach(t) {
   widok.dach[zewn ? 'calosc' : 'poddasze'] = t;
@@ -5475,6 +5608,7 @@ function pokazSterowanie() {
   document.querySelectorAll('.wnetrze').forEach(b => { b.hidden = zewn; });
   if (stan.dach) $('w-nazwy').hidden = true;
   $('s-pov').hidden = zewn;
+  pokazPrzyciskDrzwi();
   $('s-elewacje').hidden = !zewn;
   $('w-konstrukcja').hidden = zewn ? trybDachu() === 'pelny' : aktywny !== 'poddasze';
   $('w-wysokosci').hidden = zewn || aktywny !== 'poddasze';
@@ -5596,7 +5730,7 @@ function murki() {
   const wynik = [];
   stan.sciany.forEach(sc => {
     const [a, b] = wzdluz(sc);
-    const dziury = stan.otwory.filter(o => o.sciana === sc.id && (o.rodzaj === 'przejscie' || (o.rodzaj === 'drzwi' && o.kat >= 30)) && o.spod < 0.3 && o.spod + o.h > 1)
+    const dziury = stan.otwory.filter(o => o.sciana === sc.id && (o.rodzaj === 'przejscie' || (o.rodzaj === 'drzwi' && katTeraz(o) >= 30)) && o.spod < 0.3 && o.spod + o.h > 1)
       .map(o => { const c = sc.os === 'x' ? o.cx : o.cy; return [c - o.w / 2, c + o.w / 2]; }).sort((p, q) => p[0] - q[0]);
     let od = a;
     const dodaj = (p, q) => { if (q - p > 0.02) wynik.push(sc.os === 'x' ? { x: [p, q], y: sc.y } : { x: sc.x, y: [p, q] }); };
@@ -5636,7 +5770,7 @@ function wolne(x, y, sciany = przeszkody()) {
       return [0.12, 0.35, 0.6, 0.85, 1].some(o => blisko(u - (q[0] + q[2] * o - S.cx) * fx, v - (q[1] + q[3] * o - S.cy) * fy, 0.24)); });
     if (OKRAGLE.includes(m.typ)) { const f = m.typ === 'drzewko' || m.typ === 'roslina' ? 0.58 : 1; return Math.hypot(u / (m.w * f / 2 + 0.14), v / (m.d * f / 2 + 0.14)) < 1; }   // z rośliny przeszkadza donica, nie liście
     if (m.typ === 'lawa_l') return [[-0.5, 0.5, 0.02, 0.5], [0.2, 0.5, -0.5, 0.5]].some(([a, b, c, e]) => blisko(u - ogr(u, a * m.w, b * m.w), v - ogr(v, c * m.d, e * m.d), 0.1));
-    if (m.typ === 'kominek_portal') return blisko(u - ogr(u, -m.w / 2, m.w / 2), v - ogr(v, -m.d / 2, m.d * 0.18), 0.14);   // po płycie przed paleniskiem można przejść
+    if (m.typ === 'kominek_portal') return blisko(u - ogr(u, -m.w / 2, m.w / 2), v - ogr(v, -m.d * 0.18, m.d / 2), 0.14);   // po płycie przed paleniskiem można przejść
     return blisko(u - ogr(u, -m.w / 2, m.w / 2), v - ogr(v, -m.d / 2, m.d / 2), 0.14);
   });
 }
@@ -6240,7 +6374,7 @@ renderer.setAnimationLoop(teraz => {
     }
     sterowanie.update();
   }
-  if (doRysowania) { doRysowania = false; renderer.render(scena, kamera); }
+  if (doRysowania) { doRysowania = false; ulozWymiary(); renderer.render(scena, kamera); }
 });
 /* koniec */
 
