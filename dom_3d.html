@@ -216,13 +216,13 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 
 <div id="blad" hidden><div><h2>Nie udało się uruchomić widoku 3D</h2><p id="blad-tekst"></p></div></div>
 
-<!-- Model zapasowy (specyfikacja 2.3). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
+<!-- Model zapasowy (specyfikacja 2.4). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
 <script type="application/json" id="dane-domu">
 {
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.3",
+    "wersja": "2.4",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -1454,42 +1454,71 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         }
       ],
       "uklad_salonu": {
-        "nazwa": "Dwie sofy i kominek na środku",
+        "nazwa": "Długa sofa, dwa fotele i kominek na środku",
         "kolory": "Fala bez ochry",
         "status": "ustalone_przez_inwestora",
         "data": "2027-01-02",
-        "sofy": {
-          "opis": "dwie sofy pod kątem 90°, przejście od kuchni między nimi",
+        "sofa": {
+          "opis": "prosta, trzyosobowa, tyłem do korytarza",
           "wymiar": [
-            2.39,
+            3.14,
             1.1
           ],
-          "polnocna": {
-            "srodek": {
-              "x": 6.25,
-              "y": 3.3
-            },
-            "zwrocona": "na południe"
+          "srodek": {
+            "x": 6.65,
+            "y": 3.3
           },
-          "wschodnia": {
-            "srodek": {
-              "x": 9.0,
-              "y": 2.25
-            },
-            "zwrocona": "na kominek"
-          },
-          "przejscie_miedzy_sofami": 1.0,
           "kolor": "#742a2e"
+        },
+        "fotele": {
+          "opis": "dwa fotele muszle przodem do kominka, między nimi stolik z lampą",
+          "srodki": [
+            {
+              "x": 8.95,
+              "y": 2.6
+            },
+            {
+              "x": 8.95,
+              "y": 1.3
+            }
+          ],
+          "kolor": "#6f6d42"
+        },
+        "lawa": {
+          "opis": "w kształcie litery L, blat ze spieku o wyglądzie marmuru",
+          "wymiar": [
+            2.25,
+            1.2
+          ],
+          "srodek": {
+            "x": 6.85,
+            "y": 1.65
+          },
+          "gniazdko": {
+            "opis": "wysuwane, na środku ławy; przewód w podłodze przed wylewką",
+            "x": 7.39,
+            "y": 1.92
+          },
+          "kolor": "#5d2029"
         },
         "dywan": {
           "wymiar": [
-            4.0,
-            2.5
+            4.2,
+            2.6
           ],
           "srodek": {
-            "x": 7.0,
-            "y": 2.1
+            "x": 6.95,
+            "y": 1.95
           }
+        },
+        "pufy": {
+          "opis": "dwie, na wysokość siedziska sofy, do przysunięcia pod nogi",
+          "wymiar": [
+            0.62,
+            0.42
+          ],
+          "wysokosc": 0.46,
+          "kolor": "#a3907c"
         },
         "sciana_kominkowa": {
           "kolor": "#f3e8d5",
@@ -1499,11 +1528,10 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         },
         "kolory_dodatkowe": {
           "sciany": "#f3e8d5",
-          "fotel_przy_oknie": "#a3907c",
-          "fotel_przy_tarasie": "#6a6640",
           "stolik": "#5d2029",
           "dywan": "#e6d3b6",
-          "zaslony": "#dccba6"
+          "zaslony": "#dccba6",
+          "fotele": "#6f6d42"
         },
         "uwaga": "Położenie mebli jest w aplikacji 3D i trafia do pola „meble” po eksporcie. Wymiary mebli to założenia projektowe.",
         "telewizor": "65 cali na stelażu z kółkami, miejsce postoju przy ścianie wschodniej"
@@ -2385,37 +2413,55 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
           0.08,
           0.2
         ],
-        "rozstaw_najwyzej": 0.9
+        "rozstaw_najwyzej": 0.9,
+        "klasa": "C24"
       },
       "platew_kalenicowa": {
+        "material": "stal",
+        "profil": "HEB 220",
+        "klasa": "S235",
         "przekroj": [
-          0.16,
-          0.24
+          0.22,
+          0.22
         ],
-        "opis": "pod krokwiami, oparta na ścianach szczytowych i dwóch słupach"
+        "poziom": "w grubości krokwi, krokwie zawieszone z boków",
+        "oparcie": "ściany szczytowe i słup x = 3,70"
       },
       "slupy": {
         "przekroj": [
-          0.14,
-          0.14
+          0.16,
+          0.16
         ],
         "x": [
-          3.8,
-          7.7
-        ]
+          3.7
+        ],
+        "oparcie": "belka w stropie nad korytarzem, między ścianami nośnymi I-S3 i I-S1 (rozpiętość ok. 1,35 m)"
       },
       "murlaty": {
         "przekroj": [
           0.14,
           0.14
-        ]
+        ],
+        "kotwy": "M16 co ok. 1 m (założenie)",
+        "polaczenie_z_krokwiami": "od południa przesuwne (otwory podłużne), żeby dach nie rozpychał ścianek"
       },
       "wymiany": {
         "odstep_od_komina": 0.3,
         "opis": "krokwie bliżej komina są przecięte i oparte na belkach poprzecznych"
       },
+      "obliczenia": {
+        "rodzaj": "wstępne, PN-EN 1991 i PN-EN 1995",
+        "snieg_gruntu_kN_m2": 1.2,
+        "pokrycie": "dachówka, na lukarnie blacha",
+        "wykorzystanie_nosnosci_proc": {
+          "krokwie_zginanie": 65,
+          "krokwie_ugiecie": 92,
+          "belka_kalenicowa_zginanie": 49,
+          "belka_kalenicowa_ugiecie": 53
+        }
+      },
       "status": "zalozenie_do_potwierdzenia",
-      "uwaga": "Układ poglądowy. Przekroje, rozstaw, oparcie słupów na stropie i odległość drewna od kominów dobiera konstruktor."
+      "uwaga": "Obliczenia wstępne. Projekt i podpis należą do konstruktora z uprawnieniami."
     }
   },
   "do_potwierdzenia": [
@@ -2434,7 +2480,8 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
     "Wiata i daszek: kąty (wiata ok. 4,5°, daszek nad wejściem 25° jak dach domu), wysokości, słupy, pokrycie i mocowanie pasa nad wejściem dobiera konstruktor.",
     "Wiata na 2 samochody: głębokość 5,9 m od elewacji i 4 słupy to założenie. Sprawdzić odległości od granic i formalności dla tej powierzchni.",
     "Wjazd pod wiatę prosto z drogi wzdłuż zachodniej granicy: prawo do korzystania z tej drogi i zgoda na zjazd. Od wiaty do granicy jest ok. 3 m, więc skręt na działce jest za ciasny.",
-    "Konstrukcja dachu (krokwie, belka kalenicowa, słupy, wymiany przy kominach) jest poglądowa; przekroje i oparcie słupów na stropie sprawdza konstruktor."
+    "Konstrukcja dachu policzona wstępnie. Konstruktor potwierdza strefę śniegową (przyjęto 1,2 kN/m²), pokrycie, belkę HEB 220, belkę pod słup w stropie, przesuwne oparcie krokwi od południa i kotwienie na ssanie wiatru.",
+    "Strop nad piętrem w części południowo-wschodniej ma ok. 7,8 m między ścianami nośnymi (ściany I-S7 i I-S8 są działowe). Płyta 16 cm wymaga sprawdzenia przez konstruktora."
   ]
 }
 </script>
@@ -2524,23 +2571,23 @@ const MEBLE_PARTERU = [
   ['M-krzeslo-4', 'krzeslo', 'Krzesło 4', 'salon z jadalnią', 10.125, 5.05, 0.5, 0.37, 0.85, 0, 270, '#6d7a70'],
   ['M-krzeslo-5', 'krzeslo', 'Krzesło 5', 'salon z jadalnią', 9.46, 4.45, 0.47, 0.4, 0.85, 0, 180, '#6d7a70'],
   // Salon: układ „Jeden ruch” w kolorach Fali, wybrany przez inwestora 2027-01-02
-  ['M-dywan', 'dywan_prostokatny', 'Dywan 4 × 2,5 m', 'salon z jadalnią', 7.0, 2.1, 4.0, 2.5, 0.018, 0, 0, '#e6d3b6'],
-  ['M-sofa', 'sofa_krotka', 'Sofa tyłem do korytarza', 'salon z jadalnią', 6.25, 3.3, 2.386, 1.1, 0.78, 0, 0, '#742a2e'],
-  ['M-sofa-2', 'sofa_krotka', 'Sofa na wprost kominka', 'salon z jadalnią', 9.0, 2.25, 2.386, 1.1, 0.78, 0, 270, '#742a2e'],
-  ['M-stolik', 'stolik_kamien', 'Stolik kawowy', 'salon z jadalnią', 6.85, 2.0, 1.02, 0.92, 0.33, 0, 0, '#5d2029'],
-  ['M-stolik-boczny', 'stolik_noga', 'Stolik przy sofie', 'salon z jadalnią', 6.45, 0.86, 0.38, 0.38, 0.5, 0, 0, '#e2d4bb'],
-  ['M-fotel', 'fotel_obrotowy', 'Fotel obrotowy przy oknie', 'salon z jadalnią', 7.2, 0.95, 0.82, 0.82, 0.7, 0, 200, '#a3907c'],
-  ['M-fotel-2', 'fotel_obrotowy', 'Fotel obrotowy przy tarasie', 'salon z jadalnią', 11.0, 2.3, 0.82, 0.82, 0.7, 0, 300, '#6a6640'],
-  ['M-stolik-2', 'stolik_noga', 'Stolik przy fotelu', 'salon z jadalnią', 11.2, 3.1, 0.44, 0.44, 0.48, 0, 0, '#e2d4bb'],
-  ['M-lampa-2', 'lampa_stolowa', 'Lampa przy fotelu', 'salon z jadalnią', 11.2, 3.1, 0.3, 0.3, 0.37, 0.48, 0, '#8a7458'],
+  ['M-dywan', 'dywan_prostokatny', 'Dywan 4,2 × 2,6 m', 'salon z jadalnią', 6.95, 1.95, 4.2, 2.6, 0.018, 0, 0, '#e6d3b6'],
+  ['M-sofa', 'sofa_prosta', 'Sofa tyłem do korytarza', 'salon z jadalnią', 6.65, 3.3, 3.136, 1.1, 0.78, 0, 0, '#742a2e'],
+  ['M-stolik', 'lawa_l', 'Ława w kształcie L z ukrytym gniazdkiem', 'salon z jadalnią', 6.85, 1.65, 2.25, 1.2, 0.38, 0, 0, '#5d2029'],
+  ['M-fotel', 'fotel_muszla', 'Fotel muszla 1', 'salon z jadalnią', 8.95, 2.6, 0.9, 0.88, 0.8, 0, 278, '#6f6d42'],
+  ['M-fotel-2', 'fotel_muszla', 'Fotel muszla 2', 'salon z jadalnią', 8.95, 1.3, 0.9, 0.88, 0.8, 0, 262, '#6f6d42'],
+  ['M-pufa-1', 'pufa', 'Pufa pod nogi 1', 'salon z jadalnią', 5.85, 1.05, 0.62, 0.42, 0.46, 0, 0, '#a3907c'],
+  ['M-pufa-2', 'pufa', 'Pufa pod nogi 2', 'salon z jadalnią', 6.6, 1.05, 0.62, 0.42, 0.46, 0, 0, '#a3907c'],
+  ['M-stolik-2', 'stolik_noga', 'Stolik przy fotelu', 'salon z jadalnią', 9.4, 1.95, 0.44, 0.44, 0.48, 0, 0, '#e2d4bb'],
+  ['M-lampa-2', 'lampa_stolowa', 'Lampa przy fotelu', 'salon z jadalnią', 9.4, 1.95, 0.3, 0.3, 0.37, 0.48, 0, '#8a7458'],
   ['M-polki-ksiazki', 'biblioteka_ksiazki', 'Regał na książki, w środku kolumna i subwoofer', 'salon z jadalnią', 3.93, 1.04, 1.14, 0.36, 2.7, 0, 90, '#754829'],
   ['M-polki-zdjecia', 'biblioteka_ozdoby', 'Regał na zdjęcia i ozdoby, w środku wzmacniacz i kolumna', 'salon z jadalnią', 3.93, 3.46, 1.14, 0.36, 2.7, 0, 90, '#754829'],
   ['M-tv', 'tv_stelaz', 'Telewizor na stelażu z kółkami', 'salon z jadalnią', 11.2, 4.0, 1.45, 0.5, 1.5, 0, 270, '#3a332d'],
   ['M-kominek', 'kominek_portal', 'Kominek z kamiennym portalem', 'salon z jadalnią', 4.185, 2.25, 1.28, 0.87, 2.7, 0, 90, '#7c7748'],
   ['M-obraz', 'obraz', 'Obraz nad kominkiem', 'salon z jadalnią', 4.187, 2.25, 0.84, 0.035, 1.02, 1.21, 90, '#8a7458'],
-  ['M-oliwka', 'drzewko', 'Oliwka w donicy', 'salon z jadalnią', 8.15, 0.74, 0.8, 0.8, 2.1, 0, 0, '#dccbb0'],
+  ['M-oliwka', 'drzewko', 'Oliwka w donicy', 'salon z jadalnią', 8.35, 0.74, 0.8, 0.8, 2.1, 0, 0, '#dccbb0'],
   ['M-roslina', 'roslina', 'Roślina o dużych liściach', 'salon z jadalnią', 11.05, 1.0, 0.9, 0.9, 1.9, 0, 0, '#8c2a33'],
-  ['M-lampy', 'lampy_kule', 'Cztery szklane kule', 'salon z jadalnią', 6.85, 2.0, 0.81, 0.85, 0.84, 1.86, 0, '#8a7458'],
+  ['M-lampy', 'lampy_kule', 'Cztery szklane kule', 'salon z jadalnią', 6.75, 1.9, 0.81, 0.85, 0.84, 1.86, 0, '#8a7458'],
   ['M-zaslona-1', 'zaslona', 'Zasłona 1', 'salon z jadalnią', 4.5, 0.56, 0.5, 0.08, 2.68, 0.01, 0, '#dccba6'],
   ['M-zaslona-2', 'zaslona', 'Zasłona 2', 'salon z jadalnią', 7.475, 0.56, 0.55, 0.08, 2.68, 0.01, 0, '#dccba6'],
   ['M-zaslona-3', 'zaslona', 'Zasłona 3', 'salon z jadalnią', 8.525, 0.56, 0.55, 0.08, 2.68, 0.01, 0, '#dccba6'],
@@ -2642,9 +2689,9 @@ const grubDachu = (s = stany.poddasze) => Math.max(GRUBOSC_DACHU, (s.g + s.oc) *
 function konstrukcjaZJson(k) {
   const o = k && typeof k === 'object' ? k : {}, num = (v, w) => (Number.isFinite(v) && v > 0 ? v : w);
   const prz = (q, w) => (q && Array.isArray(q.przekroj) && q.przekroj.length === 2 && q.przekroj.every(v => Number.isFinite(v) && v > 0) ? q.przekroj : w);
-  const sl = o.slupy && Array.isArray(o.slupy.x) ? o.slupy.x.filter(Number.isFinite) : [3.8, 7.7];
-  return { krokiew: prz(o.krokwie, [0.08, 0.2]), rozstaw: Math.max(0.4, num((o.krokwie || {}).rozstaw_najwyzej, 0.9)), platew: prz(o.platew_kalenicowa, [0.16, 0.24]),
-    murlata: prz(o.murlaty, [0.14, 0.14]), slup: prz(o.slupy, [0.14, 0.14]), slupy: sl, odstep: num((o.wymiany || {}).odstep_od_komina, 0.3) };
+  const sl = o.slupy && Array.isArray(o.slupy.x) ? o.slupy.x.filter(Number.isFinite) : [3.7], pk = o.platew_kalenicowa, stal = pk ? pk.material === 'stal' : true;   // starsze pliki mają belkę drewnianą pod krokwiami
+  return { krokiew: prz(o.krokwie, [0.08, 0.2]), rozstaw: Math.max(0.4, num((o.krokwie || {}).rozstaw_najwyzej, 0.9)), stal, profil: stal ? tekst(pk && pk.profil) || 'HEB 220' : '', platew: prz(pk, stal ? [0.22, 0.22] : [0.16, 0.24]),
+    murlata: prz(o.murlaty, [0.14, 0.14]), slup: prz(o.slupy, [0.16, 0.16]), slupy: sl, odstep: num((o.wymiany || {}).odstep_od_komina, 0.3) };
 }
 function dachZJson(doc, p, B) {
   const d = doc.dach || {}, l = d.lukarna, num = (v, w) => (Number.isFinite(v) ? v : w);
@@ -3493,6 +3540,7 @@ function naSciezce(P, s) {
   return [x, y, Math.sin(q), -Math.cos(q)];
 }
 const SOFY = {
+  sofa_prosta: opisSofy(sciezkaSofy(0, 0, [['l', 2.8]]), 3, [[0.42, '#dba292'], [0.88, '#eadcc4'], [-0.88, '#a3907c'], [-0.45, '#7c7748']]),
   sofa_krotka: opisSofy(sciezkaSofy(0, 0, [['l', 2.05]]), 2, [[0.42, '#dba292'], [0.86, '#eadcc4'], [-0.45, '#7c7748']]),
   sofa_luk: opisSofy(sciezkaSofy(5.35, 3.9, [['l', 0.85], ['p', 1.75, 90], ['l', 0.8]]), 4, [[0.5, '#dba292'], [0.95, '#eadcc4'], [3.5, '#a3907c'], [3.95, '#dba292']]),
   sofa_dluga: opisSofy(sciezkaSofy(5.2, 3.85, [['l', 2.1], ['p', 2.5, 68], ['l', 0.5]]), 5, [[0.45, '#dba292'], [0.9, '#eadcc4'], [3.05, '#7c7748'], [-1.0, '#a3907c'], [-0.5, '#dba292']])
@@ -3632,7 +3680,26 @@ const MEBLE = {
   /* Salon „Jeden ruch”. Kształty liczone w wymiarach z projektu, potem skalowane do wymiarów mebla. */
   sofa_luk(g, m, k) { sofaWzdluz(g, m, k, SOFY.sofa_luk); },
   sofa_krotka(g, m, k) { sofaWzdluz(g, m, k, SOFY.sofa_krotka); },
+  sofa_prosta(g, m, k) { sofaWzdluz(g, m, k, SOFY.sofa_prosta); },
   sofa_dluga(g, m, k) { sofaWzdluz(g, m, k, SOFY.sofa_dluga); },
+  pufa(g, m, k) {
+    // Miękka pufa na niskim cokole, wysokość jak siedzisko sofy
+    const s = grupaSkali(g, m, 0.62, 0.46, 0.42);
+    walec(s, 0.5, 0.5, 0.05, 0, 0, 0, mat('#754829', { roughness: 0.6 }), 40).scale.set(0.5, 1, 0.33);
+    miekka(s, 0.62, 0.36, 0.42, k.glowny, 0.7, 0.35).position.set(0, 0.22, 0); miekka(s, 0.6, 0.13, 0.4, k.glowny, 0.7, 0.45).position.set(0, 0.395, 0);
+  },
+  fotel_muszla(g, m, k) {
+    // Fotel z oparciem z pionowych wałków, najwyższym z tyłu i opadającym ku przodowi jak muszla
+    const s = grupaSkali(g, m, 0.9, 0.8, 0.88), orz = mat('#754829', { roughness: 0.6 }), R = 0.37, n = 17;
+    walec(s, 0.3, 0.27, 0.09, 0, 0, 0.02, orz, 40);
+    toczony(s, [[0.001, 0.09], [0.33, 0.09], [0.4, 0.14], [0.41, 0.25], [0.37, 0.3], [0.001, 0.3]], k.glowny);
+    miekka(s, 0.7, 0.18, 0.7, k.glowny, 0.85, 0.5).position.set(0, 0.35, 0.05);
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1), a = (-22 + 224 * t) * Math.PI / 180, x = Math.cos(a) * R, z = -Math.sin(a) * R, h = 0.5 + 0.23 * Math.sin(Math.PI * t) ** 1.3;
+      walec(s, 0.06, 0.056, h - 0.2, x, 0.2, z, k.glowny, 20); kula(s, 0.06, x, h, z, k.glowny);
+    }
+    const p = miekka(s, 0.4, 0.34, 0.13, mat('#dba292', { roughness: 0.9 }), 0.45, 0.75); p.position.set(0, 0.56, -0.17); p.rotation.x = -0.3;
+  },
   fotel_obrotowy(g, m, k) {
     const s = grupaSkali(g, m, 0.82, 0.7, 0.82), r = 0.39, mos = mat(MOSIADZ, { metalness: 0.5, roughness: 0.4 });
     walec(s, 0.24, 0.24, 0.03, 0, 0, 0, mos); walec(s, 0.03, 0.03, 0.17, 0, 0.03, 0, mos);
@@ -3659,6 +3726,30 @@ const MEBLE = {
     walec(g, 0.5, 0.5, m.h * 0.75, 0, 0, 0, k.glowny, 72).scale.set(m.w, 1, m.d);
     walec(g, 0.5, 0.5, m.h * 0.25, 0, m.h * 0.75, 0, k.glowny, 72).scale.set(m.w * 0.985, 1, m.d * 0.985);
     g.children.forEach(w => { w.castShadow = false; });
+  },
+  lawa_l(g, m, k) {
+    // Ława w kształcie litery L o miękkich krawędziach: ramiona wzdłuż dwóch sof, zaokrąglony łokieć w miejscu przejścia
+    const s = grupaSkali(g, m, 2.1, 0.38, 1.2), kam = marmur(m.kolor, '#c98f86'), noga = mat('#5b3623', { roughness: 0.7 }), ob = new THREE.Shape(), e = 0.015;
+    ob.moveTo(-0.76, 0.6 - e); ob.lineTo(0.35, 0.6 - e); ob.bezierCurveTo(0.8, 0.6 - e, 1.05 - e, 0.35, 1.05 - e, -0.1); ob.lineTo(1.05 - e, -0.29);
+    ob.absarc(0.74, -0.29, 0.31 - e, 0, -Math.PI, true); ob.lineTo(0.43 + e, -0.2); ob.quadraticCurveTo(0.43 + e, 0.02 + e, 0.2, 0.02 + e); ob.lineTo(-0.76, 0.02 + e);
+    ob.absarc(-0.76, 0.31, 0.29 - e, -Math.PI / 2, -Math.PI * 1.5, true);
+    const geo = new THREE.ExtrudeGeometry(ob, { depth: 0.03, bevelThickness: e, bevelSize: e, bevelSegments: 3, curveSegments: 20 }); geo.rotateX(-Math.PI / 2);
+    const blat = new THREE.Mesh(geo, kam); blat.position.y = 0.335; blat.castShadow = blat.receiveShadow = true; s.add(blat);
+    [[-0.7, 0.31, 0.12], [0.5, 0.27, 0.15], [0.74, -0.3, 0.12]].forEach(([x, y, r]) => walec(s, r, r, 0.325, x, 0, -y, noga, 40));
+    // Gniazdko na łokciu: zlicowana pokrywka w kolorze blatu z cienką obwódką, kabel idzie środkową nogą
+    const WYSUNIETE = false, met = mat(MOSIADZ, { metalness: 0.5, roughness: 0.45 }), gx = 0.5, gz = -0.27, gora = 0.38;
+    walec(s, 0.052, 0.052, 0.0015, gx, gora, gz, met, 40);
+    if (WYSUNIETE) {
+      walec(s, 0.046, 0.046, 0.15, gx, gora, gz, mat('#2b2724', { roughness: 0.5 }), 40); walec(s, 0.049, 0.049, 0.008, gx, gora + 0.15, gz, mat(m.kolor, { roughness: 0.4 }), 40);
+      const ku = new THREE.Group(); ku.position.set(gx, gora, gz); ku.rotation.y = -0.75; s.add(ku);
+      [0.105, 0.052].forEach(y => { const o = walec(ku, 0.019, 0.019, 0.004, 0, 0, 0, mat('#efeae0'), 30); o.rotation.x = Math.PI / 2; o.position.set(0, y, 0.045); [-0.008, 0.008].forEach(q => { const t = walec(ku, 0.0025, 0.0025, 0.004, 0, 0, 0, mat('#1d1a18'), 10); t.rotation.x = Math.PI / 2; t.position.set(q, y, 0.0475); }); });
+      pudelko(ku, 0.018, 0.006, 0.004, 0, 0.018, 0.0455, mat('#efeae0'));
+    } else walec(s, 0.0475, 0.0475, 0.0022, gx, gora, gz, mat(m.kolor, { roughness: 0.4 }), 40);
+    // Szklanki na podkładkach w zasięgu ręki z każdego miejsca
+    const szklo = mat('#dfe9ea', { transparent: true, opacity: 0.38, roughness: 0.1, depthWrite: false }), napoj = mat('#a8433f', { transparent: true, opacity: 0.8, roughness: 0.2 }), podk = mat('#a3907c', { roughness: 1 });
+    [[-0.62, 0.43], [0.13, 0.45], [0.89, 0.02], [0.87, -0.38], [0.6, -0.42]].forEach(([x, y]) => { walec(s, 0.048, 0.048, 0.004, x, gora, -y, podk, 30); walec(s, 0.031, 0.028, 0.06, x, gora + 0.008, -y, napoj, 24); walec(s, 0.036, 0.031, 0.1, x, gora + 0.005, -y, szklo, 24); });
+    const deco = new THREE.Group(); deco.position.y = m.h; g.add(deco);
+    pudelko(deco, 0.27, 0.03, 0.2, -0.26, 0, -0.24, mat('#eadcc4')).rotation.y = 0.2; pudelko(deco, 0.24, 0.026, 0.18, -0.26, 0.03, -0.24, mat('#a3907c')).rotation.y = 0.05;
   },
   stolik_kamien(g, m, k) {
     // Blat w kształcie kamyka na trzech walcach, na nim wazon i dwie książki
@@ -4266,7 +4357,9 @@ function plytaDachu(x0, x1, y0, y1, spod, gr, materialy) {
   m.geometry.setAttribute('uv', new THREE.Float32BufferAttribute([...uv, ...new Array(reszta.length / 3 * 2).fill(0)], 2));
   return m;
 }
-// Krokwie, wymiany przy kominach, murłaty, płatew kalenicowa i słupy. Krokwie leżą nad spodem konstrukcji, płatew pod nim.
+// Spód belki kalenicowej: stalowa mieści się w grubości krokwi (górne krawędzie tuż pod deskowaniem), drewniana leży pod krokwiami.
+const spodBelki = s => { const d = s.dach, k = d.kon, g = podPolacia(d.kal, s); return k.stal ? g + k.krokiew[1] / Math.cos(d.kat * Math.PI / 180) - k.platew[0] / 2 * tg(d.kat) - k.platew[1] : g + 0.03 - k.platew[1]; };
+// Krokwie, wymiany przy kominach, murłaty, belka kalenicowa i słupy. Krokwie leżą nad spodem konstrukcji.
 function konstrukcjaDachu(s) {
   const d = s.dach, k = d.kon, g = new THREE.Group(), o = s.oc + OKAP - 0.03, pp = y => podPolacia(y, s), pl = y => podLukarna(y, s);
   const [bk, hk] = k.krokiew, dr = mat('#c99a5f', { roughness: 0.85 }), dr2 = mat('#b5854c', { roughness: 0.85 }), pion = kat => hk / Math.cos(kat * Math.PI / 180);
@@ -4276,6 +4369,7 @@ function konstrukcjaDachu(s) {
   // Pas dachu: krokwie w xs między a i b (od okapu ya do kalenicy yb). Krokiew za blisko komina jest przecięta i oparta na wymianach.
   const pas = (xs, ya, yb, f, kat) => {
     const gr = pion(kat), zdw = d.kal > ya ? 1 : -1, wyc = [];
+    if (k.stal) yb -= zdw * k.platew[0] * 0.3;
     kominy.forEach(m => {
       if (!xs.length || m.x < xs[0] - 0.01 || m.x > xs[xs.length - 1] + 0.01 || (m.y - d.kal) * zdw > 0) return;
       const r = k.odstep, w = { x: m.x, p: m.w / 2 + r + bk / 2, od: m.y - m.d / 2 - r, do: m.y + m.d / 2 + r }, j = wyc.find(q => Math.abs(q.x - w.x) < q.p + w.p && q.od < w.do + 0.3 && w.od < q.do + 0.3);
@@ -4306,8 +4400,12 @@ function konstrukcjaDachu(s) {
     pas(Array.from({ length: m + 1 }, (_, i) => u + (v - u) * i / m), -o, d.kal, pl, d.katL);
     murlata(0.1, a, yS, pp); murlata(b, s.L - 0.1, yS, pp); murlata(a, b, yS, pl);
   } else { pas(siatka, -o, d.kal, pp, d.kat); murlata(0.1, s.L - 0.1, yS, pp); }
-  const H = pp(d.kal) + 0.03, sp = H - k.platew[1];
-  pudelko(g, s.L - 0.2, k.platew[1], k.platew[0], s.L / 2, sp, -d.kal, dr2);
+  const sp = spodBelki(s), [bb, hb] = k.platew;
+  if (k.stal) {     // dwuteownik: dwie półki i środnik
+    const st = mat('#8a4436', { roughness: 0.55, metalness: 0.25 }), t = 0.016;
+    [sp, sp + hb - t].forEach(y => pudelko(g, s.L - 0.2, t, bb, s.L / 2, y, -d.kal, st));
+    pudelko(g, s.L - 0.2, hb - 2 * t, 0.01, s.L / 2, sp + t, -d.kal, st);
+  } else pudelko(g, s.L - 0.2, hb, bb, s.L / 2, sp, -d.kal, dr2);
   k.slupy.forEach(x => pudelko(g, k.slup[0], sp, k.slup[1], x, 0, -d.kal, dr2));
   return g;
 }
@@ -4974,7 +5072,7 @@ function pokazWlasciwosci() {
     poleKoloru('Kolor dachu', () => e.kolor, v => { e.kolor = v; budujDach(); rysujObrys(); odswiez(); });
     wl.append(el('p', 'notka', 'Kąty i wysokości pochodzą ze specyfikacji. Grubość dachu (34 cm) i okap (45 cm) to moje założenia.'));
     const cm = q => q.map(v => Math.round(v * 100)).join(' × ') + ' cm';
-    wl.append(el('p', 'notka', `Konstrukcja (założenie do sprawdzenia przez konstruktora): krokwie ${cm(e.kon.krokiew)} co najwyżej ${Math.round(e.kon.rozstaw * 100)} cm, belka pod kalenicą ${cm(e.kon.platew)}, słupy ${cm(e.kon.slup)}, murłaty ${cm(e.kon.murlata)}. Pod belką zostaje ${m2(zaokr(podPolacia(e.kal, s) + 0.03 - e.kon.platew[1], 2))} m, pod ociepleniem i płytą g-k będzie jeszcze mniej.`));
+    wl.append(el('p', 'notka', `Konstrukcja (wstępne obliczenia, do potwierdzenia przez konstruktora): krokwie ${cm(e.kon.krokiew)} co najwyżej ${Math.round(e.kon.rozstaw * 100)} cm, belka w kalenicy ${e.kon.stal ? 'stalowa ' + e.kon.profil : 'drewniana ' + cm(e.kon.platew)}, ${e.kon.slupy.length === 1 ? 'słup' : 'słupy'} ${cm(e.kon.slup)}, murłaty ${cm(e.kon.murlata)}. Pod belką zostaje ${m2(zaokr(spodBelki(s), 2))} m przed wykończeniem sufitu.`));
     wl.lastChild.style.marginTop = '12px';
   } else if (z.rodzaj === 'zadaszenie') {
     naglowek('Dach nad wiatą i wejściem', `Opada od ścian na zewnątrz: wiata ${m2(zaokr(e.katN, 1))}°, daszek nad wejściem ${m2(zaokr(e.katW, 1))}°. Spód na ${m2(e.okap)} m przy okapie, ${m2(zaokr(spodZadaszenia(e, e.scianaW, e.y[0] + 1), 2))} m przy ścianie z wejściem i ${m2(zaokr(spodZadaszenia(e, e.x[1], e.scianaN), 2))} m przy ścianie północnej. Część północna ma ${m2(zaokr(e.x[1] - e.x[0]))} × ${m2(zaokr(e.y[1] - e.scianaN))} m.`);
@@ -5333,7 +5431,7 @@ function przeszkody() {
   const wysoki = Math.ceil((1.85 + 0.32) / s.hs);   // pierwszy stopień, pod którym mieści się człowiek
   return [...murki(), { x: [s.x[0], s.dzielaca[1]], y: [poczatek, s.yKoniec] }, { x: [s.dzielaca[1], s.x[1]], y: [s.yPodest - Math.max(0, wysoki - 1 - s.naPodest) * s.stopien, s.yKoniec] }];
 }
-const OKRAGLE = ['fotel_obrotowy', 'stolik_noga', 'stolik_kamien', 'wazon', 'lampa_stolowa', 'drzewko', 'roslina'];
+const OKRAGLE = ['fotel_obrotowy', 'fotel_muszla', 'pufa', 'stolik_noga', 'stolik_kamien', 'wazon', 'lampa_stolowa', 'drzewko', 'roslina'];
 const wzrost = () => oczy + PONAD_OCZAMI + 0.02;
 function wolne(x, y, sciany = przeszkody()) {
   if (x < 0 || y < 0 || x > stan.L || y > stan.B) return false;
@@ -5349,6 +5447,7 @@ function wolne(x, y, sciany = przeszkody()) {
     if (S) return S.P.some(p => { const q = naSciezce(S.P, p[3]), fx = m.w / S.w, fy = m.d / S.d;
       return [0.12, 0.35, 0.6, 0.85, 1].some(o => blisko(u - (q[0] + q[2] * o - S.cx) * fx, v - (q[1] + q[3] * o - S.cy) * fy, 0.24)); });
     if (OKRAGLE.includes(m.typ)) { const f = m.typ === 'drzewko' || m.typ === 'roslina' ? 0.58 : 1; return Math.hypot(u / (m.w * f / 2 + 0.14), v / (m.d * f / 2 + 0.14)) < 1; }   // z rośliny przeszkadza donica, nie liście
+    if (m.typ === 'lawa_l') return [[-0.5, 0.5, 0.02, 0.5], [0.2, 0.5, -0.5, 0.5]].some(([a, b, c, e]) => blisko(u - ogr(u, a * m.w, b * m.w), v - ogr(v, c * m.d, e * m.d), 0.1));
     if (m.typ === 'kominek_portal') return blisko(u - ogr(u, -m.w / 2, m.w / 2), v - ogr(v, -m.d / 2, m.d * 0.18), 0.14);   // po płycie przed paleniskiem można przejść
     return blisko(u - ogr(u, -m.w / 2, m.w / 2), v - ogr(v, -m.d / 2, m.d / 2), 0.14);
   });
@@ -5626,6 +5725,7 @@ function rysujMapke() {
       const brzeg = o => S.P.map(p => { const q = naSciezce(S.P, p[3]); return [q[0] + q[2] * o - S.cx, q[1] + q[3] * o - S.cy]; });
       [...brzeg(0), ...brzeg(1.1).reverse()].forEach(q => g.lineTo(...q));
     } else if (OKRAGLE.includes(m.typ)) g.ellipse(0, 0, m.w / 2, m.d / 2, 0, 0, Math.PI * 2);
+    else if (m.typ === 'lawa_l') { g.rect(-m.w / 2, 0.02 * m.d, m.w, 0.48 * m.d); g.rect(0.2 * m.w, -m.d / 2, 0.3 * m.w, m.d * 0.53); }
     else if (!/^dywan/.test(m.typ) && m.typ !== 'lampy_kule') g.rect(-m.w / 2, -m.d / 2, m.w, m.d);
     g.fill(); g.restore();
   });
