@@ -2,7 +2,7 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.1",
+    "wersja": "2.2",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -258,7 +258,7 @@
         "funkcja": "kominek",
         "srodek": {
           "x": 3.27,
-          "y": 3.62
+          "y": 2.25
         },
         "wymiar": [
           0.36,
@@ -649,7 +649,7 @@
               4.05
             ]
           },
-          "kolor_drugiej_strony": "#55522f"
+          "kolor_drugiej_strony": "#f3e8d5"
         }
       ],
       "sciany_zewnetrzne": [
@@ -1234,34 +1234,40 @@
         }
       ],
       "uklad_salonu": {
-        "nazwa": "Jeden ruch",
-        "kolory": "Fala",
+        "nazwa": "Jeden ruch – kominek na środku",
+        "kolory": "Fala bez ochry",
         "status": "ustalone_przez_inwestora",
         "data": "2027-01-02",
         "sofa": {
-          "opis": "proste ramię przechodzi w szeroki łuk; oparcie od północy i wschodu, otwarta na kominek i południowe okno",
+          "opis": "długie proste ramię przechodzi w szeroki łuk; oparcie od północy i wschodu, otwarta na kominek i południowe okno",
           "obrys": [
-            2.77,
-            2.72
+            4.78,
+            2.44
           ],
-          "odcinek_od_kominka": 0.85,
-          "promien_luku": 1.75,
-          "odcinek_od_okna": 0.8,
+          "dlugosc_po_oparciu": 5.57,
+          "odcinek_od_kominka": 2.1,
+          "promien_luku": 2.5,
+          "kat_luku_stopnie": 68,
+          "odcinek_od_okna": 0.5,
+          "oparcie_y": 3.85,
           "kolor": "#742a2e"
         },
         "sciana_kominkowa": {
-          "kolor": "#55522f",
-          "opis": "kamienny portal z obrazem, obok szafka RTV i telewizor 65 cali"
+          "kolor": "#f3e8d5",
+          "kolor_kominka": "#7c7748",
+          "opis": "kominek z kamiennym portalem na środku ściany (y 2.25), po bokach orzechowe regały do sufitu: po lewej książki i subwoofer, po prawej zdjęcia, ozdoby i wzmacniacz; kolumny i subwoofer za tkaniną akustyczną",
+          "kolor_regalow": "#754829"
         },
         "kolory_dodatkowe": {
           "sciany": "#f3e8d5",
-          "fotel_przy_oknie": "#c98d3c",
-          "fotel_przy_tarasie": "#55522f",
+          "fotel_przy_oknie": "#a3907c",
+          "fotel_przy_tarasie": "#6a6640",
           "stolik": "#5d2029",
           "dywan": "#e6d3b6",
           "zaslony": "#dccba6"
         },
-        "uwaga": "Położenie mebli jest w aplikacji 3D i trafia do pola „meble” po eksporcie. Wymiary mebli to założenia projektowe."
+        "uwaga": "Położenie mebli jest w aplikacji 3D i trafia do pola „meble” po eksporcie. Wymiary mebli to założenia projektowe.",
+        "telewizor": "65 cali na stelażu z kółkami, miejsce postoju przy ścianie wschodniej"
       }
     },
     "pietro": {

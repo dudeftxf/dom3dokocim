@@ -215,13 +215,13 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 
 <div id="blad" hidden><div><h2>Nie udało się uruchomić widoku 3D</h2><p id="blad-tekst"></p></div></div>
 
-<!-- Model zapasowy (specyfikacja 2.1). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
+<!-- Model zapasowy (specyfikacja 2.2). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
 <script type="application/json" id="dane-domu">
 {
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.1",
+    "wersja": "2.2",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -477,7 +477,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         "funkcja": "kominek",
         "srodek": {
           "x": 3.27,
-          "y": 3.62
+          "y": 2.25
         },
         "wymiar": [
           0.36,
@@ -868,7 +868,7 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
               4.05
             ]
           },
-          "kolor_drugiej_strony": "#55522f"
+          "kolor_drugiej_strony": "#f3e8d5"
         }
       ],
       "sciany_zewnetrzne": [
@@ -1453,34 +1453,40 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
         }
       ],
       "uklad_salonu": {
-        "nazwa": "Jeden ruch",
-        "kolory": "Fala",
+        "nazwa": "Jeden ruch – kominek na środku",
+        "kolory": "Fala bez ochry",
         "status": "ustalone_przez_inwestora",
         "data": "2027-01-02",
         "sofa": {
-          "opis": "proste ramię przechodzi w szeroki łuk; oparcie od północy i wschodu, otwarta na kominek i południowe okno",
+          "opis": "długie proste ramię przechodzi w szeroki łuk; oparcie od północy i wschodu, otwarta na kominek i południowe okno",
           "obrys": [
-            2.77,
-            2.72
+            4.78,
+            2.44
           ],
-          "odcinek_od_kominka": 0.85,
-          "promien_luku": 1.75,
-          "odcinek_od_okna": 0.8,
+          "dlugosc_po_oparciu": 5.57,
+          "odcinek_od_kominka": 2.1,
+          "promien_luku": 2.5,
+          "kat_luku_stopnie": 68,
+          "odcinek_od_okna": 0.5,
+          "oparcie_y": 3.85,
           "kolor": "#742a2e"
         },
         "sciana_kominkowa": {
-          "kolor": "#55522f",
-          "opis": "kamienny portal z obrazem, obok szafka RTV i telewizor 65 cali"
+          "kolor": "#f3e8d5",
+          "kolor_kominka": "#7c7748",
+          "opis": "kominek z kamiennym portalem na środku ściany (y 2.25), po bokach orzechowe regały do sufitu: po lewej książki i subwoofer, po prawej zdjęcia, ozdoby i wzmacniacz; kolumny i subwoofer za tkaniną akustyczną",
+          "kolor_regalow": "#754829"
         },
         "kolory_dodatkowe": {
           "sciany": "#f3e8d5",
-          "fotel_przy_oknie": "#c98d3c",
-          "fotel_przy_tarasie": "#55522f",
+          "fotel_przy_oknie": "#a3907c",
+          "fotel_przy_tarasie": "#6a6640",
           "stolik": "#5d2029",
           "dywan": "#e6d3b6",
           "zaslony": "#dccba6"
         },
-        "uwaga": "Położenie mebli jest w aplikacji 3D i trafia do pola „meble” po eksporcie. Wymiary mebli to założenia projektowe."
+        "uwaga": "Położenie mebli jest w aplikacji 3D i trafia do pola „meble” po eksporcie. Wymiary mebli to założenia projektowe.",
+        "telewizor": "65 cali na stelażu z kółkami, miejsce postoju przy ścianie wschodniej"
       }
     },
     "pietro": {
@@ -2459,25 +2465,23 @@ const MEBLE_PARTERU = [
   ['M-krzeslo-4', 'krzeslo', 'Krzesło 4', 'salon z jadalnią', 10.125, 5.05, 0.5, 0.37, 0.85, 0, 270, '#6d7a70'],
   ['M-krzeslo-5', 'krzeslo', 'Krzesło 5', 'salon z jadalnią', 9.46, 4.45, 0.47, 0.4, 0.85, 0, 180, '#6d7a70'],
   // Salon: układ „Jeden ruch” w kolorach Fali, wybrany przez inwestora 2027-01-02
-  ['M-dywan', 'dywan', 'Dywan', 'salon z jadalnią', 6.2, 2.0, 3.44, 3.44, 0.018, 0, 0, '#e6d3b6'],
-  ['M-sofa', 'sofa_luk', 'Sofa „Jeden ruch”', 'salon z jadalnią', 6.566, 2.541, 2.768, 2.718, 0.78, 0, 0, '#742a2e'],
-  ['M-stolik', 'stolik_kamien', 'Stolik kawowy', 'salon z jadalnią', 5.95, 1.85, 1.02, 0.92, 0.33, 0, 0, '#5d2029'],
-  ['M-stolik-boczny', 'stolik_noga', 'Stolik przy sofie', 'salon z jadalnią', 5.3, 2.58, 0.38, 0.38, 0.5, 0, 0, '#e2d4bb'],
-  ['M-fotel', 'fotel_obrotowy', 'Fotel obrotowy przy oknie', 'salon z jadalnią', 5.0, 1.02, 0.82, 0.82, 0.7, 0, 138, '#c98d3c'],
-  ['M-fotel-2', 'fotel_obrotowy', 'Fotel obrotowy przy tarasie', 'salon z jadalnią', 10.45, 2.2, 0.82, 0.82, 0.7, 0, 300, '#55522f'],
-  ['M-stolik-2', 'stolik_noga', 'Stolik przy fotelu', 'salon z jadalnią', 11.0, 3.1, 0.44, 0.44, 0.48, 0, 0, '#e2d4bb'],
-  ['M-lampa-2', 'lampa_stolowa', 'Lampa przy fotelu', 'salon z jadalnią', 11.0, 3.1, 0.3, 0.3, 0.37, 0.48, 0, '#b08d57'],
-  ['M-szafka-tv', 'komoda', 'Szafka RTV', 'salon z jadalnią', 3.98, 1.58, 1.84, 0.4, 0.56, 0, 90, '#6b4226'],
-  ['M-tv', 'tv_rama', 'Telewizor 65 cali w ramie', 'salon z jadalnią', 3.79, 1.58, 1.48, 0.06, 0.84, 0.86, 90, '#b08d57'],
-  ['M-wazon', 'wazon', 'Wazon na szafce', 'salon z jadalnią', 3.98, 0.82, 0.18, 0.18, 0.62, 0.56, 0, '#8c2a33'],
-  ['M-lampa', 'lampa_stolowa', 'Lampa na szafce', 'salon z jadalnią', 3.98, 2.36, 0.3, 0.3, 0.37, 0.56, 0, '#b08d57'],
-  ['M-sztukateria', 'sztukateria', 'Listwy na ścianie z telewizorem', 'salon z jadalnią', 3.76, 1.58, 2.04, 0.02, 2.3, 0.2, 90, '#55522f'],
-  ['M-kominek', 'kominek_portal', 'Kominek z kamiennym portalem', 'salon z jadalnią', 4.185, 3.36, 1.28, 0.87, 2.7, 0, 90, '#55522f'],
-  ['M-obraz', 'obraz', 'Obraz nad kominkiem', 'salon z jadalnią', 4.187, 3.36, 0.84, 0.035, 1.02, 1.21, 90, '#b08d57'],
-  ['M-oliwka', 'drzewko', 'Oliwka w donicy', 'salon z jadalnią', 8.4, 0.76, 0.8, 0.8, 2.1, 0, 0, '#dccbb0'],
+  ['M-dywan', 'dywan', 'Dywan', 'salon z jadalnią', 7.0, 2.25, 4.7, 2.7, 0.018, 0, 0, '#e6d3b6'],
+  ['M-sofa', 'sofa_dluga', 'Sofa „Jeden ruch”, wydłużona', 'salon z jadalnią', 7.424, 2.630, 4.784, 2.439, 0.78, 0, 0, '#742a2e'],
+  ['M-stolik', 'stolik_kamien', 'Stolik kawowy', 'salon z jadalnią', 6.35, 1.92, 1.02, 0.92, 0.33, 0, 0, '#5d2029'],
+  ['M-stolik-boczny', 'stolik_noga', 'Stolik przy sofie', 'salon z jadalnią', 7.75, 2.1, 0.38, 0.38, 0.5, 0, 0, '#e2d4bb'],
+  ['M-fotel', 'fotel_obrotowy', 'Fotel obrotowy przy oknie', 'salon z jadalnią', 7.2, 0.95, 0.82, 0.82, 0.7, 0, 200, '#a3907c'],
+  ['M-fotel-2', 'fotel_obrotowy', 'Fotel obrotowy przy tarasie', 'salon z jadalnią', 11.0, 2.3, 0.82, 0.82, 0.7, 0, 300, '#6a6640'],
+  ['M-stolik-2', 'stolik_noga', 'Stolik przy fotelu', 'salon z jadalnią', 11.2, 3.1, 0.44, 0.44, 0.48, 0, 0, '#e2d4bb'],
+  ['M-lampa-2', 'lampa_stolowa', 'Lampa przy fotelu', 'salon z jadalnią', 11.2, 3.1, 0.3, 0.3, 0.37, 0.48, 0, '#8a7458'],
+  ['M-polki-ksiazki', 'biblioteka_ksiazki', 'Regał na książki, w środku kolumna i subwoofer', 'salon z jadalnią', 3.93, 1.04, 1.14, 0.36, 2.7, 0, 90, '#754829'],
+  ['M-polki-zdjecia', 'biblioteka_ozdoby', 'Regał na zdjęcia i ozdoby, w środku wzmacniacz i kolumna', 'salon z jadalnią', 3.93, 3.46, 1.14, 0.36, 2.7, 0, 90, '#754829'],
+  ['M-tv', 'tv_stelaz', 'Telewizor na stelażu z kółkami', 'salon z jadalnią', 11.2, 4.0, 1.45, 0.5, 1.5, 0, 270, '#3a332d'],
+  ['M-kominek', 'kominek_portal', 'Kominek z kamiennym portalem', 'salon z jadalnią', 4.185, 2.25, 1.28, 0.87, 2.7, 0, 90, '#7c7748'],
+  ['M-obraz', 'obraz', 'Obraz nad kominkiem', 'salon z jadalnią', 4.187, 2.25, 0.84, 0.035, 1.02, 1.21, 90, '#8a7458'],
+  ['M-oliwka', 'drzewko', 'Oliwka w donicy', 'salon z jadalnią', 8.15, 0.74, 0.8, 0.8, 2.1, 0, 0, '#dccbb0'],
   ['M-roslina', 'roslina', 'Roślina o dużych liściach', 'salon z jadalnią', 11.05, 1.0, 0.9, 0.9, 1.9, 0, 0, '#8c2a33'],
-  ['M-lampy', 'lampy_kule', 'Cztery szklane kule', 'salon z jadalnią', 6.38, 1.95, 0.81, 0.85, 0.84, 1.86, 0, '#b08d57'],
-  ['M-zaslona-1', 'zaslona', 'Zasłona 1', 'salon z jadalnią', 4.35, 0.56, 0.7, 0.08, 2.68, 0.01, 0, '#dccba6'],
+  ['M-lampy', 'lampy_kule', 'Cztery szklane kule', 'salon z jadalnią', 6.35, 1.92, 0.81, 0.85, 0.84, 1.86, 0, '#8a7458'],
+  ['M-zaslona-1', 'zaslona', 'Zasłona 1', 'salon z jadalnią', 4.5, 0.56, 0.5, 0.08, 2.68, 0.01, 0, '#dccba6'],
   ['M-zaslona-2', 'zaslona', 'Zasłona 2', 'salon z jadalnią', 7.475, 0.56, 0.55, 0.08, 2.68, 0.01, 0, '#dccba6'],
   ['M-zaslona-3', 'zaslona', 'Zasłona 3', 'salon z jadalnią', 8.525, 0.56, 0.55, 0.08, 2.68, 0.01, 0, '#dccba6'],
   ['M-zaslona-4', 'zaslona', 'Zasłona 4', 'salon z jadalnią', 11.315, 0.56, 0.33, 0.08, 2.68, 0.01, 0, '#dccba6'],
@@ -2487,7 +2491,7 @@ const MEBLE_PARTERU = [
   ['M-suszarka', 'pralka', 'Suszarka', 'kotłownia + pralnia', 0.75, 2.4, 0.6, 0.6, 0.85, 0, 90, '#eceeed'],
   ['M-umywalka-gosp', 'umywalka', 'Umywalka gospodarcza', 'kotłownia + pralnia', 0.7, 1.8, 0.6, 0.5, 0.85, 0, 90, '#dcd6c6'],
   ['M-zasobnik', 'zasobnik', 'Zasobnik CWU', 'kotłownia + pralnia', 0.75, 0.9, 0.7, 0.6, 1.6, 0, 90, '#d5d9da'],
-  ['M-piec', 'urzadzenie', 'Piec gazowy', 'kotłownia + pralnia', 3.2, 1.875, 0.65, 0.5, 0.8, 1.2, 270, '#e3e6e6']
+  ['M-piec', 'urzadzenie', 'Piec gazowy', 'kotłownia + pralnia', 3.2, 1.72, 0.65, 0.5, 0.8, 1.2, 270, '#e3e6e6']
 ];
 
 // Piętro: rzut piętra v12
@@ -2499,7 +2503,8 @@ const MEBLE_PIETRA = [
   ['MI-sofa', 'kanapa', 'Sofa', 'gabinet', 0.875, 1.98, 1.75, 0.85, 0.82, 0, 90, '#b9ab95'],
   ['MI-biurko-gab', 'biurko', 'Biurko w gabinecie', 'gabinet', 2.0, 0.755, 1.6, 0.6, 0.75, 0, 180, '#c1935f'],
   ['MI-fotel', 'fotel', 'Fotel', 'gabinet', 2.0, 1.4, 0.6, 0.6, 0.95, 0, 0, '#6d7a70'],
-  ['MI-regal', 'regal', 'Regał', 'gabinet', 3.25, 1.755, 2.1, 0.4, 2.1, 0, 270, '#c2a079'],
+  ['MI-regal', 'regal', 'Regał przy kominie, większy', 'gabinet', 3.25, 1.38, 1.34, 0.4, 2.1, 0, 270, '#c2a079'],
+  ['MI-regal-2', 'regal', 'Regał przy kominie, mniejszy', 'gabinet', 3.25, 2.74, 0.58, 0.4, 2.1, 0, 270, '#c2a079'],
   ['MI-lozko-2', 'lozko', 'Łóżko w pokoju 2', 'pokój 2', 4.2, 1.54, 0.9, 2.02, 0.95, 0, 180, '#8b9a8c'],
   ['MI-biurko-2', 'biurko', 'Biurko w pokoju 2', 'pokój 2', 5.455, 0.755, 1.2, 0.6, 0.75, 0, 180, '#c1935f'],
   ['MI-szafa-2', 'szafa', 'Szafa w pokoju 2', 'pokój 2', 6.42, 2.605, 2.0, 0.6, 2.3, 0, 270, '#c2a079'],
@@ -3246,7 +3251,7 @@ function walecWycinek(r, h, od, kat, material) {
   return m;
 }
 /* ---------- Miękkie i zaokrąglone kształty ---------- */
-const MOSIADZ = '#b08d57';
+const MOSIADZ = '#8a7458';
 const LISCIE = kolor => mat(kolor, { side: THREE.DoubleSide });
 // Grupa o wymiarach projektowych (w, h, d), rozciągnięta do wymiarów mebla
 function grupaSkali(g, m, w, h, d) { const s = new THREE.Group(); s.scale.set(m.w / w, m.h / h, m.d / d); g.add(s); return s; }
@@ -3279,7 +3284,7 @@ function galaz(rodzic, a, b, r, material) {
 function wazon(rodzic, x, y, z, r, h, kolor, trawa) {
   const w = toczony(rodzic, [[0.001, 0], [r * 0.6, 0], [r, h * 0.35], [r * 0.8, h * 0.7], [r * 0.35, h * 0.9], [r * 0.42, h]], mat(kolor, { roughness: 0.4, side: THREE.DoubleSide }));
   w.position.set(x, y, z);
-  if (trawa) { const t = new THREE.Mesh(geoTrawy(), mat('#cdb27c', { side: THREE.DoubleSide })); t.scale.setScalar(trawa); t.position.set(x, y + h * 0.6, z); t.castShadow = true; rodzic.add(t); }
+  if (trawa) { const t = new THREE.Mesh(geoTrawy(), mat('#c4b394', { side: THREE.DoubleSide })); t.scale.setScalar(trawa); t.position.set(x, y + h * 0.6, z); t.castShadow = true; rodzic.add(t); }
 }
 function donica(rodzic, r, h, kolor) {
   toczony(rodzic, [[0.001, 0], [r * 0.78, 0], [r, h], [r * 0.92, h], [r * 0.9, h * 0.9], [0.001, h * 0.9]], mat(kolor, { roughness: 0.6, side: THREE.DoubleSide }));
@@ -3303,15 +3308,114 @@ function marmur(kolor, zyla) {
   m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping; m.roughness = 0.42;
   return m;
 }
-// Zewnętrzna linia oparcia sofy: odcinek prosty 0,85 m na wschód, ćwierć koła R = 1,75 m, odcinek prosty 0,8 m na południe.
+function donicaW(rodzic, x, y, r, h, kolor) { const a = new THREE.Group(); a.position.set(x, y, -0.02); rodzic.add(a); donica(a, r, h, kolor); }
+// Płyta marmuru z mocnym użyleniem; druga płyta jest jej lustrzanym odbiciem, więc żyły spotykają się na styku
+function marmurMotyl(kolor) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), r = losowe(53), W = 512, H = 1256; c.width = W; c.height = H;
+  x.fillStyle = kolor; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) { const a = r() * W, b = r() * H, q = 60 + 170 * r(), g = x.createRadialGradient(a, b, 0, a, b, q), j = r() < 0.55; g.addColorStop(0, j ? 'rgba(40,8,14,.34)' : 'rgba(168,74,70,.22)'); g.addColorStop(1, 'rgba(90,30,36,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  x.lineCap = 'round';
+  const zyla = (a, b, k, n, gr, al) => {
+    for (let j = 0; j < n; j++) {
+      k += (r() - 0.5) * 0.3; const a2 = a + Math.cos(k) * 15, b2 = b + Math.sin(k) * 15;
+      const w = gr * (0.5 + r()) * (1 - 0.6 * j / n);
+      x.globalAlpha = al * 0.3; x.strokeStyle = '#e0a596'; x.lineWidth = w * 4; x.beginPath(); x.moveTo(a, b); x.lineTo(a2, b2); x.stroke();
+      x.globalAlpha = al; x.strokeStyle = r() < 0.8 ? '#efcdbb' : '#a3907c'; x.lineWidth = w; x.beginPath(); x.moveTo(a, b); x.lineTo(a2, b2); x.stroke();
+      if (gr > 1.4 && r() < 0.05) zyla(a2, b2, k + (r() < 0.5 ? 0.8 : -0.8), 10 + Math.floor(14 * r()), gr * 0.45, al * 0.8);
+      a = a2; b = b2;
+    }
+  };
+  [[40, 7], [330, 3], [470, 8], [800, 3.5], [930, 7], [1210, 4]].forEach(([b, gr]) => zyla(W + 10, b, Math.PI - 0.75 - 0.15 * r(), 60, gr, 0.8));   // żyły rozchodzą się od styku płyt jak skrzydła
+  for (let i = 0; i < 5; i++) zyla(r() * W, r() * H, 2.3 + 0.4 * r(), 30, 1, 0.35);
+  const m = materialZPlotna(c, '#ffffff'); m.roughness = 0.28;
+  return m;
+}
+// Ramka ze zdjęciem; wzór: 0 góry, 1 plama barwna, 2 portret, 3 dom
+function ramkaFoto(rodzic, x, y, z, w, h, wzor) {
+  const c = document.createElement('canvas'), q = c.getContext('2d'), W = c.width = 120, H = c.height = Math.round(120 * h / w), f = (kol, fn) => { q.fillStyle = kol; q.beginPath(); fn(); q.fill(); };
+  f('#f3eadb', () => q.rect(0, 0, W, H)); f(['#c9d2cf', '#e8d5c2', '#b9a791', '#d5dcd6'][wzor], () => q.rect(14, 14, W - 28, H - 28));
+  q.save(); q.beginPath(); q.rect(14, 14, W - 28, H - 28); q.clip();
+  if (wzor === 0) { f('#8f9a86', () => { q.moveTo(0, H * 0.65); q.lineTo(45, H * 0.38); q.lineTo(75, H * 0.58); q.lineTo(95, H * 0.45); q.lineTo(W, H * 0.62); q.lineTo(W, H); q.lineTo(0, H); }); f('#55522f', () => q.ellipse(50, H, 90, H * 0.25, 0, 0, 7)); }
+  if (wzor === 1) { f('#742a2e', () => q.ellipse(52, H * 0.42, 28, H * 0.2, 0.4, 0, 7)); f('#dba292', () => q.ellipse(70, H * 0.62, 26, H * 0.16, -0.3, 0, 7)); f('#55522f', () => q.ellipse(44, H * 0.72, 12, 12, 0, 0, 7)); }
+  if (wzor === 2) { f('#6b4a3a', () => q.ellipse(60, H * 0.4, 21, 25, 0, 0, 7)); f('#e2bfa5', () => q.ellipse(60, H * 0.44, 15, 19, 0, 0, 7)); f('#742a2e', () => q.ellipse(60, H * 0.95, 36, H * 0.3, 0, 0, 7)); }
+  if (wzor === 3) { f('#9aa87d', () => q.rect(0, H * 0.7, W, H)); f('#e9d9bd', () => q.rect(36, H * 0.45, 50, H * 0.28)); f('#5d3a2a', () => { q.moveTo(28, H * 0.46); q.lineTo(61, H * 0.28); q.lineTo(94, H * 0.46); }); }
+  q.restore();
+  const a = new THREE.Group(); a.position.set(x, y, z); a.rotation.x = -0.1; rodzic.add(a);
+  pudelko(a, w, h, 0.018, 0, 0, 0, mat(['#4a3020', '#8a7458', '#2b2724', '#6b4226'][wzor])); pudelko(a, w - 0.024, h - 0.024, 0.003, 0, 0.012, 0.0105, materialZPlotna(c, '#ffffff'), false);
+}
+// Regał do sufitu bez pleców: widać przez niego kolor ściany. Na dole zamykane szafki, półki w każdej kolumnie na innych wysokościach.
+function regalPodSufit(g, m, k, rodzaj) {
+  const mosiadz = mat(MOSIADZ, { metalness: 0.5, roughness: 0.4 }), w = m.w, H = m.h, d = m.d, b = 0.028, baza = 0.5, gr = 1.24, ks0 = rodzaj === 'ksiazki', wsp = (w - b) / 1.112;
+  // Kolumny regału od ściany zewnętrznej do kominka: wąskie półki, schowek na głośnik, szerokie półki. Regał z ozdobami jest lustrzany.
+  const szer = (ks0 ? [0.3, 0.31, 0.502] : [0.502, 0.31, 0.3]).map(q => q * wsp), n = 3, X = []; szer.reduce((a, q) => { X.push(a + q / 2); return a + q; }, -w / 2 + b / 2);
+  const ODKRYTE = false, tkanina = mat(new THREE.Color(m.kolor).multiplyScalar(0.86), { roughness: 1 });
+  const KS = ['#eadcc4', '#742a2e', '#5f5a38', '#dba292', '#a3907c', '#4a3a30', '#c9b59a', '#8c5a50', '#f0e6d6'], r = losowe({ mieszany: 71, ksiazki: 73, ozdoby: 79 }[rodzaj]), z = 0.02;
+  pudelko(g, w - 0.06, 0.07, d - 0.06, 0, 0, -0.03, k.ciemny); pudelko(g, w, baza - 0.07, d - 0.02, 0, 0.07, -0.01, k.glowny);
+  X.forEach((x, i) => {
+    const sw = szer[i], glosnik = i === 1, sub = ks0 && i === 2, h = glosnik ? gr - 0.08 : baza - 0.1;
+    if (glosnik || sub) {     // ramka z orzecha i tkanina akustyczna w tym samym odcieniu
+      if (ODKRYTE) {
+        pudelko(g, sw - 0.03, h, 0.01, x, 0.08, d / 2 - 0.012, mat('#2a1d15'));
+        const a = new THREE.Group(); a.position.set(x, 0.08, 0.03); g.add(a);
+        if (glosnik) MEBLE.kolumna(a, { w: 0.22, h: 1.02, d: 0.3 }, k); else { const c = mat('#1f1c1a'); pudelko(a, 0.38, 0.36, 0.3, 0, 0.02, 0.0, c); [[0.16, '#8f8a82', 0.008], [0.145, '#2b2826', 0.014], [0.05, '#8f8a82', 0.02]].forEach(([r0, q, e]) => { const o = walec(a, r0, r0, e, 0, 0, 0, mat(q), 36); o.rotation.x = Math.PI / 2; o.position.set(0, 0.2, 0.15 + e / 2); }); }
+      } else pudelko(g, sw - 0.05, h - 0.04, 0.012, x, 0.1, d / 2 - 0.002, tkanina);
+      [[0, 0.08], [0, 0.08 + h - 0.02]].forEach(([, y]) => pudelko(g, sw - 0.008, 0.02, 0.016, x, y, d / 2 - 0.004, k.glowny)); [-1, 1].forEach(q => pudelko(g, 0.022, h, 0.016, x + q * (sw / 2 - 0.015), 0.08, d / 2 - 0.004, k.glowny));
+    } else { pudelko(g, sw - 0.008, h, 0.016, x, 0.08, d / 2 - 0.006, k.glowny); kula(g, 0.012, x + (ks0 ? 1 : -1) * sw * 0.36, baza * 0.72, d / 2 + 0.012, mosiadz); }
+    if (i) pudelko(g, 0.005, baza - 0.1, 0.003, x - sw / 2, 0.08, d / 2 + 0.001, k.ciemny);
+  });
+  X.forEach((x, i) => i !== 1 && pudelko(g, szer[i], b, d, x, baza, 0, k.glowny)); pudelko(g, w, 0.07, d, 0, H - 0.07, 0, k.glowny);
+  X.concat(w / 2 - b / 2).forEach((x, i) => pudelko(g, b, H - baza - 0.07, d - 0.03, i < 3 ? x - szer[i] / 2 : x, baza, -0.015, k.glowny));
+  const polozenia = [[0.9, 1.3, 1.66, 2.02, 2.34], [0.86, 1.2, 1.56, 1.98, 2.34], [0.94, 1.34, 1.74, 2.06, 2.34]];
+  const ks = (x0, y, ile, hm) => { let a = x0; for (let i = 0; i < ile; i++) { const q = 0.02 + 0.018 * r(), h = hm * (0.76 + 0.22 * r()); pudelko(g, q, h, 0.17, a + q / 2, y, z, mat(KS[Math.floor(r() * 9)])); a += q + 0.002; } const p = pudelko(g, 0.024, hm * 0.8, 0.17, a + 0.036, y, z, mat(KS[ile % 9])); p.rotation.z = 0.22; };
+  const stos = (x, y, q = 3) => { for (let i = 0; i < q; i++) pudelko(g, 0.22 - 0.018 * i, 0.03, 0.16, x, y + 0.031 * i, z, mat(KS[(i * 3 + 1) % 9])).rotation.y = 0.12 * i; };
+  const roslinka = (x, y, zwis) => { const a = new THREE.Group(); a.position.set(x, y, z); g.add(a); donica(a, 0.065, 0.11, '#eadcc4'); for (let i = 0; i <= zwis; i++) { const c = new THREE.Mesh(geoLisci(150, 0.2), LISCIE('#6d8747')); c.position.set(i ? 0.1 + 0.02 * Math.sin(i * 2) : 0, 0.19 - i * 0.08, i ? 0.1 : 0.02); c.scale.setScalar(i ? 0.06 : 0.1); a.add(c); } };
+  const pierscien = (x, y) => { const o = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.027, 14, 36), mat('#eadcc4')); o.position.set(x, y + 0.112, z); o.castShadow = true; g.add(o); };
+  const wzmacniacz = (x, y) => {
+    const a = new THREE.Group(); a.position.set(x, y, 0.02); g.add(a); const fr = 0.15, al = mat('#c9c3b8', { metalness: 0.45, roughness: 0.35 }), cz = mat('#1f1c1a');
+    pudelko(a, 0.43, 0.14, 0.29, 0, 0.012, 0, cz); [-1, 1].forEach(q => { pudelko(a, 0.016, 0.15, 0.3, q * 0.222, 0.008, 0, k.glowny); [-1, 1].forEach(p => walec(a, 0.016, 0.016, 0.012, q * 0.17, 0, p * 0.11, cz, 12)); }); pudelko(a, 0.428, 0.14, 0.008, 0, 0.012, fr - 0.004, al);
+    [-0.055, 0.055].forEach(q => { pudelko(a, 0.095, 0.055, 0.004, q, 0.075, fr + 0.001, mat('#fff0cf', { emissive: '#ffd99a', emissiveIntensity: 0.55 }), false); const i = pudelko(a, 0.002, 0.042, 0.002, q + 0.012, 0.078, fr + 0.004, cz, false); i.rotation.z = -0.5; });
+    [[0.165, 0.085, 0.032], [-0.165, 0.09, 0.02], [-0.165, 0.04, 0.012], [-0.06, 0.04, 0.01], [0, 0.04, 0.01], [0.06, 0.04, 0.01]].forEach(([q, y1, R]) => { const o = walec(a, R, R, 0.02, 0, 0, 0, al, 24); o.rotation.x = Math.PI / 2; o.position.set(q, y1, fr + 0.01); });
+  };
+  const TRESC = ks0 ? [['k6', 'k5', 'k6', 's', 'k6', 'k5'], [], ['k12', 'k9 s', 'k12', 'k8 f0', 'k11', 'k10']]
+    : [['A', 'f2 f0', 'v o', 'F1', 'P', 'f3 f1'], [], ['f1', 'W', 'f2', 'p', 'f0', 'v']];
+  const srodek = ks0 ? ['k6', 'f3', 'k6', 'W'] : ['W', 'F2', 'p', 'f0'];
+  X.forEach((x, i) => {
+    const s = szer[i], P = i === 1 ? [gr, 1.66, 2.0, 2.34] : i ? [0.86, 1.2, 1.56, 1.98, 2.34] : [0.9, 1.3, 1.66, 2.02, 2.34], dol = i === 1 ? P.map(y => y + b) : [baza + b, ...P.map(y => y + b)];
+    P.forEach(y => pudelko(g, s - b, b * 0.85, d - 0.03, x, y, -0.015, k.glowny));
+    dol.forEach((y, j) => {
+      const wolne = ((i === 1 ? P[j + 1] : P[j]) || H - 0.07) - y, t = ((i === 1 ? srodek : TRESC[i])[j] || '').split(' ').filter(Boolean), L = x - s / 2 + b;
+      t.forEach((e, q) => {
+        const c = e[0], v = +e.slice(1) || 0, cx = t.length === 1 ? x : x + (q ? 1 : -1) * s * 0.23, hh = Math.min(0.28, wolne - 0.05);
+        if (c === 'k') ks(L + 0.01, y, v, hh); else if (c === 's') stos(t.length > 1 && t[0][0] === 'k' ? x + s * 0.27 : cx, y, 3);
+        else if (c === 'f') ramkaFoto(g, t[0][0] === 'k' ? x + s * 0.3 : cx, y, z, v === 2 || t.length === 1 ? 0.18 : 0.15, Math.min(0.24, hh), v);
+        else if (c === 'F') ramkaFoto(g, x, y, z, Math.min(0.25, s - 0.09), hh, v); else if (c === 'A') wzmacniacz(x, y);
+        else if (c === 'W') wazon(g, x, y, z, 0.07, Math.min(0.2, hh * 0.6), '#742a2e', 0.18); else if (c === 'v') wazon(g, cx, y, z, 0.06, Math.min(0.2, hh), '#eadcc4', 0);
+        else if (c === 'P') roslinka(x, y, 4); else if (c === 'p') roslinka(x, y, 0); else if (c === 'o') pierscien(cx, y); else if (c === 'b') kula(g, 0.05, x + s * 0.28, y + 0.05, z, mosiadz);
+      });
+    });
+  });
+}
+// Sofy rysowane wzdłuż zewnętrznej linii oparcia. Odcinki: ['l', długość], ['p', promień, kąt] skręt w prawo, ['w', promień, kąt] skręt w lewo.
 // Punkt ścieżki: [x, y, kierunek w stopniach, długość od początku]
-const SCIEZKA_SOFY = (() => {
-  const P = [], R = 1.75, l = R * Math.PI / 2;
-  for (let i = 0; i <= 6; i++) P.push([5.35 + 0.85 * i / 6, 3.9, 0, 0.85 * i / 6]);
-  for (let i = 1; i <= 30; i++) { const a = Math.PI / 2 * i / 30; P.push([6.2 + R * Math.sin(a), 2.15 + R * Math.cos(a), -3 * i, 0.85 + l * i / 30]); }
-  for (let i = 1; i <= 6; i++) P.push([7.95, 2.15 - 0.8 * i / 6, -90, 0.85 + l + 0.8 * i / 6]);
+function sciezkaSofy(x, y, odcinki) {
+  const P = [[x, y, 0, 0]], rad = a => a * Math.PI / 180;
+  odcinki.forEach(([typ, r, kat]) => {
+    const [x0, y0, k, s] = P[P.length - 1], n = typ === 'l' ? 6 : Math.ceil(kat / 3), z = typ === 'p' ? 1 : -1;
+    for (let i = 1; i <= n; i++) {
+      if (typ === 'l') { P.push([x0 + Math.cos(rad(k)) * r * i / n, y0 + Math.sin(rad(k)) * r * i / n, k, s + r * i / n]); continue; }
+      const q = k - z * kat * i / n, cx = x0 + z * Math.sin(rad(k)) * r, cy = y0 - z * Math.cos(rad(k)) * r;
+      P.push([cx - z * Math.sin(rad(q)) * r, cy + z * Math.cos(rad(q)) * r, q, s + r * rad(kat) * i / n]);
+    }
+  });
   return P;
-})();
+}
+function opisSofy(P, siedziska, poduszki) {
+  const X = [], Y = [], dodaj = (x, y, r = 0) => { X.push(x - r, x + r); Y.push(y - r, y + r); };
+  P.forEach(p => [0, 1.1].forEach(o => { const q = naSciezce(P, p[3]); dodaj(q[0] + q[2] * o, q[1] + q[3] * o); }));
+  [0, P[P.length - 1][3]].forEach(s => { const q = naSciezce(P, s); dodaj(q[0] + q[2] * 0.17, q[1] + q[3] * 0.17, 0.168); });
+  const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
+  return { P, siedziska, poduszki, w: x1 - x0, d: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+}
 // Punkt ścieżki i kierunek do jej środka (na prawo od kierunku biegu)
 function naSciezce(P, s) {
   let i = 1;
@@ -3319,6 +3423,10 @@ function naSciezce(P, s) {
   const a = P[i - 1], b = P[i], t = ogr((s - a[3]) / (b[3] - a[3]), 0, 1), [x, y, k] = [0, 1, 2].map(j => a[j] + (b[j] - a[j]) * t), q = k * Math.PI / 180;
   return [x, y, Math.sin(q), -Math.cos(q)];
 }
+const SOFY = {
+  sofa_luk: opisSofy(sciezkaSofy(5.35, 3.9, [['l', 0.85], ['p', 1.75, 90], ['l', 0.8]]), 4, [[0.5, '#dba292'], [0.95, '#eadcc4'], [3.5, '#a3907c'], [3.95, '#dba292']]),
+  sofa_dluga: opisSofy(sciezkaSofy(5.2, 3.85, [['l', 2.1], ['p', 2.5, 68], ['l', 0.5]]), 5, [[0.45, '#dba292'], [0.9, '#eadcc4'], [3.05, '#7c7748'], [-1.0, '#a3907c'], [-0.5, '#dba292']])
+};
 // Zaokrąglony przekrój [od, do, dół, góra, promień] przeciągnięty wzdłuż ścieżki; konce = długość zaokrąglenia końców
 function wzdluzSciezki(rodzic, P, s0, s1, [o0, o1, z0, z1, r], material, konce, dx, dy) {
   const L = s1 - s0, n = Math.max(6, Math.ceil(L / 0.08)), S = Array.from({ length: n + 1 }, (_, i) => L * i / n), p = [], ix = [], K = 20;
@@ -3341,6 +3449,23 @@ function wzdluzSciezki(rodzic, P, s0, s1, [o0, o1, z0, z1, r], material, konce, 
   const m = new THREE.Mesh(g, material);
   m.castShadow = m.receiveShadow = true; rodzic.add(m);
   return m;
+}
+function sofaWzdluz(g, m, k, S) {
+    const s = grupaSkali(g, m, S.w, 0.78, S.d), P = S.P, L = P[P.length - 1][3], dx = -S.cx, dy = -S.cy;
+    const ciag = (a, b, pr, mt, konce = 0) => wzdluzSciezki(s, P, a, b, pr, mt, konce, dx, dy);
+    ciag(0.01, L - 0.01, [0.04, 1.07, 0.05, 0.32, 0.05], k.ciemny);
+    for (let i = 0, n = S.siedziska; i < n; i++) ciag(L * i / n + 0.008, L * (i + 1) / n - 0.008, [0.3, 1.1, 0.29, 0.46, 0.075], k.glowny, 0.05);
+    ciag(0, L, [0, 0.34, 0.1, 0.76, 0.15], k.glowny);
+    [0, L].forEach(q => {       // zaokrąglone końce oparcia
+      const [x, y, nx, ny] = naSciezce(P, q), a = x + nx * 0.17 + dx, b = -(y + ny * 0.17 + dy);
+      walec(s, 0.168, 0.168, 0.5, a, 0.1, b, k.glowny);
+      kula(s, 0.168, a, 0.592, b, k.glowny);
+    });
+    S.poduszki.forEach(([q, c]) => {
+      const [x, y, nx, ny] = naSciezce(P, q < 0 ? L + q : q), p = miekka(s, 0.46, 0.42, 0.15, mat(c, { roughness: 0.9 }), 0.45, 0.75);
+      p.position.set(x + nx * 0.46 + dx, 0.655, -(y + ny * 0.46 + dy));
+      p.rotation.order = 'YXZ'; p.rotation.y = Math.atan2(nx, -ny); p.rotation.x = -0.31;
+    });
 }
 const MEBLE = {
   szafa(g, m, k) {
@@ -3435,23 +3560,8 @@ const MEBLE = {
     pudelko(g, sz - 0.012, hp, m.d - op - 0.01, m.w / 2 - sz / 2, y, z0 + op + (m.d - op) / 2, k.glowny);
   },
   /* Salon „Jeden ruch”. Kształty liczone w wymiarach z projektu, potem skalowane do wymiarów mebla. */
-  sofa_luk(g, m, k) {
-    const s = grupaSkali(g, m, 2.768, 0.78, 2.718), P = SCIEZKA_SOFY, L = P[P.length - 1][3], dx = -6.566, dy = -2.541;
-    const ciag = (a, b, pr, mt, konce = 0) => wzdluzSciezki(s, P, a, b, pr, mt, konce, dx, dy);
-    ciag(0.01, L - 0.01, [0.04, 1.07, 0.05, 0.32, 0.05], k.ciemny);
-    [0, 1.1, 2.2, 3.3].forEach((a, i) => ciag(a + 0.008, (i < 3 ? a + 1.1 : L) - 0.008, [0.3, 1.1, 0.29, 0.46, 0.075], k.glowny, 0.05));
-    ciag(0, L, [0, 0.34, 0.1, 0.76, 0.15], k.glowny);
-    [0, L].forEach(q => {       // zaokrąglone końce oparcia
-      const [x, y, nx, ny] = naSciezce(P, q), a = x + nx * 0.17 + dx, b = -(y + ny * 0.17 + dy);
-      walec(s, 0.168, 0.168, 0.5, a, 0.1, b, k.glowny);
-      kula(s, 0.168, a, 0.592, b, k.glowny);
-    });
-    [[0.5, '#dba292'], [0.95, '#eadcc4'], [3.5, '#dca94e'], [3.95, '#dba292']].forEach(([q, c]) => {
-      const [x, y, nx, ny] = naSciezce(P, q), p = miekka(s, 0.46, 0.42, 0.15, mat(c, { roughness: 0.9 }), 0.45, 0.75);
-      p.position.set(x + nx * 0.46 + dx, 0.655, -(y + ny * 0.46 + dy));
-      p.rotation.order = 'YXZ'; p.rotation.y = Math.atan2(nx, -ny); p.rotation.x = -0.31;
-    });
-  },
+  sofa_luk(g, m, k) { sofaWzdluz(g, m, k, SOFY.sofa_luk); },
+  sofa_dluga(g, m, k) { sofaWzdluz(g, m, k, SOFY.sofa_dluga); },
   fotel_obrotowy(g, m, k) {
     const s = grupaSkali(g, m, 0.82, 0.7, 0.82), r = 0.39, mos = mat(MOSIADZ, { metalness: 0.5, roughness: 0.4 });
     walec(s, 0.24, 0.24, 0.03, 0, 0, 0, mos); walec(s, 0.03, 0.03, 0.17, 0, 0.03, 0, mos);
@@ -3481,7 +3591,7 @@ const MEBLE = {
     [[-0.22, 0.08], [0.2, -0.1], [0.04, 0.16]].forEach(([x, z]) => walec(s, 0.08, 0.08, 0.27, x, 0, z, kam));
     const deco = new THREE.Group(); deco.position.y = m.h; g.add(deco);
     wazon(deco, 0.13, 0, -0.1, 0.07, 0.17, '#8c2a33', 0.3);
-    pudelko(deco, 0.3, 0.035, 0.22, -0.18, 0, 0.07, mat('#eadcc4')).rotation.y = 0.5; pudelko(deco, 0.27, 0.03, 0.2, -0.18, 0.035, 0.07, mat('#dca94e')).rotation.y = 0.35;
+    pudelko(deco, 0.3, 0.035, 0.22, -0.18, 0, 0.07, mat('#eadcc4')).rotation.y = 0.5; pudelko(deco, 0.27, 0.03, 0.2, -0.18, 0.035, 0.07, mat('#a3907c')).rotation.y = 0.35;
   },
   stolik_noga(g, m, k) {
     const h = m.h, s = grupaSkali(g, m, 2, h, 2);
@@ -3510,9 +3620,26 @@ const MEBLE = {
     pudelko(g, m.w, m.h, m.d * 0.8, 0, 0, -m.d * 0.1, k.glowny);
     const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 210; c.height = 256;
     x.fillStyle = '#efdfc8'; x.fillRect(0, 0, 210, 256);
-    [['#575632', 92, 150, 42, 62, 0.5], ['#dba292', 84, 156, 46, 44, -0.4], ['#dca94e', 72, 118, 54, 34, -0.2], ['#8c2a33', 146, 62, 17, 17, 0]].forEach(([kol, a, b, r1, r2, o]) => { x.fillStyle = kol; x.beginPath(); x.ellipse(a, b, r1, r2, o, 0, 7); x.fill(); });
+    [['#575632', 92, 150, 42, 62, 0.5], ['#dba292', 84, 156, 46, 44, -0.4], ['#a3907c', 72, 118, 54, 34, -0.2], ['#8c2a33', 146, 62, 17, 17, 0]].forEach(([kol, a, b, r1, r2, o]) => { x.fillStyle = kol; x.beginPath(); x.ellipse(a, b, r1, r2, o, 0, 7); x.fill(); });
     const p = pudelko(g, m.w - 0.04, m.h - 0.04, 0.004, 0, 0.02, m.d * 0.35, materialZPlotna(c, '#ffffff'));
     p.castShadow = false;
+  },
+  biblioteka(g, m, k) { regalPodSufit(g, m, k, 'mieszany'); },
+  biblioteka_ksiazki(g, m, k) { regalPodSufit(g, m, k, 'ksiazki'); },
+  biblioteka_ozdoby(g, m, k) { regalPodSufit(g, m, k, 'ozdoby'); },
+  kolumna(g, m, k) {
+    // Podłogowa kolumna głośnikowa w fornirze
+    const cz = mat('#1f1c1a', { roughness: 0.6 }), me = mat('#8f8a82', { metalness: 0.5, roughness: 0.4 }), h = m.h - 0.05, f = m.d / 2;
+    pudelko(g, m.w + 0.04, 0.02, m.d + 0.02, 0, 0.012, 0, cz); pudelko(g, m.w, h, m.d, 0, 0.05, 0, k.glowny); pudelko(g, m.w * 0.9, h - 0.03, 0.006, 0, 0.065, f + 0.002, k.ciemny);
+    const gl = (y, r, mt) => [[r * 1.14, me, 0.008], [r, mt, 0.012], [r * 0.36, me, 0.017]].forEach(([q, t, d]) => { const w = walec(g, q, q, d, 0, 0, 0, t, 32); w.rotation.x = Math.PI / 2; w.position.set(0, y, f + 0.004 + d / 2); });
+    const R = m.w * 0.36; gl(m.h - 0.1, m.w * 0.14, cz); gl(m.h - 0.1 - R * 1.6, R, cz); gl(m.h - 0.1 - R * 4, R, cz); gl(m.h - 0.1 - R * 6.4, R, cz);
+  },
+  tv_stelaz(g, m, k) {
+    // Telewizor 65 cali na stelażu z kółkami
+    const cz = mat('#2b2724', { roughness: 0.5 }), w = m.w, e = m.h - 0.84, dr = mat('#6b4226');
+    pudelko(g, w, 0.84, 0.045, 0, e, 0.03, cz); pudelko(g, w - 0.02, 0.82, 0.004, 0, e + 0.01, 0.054, k.ekran);
+    [-1, 1].forEach(q => { pudelko(g, 0.04, m.h - 0.35, 0.04, q * 0.2, 0.08, -0.02, k.glowny); pudelko(g, 0.05, 0.04, m.d, q * 0.34, 0.07, 0, k.glowny); [-1, 1].forEach(p => { const o = walec(g, 0.035, 0.035, 0.03, 0, 0, 0, cz, 16); o.rotation.z = Math.PI / 2; o.position.set(q * 0.34, 0.035, p * (m.d / 2 - 0.04)); }); });
+    pudelko(g, 0.72, 0.04, 0.05, 0, 0.07, -0.02, k.glowny); pudelko(g, 0.6, 0.025, 0.3, 0, 0.42, 0.06, dr);
   },
   tv_rama(g, m, k) {
     pudelko(g, m.w, m.h, m.d - 0.006, 0, 0, -0.003, k.glowny);
@@ -5073,8 +5200,9 @@ function wolne(x, y, sciany = przeszkody()) {
     const a = THREE.MathUtils.degToRad(m.obrot), dx = x - m.x, dy = y - m.y;
     const u = dx * Math.cos(a) + dy * Math.sin(a), v = -dx * Math.sin(a) + dy * Math.cos(a);
     // Sofa w łuku blokuje tylko tam, gdzie naprawdę stoi; przed siedziskiem można chodzić.
-    if (m.typ === 'sofa_luk') return SCIEZKA_SOFY.some((p, i) => { const q = naSciezce(SCIEZKA_SOFY, p[3]), fx = m.w / 2.768, fy = m.d / 2.718;
-      return [0.12, 0.35, 0.6, 0.85, 1].some(o => blisko(u - (q[0] + q[2] * o - 6.566) * fx, v - (q[1] + q[3] * o - 2.541) * fy, 0.24)); });
+    const S = Object.hasOwn(SOFY, m.typ) && SOFY[m.typ];
+    if (S) return S.P.some(p => { const q = naSciezce(S.P, p[3]), fx = m.w / S.w, fy = m.d / S.d;
+      return [0.12, 0.35, 0.6, 0.85, 1].some(o => blisko(u - (q[0] + q[2] * o - S.cx) * fx, v - (q[1] + q[3] * o - S.cy) * fy, 0.24)); });
     if (OKRAGLE.includes(m.typ)) { const f = m.typ === 'drzewko' || m.typ === 'roslina' ? 0.58 : 1; return Math.hypot(u / (m.w * f / 2 + 0.14), v / (m.d * f / 2 + 0.14)) < 1; }   // z rośliny przeszkadza donica, nie liście
     if (m.typ === 'kominek_portal') return blisko(u - ogr(u, -m.w / 2, m.w / 2), v - ogr(v, -m.d / 2, m.d * 0.18), 0.14);   // po płycie przed paleniskiem można przejść
     return blisko(u - ogr(u, -m.w / 2, m.w / 2), v - ogr(v, -m.d / 2, m.d / 2), 0.14);
@@ -5347,9 +5475,10 @@ function rysujMapke() {
   if (widok.meble) stan.meble.forEach(m => {
     g.save(); g.translate(m.x, m.y); g.rotate(m.obrot * Math.PI / 180);
     g.fillStyle = '#dbe7e1'; g.beginPath();
-    if (m.typ === 'sofa_luk') {
-      g.scale(m.w / 2.768, m.d / 2.718);
-      const brzeg = o => SCIEZKA_SOFY.map(p => { const q = naSciezce(SCIEZKA_SOFY, p[3]); return [q[0] + q[2] * o - 6.566, q[1] + q[3] * o - 2.541]; });
+    const S = Object.hasOwn(SOFY, m.typ) && SOFY[m.typ];
+    if (S) {
+      g.scale(m.w / S.w, m.d / S.d);
+      const brzeg = o => S.P.map(p => { const q = naSciezce(S.P, p[3]); return [q[0] + q[2] * o - S.cx, q[1] + q[3] * o - S.cy]; });
       [...brzeg(0), ...brzeg(1.1).reverse()].forEach(q => g.lineTo(...q));
     } else if (OKRAGLE.includes(m.typ)) g.ellipse(0, 0, m.w / 2, m.d / 2, 0, 0, Math.PI * 2);
     else if (m.typ !== 'dywan' && m.typ !== 'lampy_kule') g.rect(-m.w / 2, -m.d / 2, m.w, m.d);
