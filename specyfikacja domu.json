@@ -2,7 +2,7 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.6",
+    "wersja": "2.7",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -1235,6 +1235,14 @@
       ],
       "zabudowa_kuchni": {
         "kolor_wysokiej_zabudowy": "#754829",
+        "wysoka_zabudowa": "do sufitu (2,70 m), od 2,20 m pawlacze",
+        "kolor_wyspy": "#754829",
+        "kolor_dolnych_szafek": "#e4d8bf",
+        "blaty": {
+          "opis": "kwarcyt w kolorze grzybowego beżu z jasnymi żyłami",
+          "kolor": "#a8977f",
+          "status": "propozycja"
+        },
         "witryna": {
           "opis": "podświetlana, przeszklona z przodu i od strony salonu, czarna rama, przy boku słupka z piekarnikiem",
           "wymiar": [

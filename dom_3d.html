@@ -231,13 +231,13 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
 
 <div id="blad" hidden><div><h2>Nie udało się uruchomić widoku 3D</h2><p id="blad-tekst"></p></div></div>
 
-<!-- Model zapasowy (specyfikacja 2.6). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
+<!-- Model zapasowy (specyfikacja 2.7). Używany tylko wtedy, gdy obok strony nie ma pliku „specyfikacja domu.json”. -->
 <script type="application/json" id="dane-domu">
 {
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.6",
+    "wersja": "2.7",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -1470,6 +1470,14 @@ footer{padding:12px 18px 14px;border-top:1px solid var(--linia);background:var(-
       ],
       "zabudowa_kuchni": {
         "kolor_wysokiej_zabudowy": "#754829",
+        "wysoka_zabudowa": "do sufitu (2,70 m), od 2,20 m pawlacze",
+        "kolor_wyspy": "#754829",
+        "kolor_dolnych_szafek": "#e4d8bf",
+        "blaty": {
+          "opis": "kwarcyt w kolorze grzybowego beżu z jasnymi żyłami",
+          "kolor": "#a8977f",
+          "status": "propozycja"
+        },
         "witryna": {
           "opis": "podświetlana, przeszklona z przodu i od strony salonu, czarna rama, przy boku słupka z piekarnikiem",
           "wymiar": [
@@ -2586,16 +2594,20 @@ const MEBLE_PARTERU = [
   ['M-umywalka-laz', 'umywalka', 'Umywalka w łazience', 'łazienka', 2.595, 6.2, 0.6, 0.45, 0.85, 0, 90, '#b98f62'],
   ['M-regal', 'regal', 'Regał w spiżarni', 'spiżarnia', 6.495, 8.275, 1.14, 0.55, 2.2, 0, 0, '#c2a079'],
   ['M-polki', 'regal', 'Półki w spiżarni', 'spiżarnia', 6.945, 7.5, 0.9, 0.25, 2.0, 0, 270, '#c2a079'],
-  ['M-cargo', 'slupek', 'Cargo', 'kuchnia', 7.655, 8.25, 0.57, 0.6, 2.2, 0, 0, '#754829'],
+  ['M-cargo', 'slupek', 'Cargo', 'kuchnia', 7.655, 8.25, 0.6, 0.57, 2.2, 0, 90, '#754829'],
   ['M-lodowka', 'slupek', 'Lodówka', 'kuchnia', 7.655, 7.475, 0.95, 0.57, 2.2, 0, 90, '#754829'],
   ['M-piekarnik', 'piekarnik', 'Słupek z piekarnikiem', 'kuchnia', 7.655, 6.55, 0.9, 0.57, 2.2, 0, 90, '#754829'],
   ['M-witryna', 'witryna', 'Podświetlana witrynka', 'kuchnia', 7.655, 5.9, 0.4, 0.57, 2.2, 0, 90, '#754829'],
-  ['M-blat-n', 'szafki', 'Szafki z blatem, północ', 'kuchnia', 9.745, 8.25, 3.61, 0.6, 1.0, 0, 0, '#dcd6c6'],
+  ['M-blat-n', 'szafki', 'Szafki z blatem, północ', 'kuchnia', 9.745, 8.25, 3.61, 0.6, 1.0, 0, 0, '#e4d8bf'],
+  ['M-pawlacz-1', 'pawlacz', 'Pawlacz nad witrynką', 'kuchnia', 7.655, 5.9, 0.4, 0.57, 0.5, 2.2, 90, '#754829'],
+  ['M-pawlacz-2', 'pawlacz', 'Pawlacz nad piekarnikiem', 'kuchnia', 7.655, 6.55, 0.9, 0.57, 0.5, 2.2, 90, '#754829'],
+  ['M-pawlacz-3', 'pawlacz', 'Pawlacz nad lodówką', 'kuchnia', 7.655, 7.475, 0.95, 0.57, 0.5, 2.2, 90, '#754829'],
+  ['M-pawlacz-4', 'pawlacz', 'Pawlacz w narożniku', 'kuchnia', 7.655, 8.25, 0.6, 0.57, 0.5, 2.2, 90, '#754829'],
   ['M-plyta', 'plyta', 'Płyta grzewcza', 'kuchnia', 8.61, 8.255, 0.62, 0.53, 0.02, 1.0, 0, '#26282a'],
   ['M-zlew', 'zlew', 'Zlew', 'kuchnia', 10.25, 8.255, 0.8, 0.43, 0.3, 1.0, 0, '#aeb4b5'],
-  ['M-zmywarka', 'szafki', 'Zmywarka', 'kuchnia', 11.265, 7.63, 0.64, 0.57, 1.0, 0, 270, '#dcd6c6'],
-  ['M-blat-e', 'szafki', 'Szafki z blatem, wschód', 'kuchnia', 11.265, 6.655, 1.31, 0.57, 1.0, 0, 270, '#dcd6c6'],
-  ['M-wyspa', 'szafki', 'Wyspa', 'kuchnia', 9.46, 6.6, 1.33, 0.8, 1.0, 0, 180, '#b48a5e'],
+  ['M-zmywarka', 'szafki', 'Zmywarka', 'kuchnia', 11.265, 7.63, 0.64, 0.57, 1.0, 0, 270, '#e4d8bf'],
+  ['M-blat-e', 'szafki', 'Szafki z blatem, wschód', 'kuchnia', 11.265, 6.655, 1.31, 0.57, 1.0, 0, 270, '#e4d8bf'],
+  ['M-wyspa', 'szafki', 'Wyspa', 'kuchnia', 9.46, 6.6, 1.33, 0.8, 1.0, 0, 180, '#754829'],
   ['M-stol', 'stol', 'Stół złożony', 'salon z jadalnią', 9.46, 5.45, 0.85, 1.5, 0.76, 0, 0, '#c1935f'],
   ['M-krzeslo-1', 'krzeslo', 'Krzesło 1', 'salon z jadalnią', 8.79, 5.75, 0.5, 0.37, 0.85, 0, 90, '#6d7a70'],
   ['M-krzeslo-2', 'krzeslo', 'Krzesło 2', 'salon z jadalnią', 8.79, 5.05, 0.5, 0.37, 0.85, 0, 90, '#6d7a70'],
@@ -3621,7 +3633,28 @@ function sofaWzdluz(g, m, k, S) {
       p.rotation.order = 'YXZ'; p.rotation.y = Math.atan2(nx, -ny); p.rotation.x = -0.31;
     });
 }
+// Blat kuchenny: kwarcyt w kolorze grzybowego beżu, jasne żyły i delikatne chmury; tekstura w skali 1:1
+const BLAT = { kamien: '#a8977f', zyly: '#eadcc4', cienie: '#7a6853' };
+function blatKamienny(w, d) {
+  const sk = 220, c = document.createElement('canvas'), q = c.getContext('2d'), r = losowe(Math.round(w * 100) + 7), W = c.width = Math.round(w * sk), H = c.height = Math.round(d * sk);
+  const rgba = (h, a) => { const k = parseInt(h.slice(1), 16); return `rgba(${k >> 16},${k >> 8 & 255},${k & 255},${a})`; };
+  q.fillStyle = BLAT.kamien; q.fillRect(0, 0, W, H);
+  for (let i = 0; i < W * H / 2600; i++) { const x = r() * W, y = r() * H, p = 20 + 70 * r(), g = q.createRadialGradient(x, y, 0, x, y, p), k = r() < 0.5 ? BLAT.zyly : BLAT.cienie; g.addColorStop(0, rgba(k, 0.13)); g.addColorStop(1, rgba(k, 0)); q.fillStyle = g; q.fillRect(x - p, y - p, 2 * p, 2 * p); }
+  q.lineCap = 'round';
+  for (let i = 0, n = Math.round(W / 55) + 3; i < n; i++) {
+    let x = -60 + (W + 60) * i / n + 30 * r(), y = -5, k = 1.0 + 0.35 * r(); const jasna = i % 3 !== 2, gr = jasna ? 1 + 3.2 * r() : 1;
+    while (y < H + 5 && x < W + 80) { const a = x + Math.cos(k) * 9, b = y + Math.sin(k) * 9; k = ogr(k + (r() - 0.5) * 0.5, 0.45, 1.5); q.strokeStyle = rgba(jasna ? BLAT.zyly : BLAT.cienie, 0.3 + 0.45 * r()); q.lineWidth = gr * (0.6 + 0.7 * r()); q.beginPath(); q.moveTo(x, y); q.lineTo(a, b); q.stroke(); x = a; y = b; }
+  }
+  const m = materialZPlotna(c, '#ffffff'); m.roughness = 0.32;
+  return m;
+}
 const MEBLE = {
+  pawlacz(g, m, k) {
+    // Szafka pod samym sufitem, równa z frontem zabudowy; otwierana na docisk
+    const n = Math.max(1, Math.round(m.w / 0.5)), s = m.w / n;
+    pudelko(g, m.w, m.h, m.d - 0.02, 0, 0, -0.01, k.ciemny);
+    for (let i = 0; i < n; i++) pudelko(g, s - 0.008, m.h - 0.028, 0.02, -m.w / 2 + s * (i + 0.5), 0.008, m.d / 2 - 0.01, k.glowny);
+  },
   szafa(g, m, k) {
     const n = Math.max(1, Math.round(m.w / 0.65)), s = m.w / n;
     pudelko(g, m.w, m.h, m.d - 0.02, 0, 0, -0.01, k.ciemny);
@@ -3673,7 +3706,8 @@ const MEBLE = {
     const bl = Math.min(0.04, m.h / 4), n = Math.max(1, Math.round(m.w / 0.65)), s = m.w / n, cokol = Math.min(0.09, m.h / 5);
     pudelko(g, m.w - 0.004, m.h - bl, m.d - 0.04, 0, 0, -0.02, k.ciemny);
     for (let i = 0; i < n; i++) pudelko(g, s - 0.008, m.h - bl - cokol - 0.012, 0.02, -m.w / 2 + s * (i + 0.5), cokol, m.d / 2 - 0.022, k.glowny);
-    pudelko(g, m.w, bl, m.d, 0, m.h - bl, 0, k.jasny);
+    if (m.pom === 'kuchnia') { pudelko(g, m.w, bl, m.d, 0, m.h - bl, 0, mat(BLAT.kamien, { roughness: 0.35 })); const q = new THREE.Mesh(new THREE.PlaneGeometry(m.w, m.d), blatKamienny(m.w, m.d)); q.rotation.x = -Math.PI / 2; q.position.y = m.h + 0.0008; q.receiveShadow = true; g.add(q); }
+    else pudelko(g, m.w, bl, m.d, 0, m.h - bl, 0, k.jasny);
   },
   regal(g, m, k) {
     const n = Math.max(2, Math.round(m.h / 0.42)), t = 0.03;
