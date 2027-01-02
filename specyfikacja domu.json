@@ -2,7 +2,7 @@
   "dokument": {
     "nazwa": "Specyfikacja techniczna domu – koncepcja",
     "lokalizacja": "Okocim, działka 750/5",
-    "wersja": "2.2",
+    "wersja": "2.3",
     "data": "2027-01-02",
     "jednostki": "metry, jeśli nazwa pola nie mówi inaczej",
     "zrodla": [
@@ -1234,23 +1234,42 @@
         }
       ],
       "uklad_salonu": {
-        "nazwa": "Jeden ruch – kominek na środku",
+        "nazwa": "Dwie sofy i kominek na środku",
         "kolory": "Fala bez ochry",
         "status": "ustalone_przez_inwestora",
         "data": "2027-01-02",
-        "sofa": {
-          "opis": "długie proste ramię przechodzi w szeroki łuk; oparcie od północy i wschodu, otwarta na kominek i południowe okno",
-          "obrys": [
-            4.78,
-            2.44
+        "sofy": {
+          "opis": "dwie sofy pod kątem 90°, przejście od kuchni między nimi",
+          "wymiar": [
+            2.39,
+            1.1
           ],
-          "dlugosc_po_oparciu": 5.57,
-          "odcinek_od_kominka": 2.1,
-          "promien_luku": 2.5,
-          "kat_luku_stopnie": 68,
-          "odcinek_od_okna": 0.5,
-          "oparcie_y": 3.85,
+          "polnocna": {
+            "srodek": {
+              "x": 6.25,
+              "y": 3.3
+            },
+            "zwrocona": "na południe"
+          },
+          "wschodnia": {
+            "srodek": {
+              "x": 9.0,
+              "y": 2.25
+            },
+            "zwrocona": "na kominek"
+          },
+          "przejscie_miedzy_sofami": 1.0,
           "kolor": "#742a2e"
+        },
+        "dywan": {
+          "wymiar": [
+            4.0,
+            2.5
+          ],
+          "srodek": {
+            "x": 7.0,
+            "y": 2.1
+          }
         },
         "sciana_kominkowa": {
           "kolor": "#f3e8d5",
@@ -2139,6 +2158,44 @@
         9.2
       ],
       "kat_stopnie": 5
+    },
+    "konstrukcja": {
+      "krokwie": {
+        "przekroj": [
+          0.08,
+          0.2
+        ],
+        "rozstaw_najwyzej": 0.9
+      },
+      "platew_kalenicowa": {
+        "przekroj": [
+          0.16,
+          0.24
+        ],
+        "opis": "pod krokwiami, oparta na ścianach szczytowych i dwóch słupach"
+      },
+      "slupy": {
+        "przekroj": [
+          0.14,
+          0.14
+        ],
+        "x": [
+          3.8,
+          7.7
+        ]
+      },
+      "murlaty": {
+        "przekroj": [
+          0.14,
+          0.14
+        ]
+      },
+      "wymiany": {
+        "odstep_od_komina": 0.3,
+        "opis": "krokwie bliżej komina są przecięte i oparte na belkach poprzecznych"
+      },
+      "status": "zalozenie_do_potwierdzenia",
+      "uwaga": "Układ poglądowy. Przekroje, rozstaw, oparcie słupów na stropie i odległość drewna od kominów dobiera konstruktor."
     }
   },
   "do_potwierdzenia": [
@@ -2156,6 +2213,7 @@
     "Okna lukarny (parapet 0,60, nadproże 1,70 m) mieszczą się pod konstrukcją; sprawdzić po dobraniu ocieplenia dachu. Przy niskim parapecie potrzebne zabezpieczenie przed wypadnięciem.",
     "Wiata i daszek: kąty (wiata ok. 4,5°, daszek nad wejściem 25° jak dach domu), wysokości, słupy, pokrycie i mocowanie pasa nad wejściem dobiera konstruktor.",
     "Wiata na 2 samochody: głębokość 5,9 m od elewacji i 4 słupy to założenie. Sprawdzić odległości od granic i formalności dla tej powierzchni.",
-    "Wjazd pod wiatę prosto z drogi wzdłuż zachodniej granicy: prawo do korzystania z tej drogi i zgoda na zjazd. Od wiaty do granicy jest ok. 3 m, więc skręt na działce jest za ciasny."
+    "Wjazd pod wiatę prosto z drogi wzdłuż zachodniej granicy: prawo do korzystania z tej drogi i zgoda na zjazd. Od wiaty do granicy jest ok. 3 m, więc skręt na działce jest za ciasny.",
+    "Konstrukcja dachu (krokwie, belka kalenicowa, słupy, wymiany przy kominach) jest poglądowa; przekroje i oparcie słupów na stropie sprawdza konstruktor."
   ]
 }
